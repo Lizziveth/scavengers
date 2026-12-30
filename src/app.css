@@ -29,7 +29,28 @@
 .boton:hover {
   background: var(--seleccion);
 }
+
+.boton.principal,
+
 .boton[aria-pressed='true'] {
   background: var(--runa-profunda);
   border-color: var(--runa);
+}
+.entrada {
+  display: grid;
+  gap: 16px;
+  width: min(100%, 360px);
+}
+.entrada label {
+  display: grid;
+  gap: 8px;
+  font: var(--t-dato);
+}
+.entrada input {
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton);
+  border-radius: 2px;
+  font: var(--t-cuerpo);
 }
