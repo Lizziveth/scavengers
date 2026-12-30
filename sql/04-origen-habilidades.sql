@@ -23,7 +23,7 @@ origen_id bigint not null references public.origenes (id) on delete cascade,
 nombre text not null,
 nombre_en text,
 tipo text not null
-check (tipo in ('daño', 'cura', 'buff', 'debuff', 'utilidad', 'pasiva')),
+check (tipo in ('dano', 'cura', 'buff', 'debuff', 'utilidad', 'pasiva')),
 elemento text,
 efecto text not null default '',
 coste text,
