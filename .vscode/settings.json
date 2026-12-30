@@ -1,0 +1,8 @@
+{
+"editor.formatOnSave": true,
+"editor.formatOnPaste": false,
+"editor.defaultFormatter": "esbenp.prettier-vscode",
+"files.eol": "\n",
+"files.insertFinalNewline": true,
+"editor.tabSize": 2
+}

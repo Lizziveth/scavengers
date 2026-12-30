@@ -9,7 +9,7 @@ export default function App() {
   return (
     <main className="prueba">
       <p className="logo">Scavengers</p>
-      <h1>Todo listo para empezar</h1>
+      <h1>Hojas de pj, reglas, historia</h1>
       <div className="temas">
         {TEMAS.map((t) => (
           <button
