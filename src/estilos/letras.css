@@ -1,0 +1,27 @@
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/cinzel-decorative/latin-700.css';
+@import '@fontsource/alegreya/latin-400-italic.css';
+@import '@fontsource/alegreya-sans/latin-400.css';
+@import '@fontsource/alegreya-sans/latin-500.css';
+@import '@fontsource/alegreya-sans/latin-700.css';
+/* Los estilos de texto de Figma: peso, tamaño/interlineado y letra */
+:root {
+  --cinzel: Cinzel, serif;
+  --sans: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --t-logo: 700 28px/32px 'Cinzel Decorative', serif;
+  --t-nombre: 700 88px/88px 'Cinzel Decorative', serif;
+  --t-titulo: 700 56px/64px var(--cinzel);
+  --t-titulo-medio: 700 32px/40px var(--cinzel);
+  --t-subtitulo: 700 24px/32px var(--cinzel);
+  --t-numero-pieza: 700 72px/72px var(--cinzel);
+  --t-numero-grande: 700 48px/48px var(--cinzel);
+  --t-numero: 700 40px/40px var(--cinzel);
+  --t-numero-fila: 700 24px/32px var(--cinzel);
+  --t-capital: 700 112px/88px var(--cinzel);
+  --t-boton: 700 17px/24px var(--sans);
+  --t-cuerpo: 400 17px/24px var(--sans);
+  --t-dato: 500 15px/20px var(--sans);
+  --t-dato-fuerte: 700 15px/20px var(--sans);
+  --t-simbolo: 700 24px/24px var(--sans);
+  --t-lore: italic 400 22px/32px Alegreya, serif;
+}
