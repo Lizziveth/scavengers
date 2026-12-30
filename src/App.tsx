@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import './app.css'
-const TEMAS = ['Morado', 'Verde', 'Rojo', 'Azul', 'ambar', 'Negro']
+const TEMAS = ['morado', 'verde', 'rojo', 'azul', 'ambar', 'negro']
 export default function App() {
   const [tema, setTema] = useState('morado')
   useEffect(() => {
