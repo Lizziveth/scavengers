@@ -1,0 +1,42 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  padding: 1px 8px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--borde);
+  border-radius: 2px;
+  font: var(--t-dato);
+  white-space: nowrap;
+}
+.etiqueta.laton {
+  background: #b8955e24;
+  border-color: var(--laton);
+  color: var(--texto);
+}
+.etiqueta.acento {
+  background: var(--seleccion);
+  border-color: var(--runa);
+}
+.etiqueta.godlike {
+  background: #e8c36a24;
+  border-color: var(--godlike);
+  color: var(--godlike);
+}
+.etiqueta.vida {
+  background: #ee746824;
+  border-color: var(--dano);
+}
+.etiqueta.sp {
+  background: #6f9bee24;
+  border-color: var(--utilidad);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+  font: var(--t-dato);
+  white-space: nowrap;
+}

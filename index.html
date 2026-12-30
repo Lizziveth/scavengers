@@ -7,6 +7,11 @@
     <meta name="theme-color" content="#170e1b" />
     <meta name="description" content="Hojas, reglas y crónica de Scavengers." />
     <title>Scavengers</title>
+    <script>
+      try {
+        document.documentElement.dataset.tema = localStorage.getItem('tema') || 'morado'
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

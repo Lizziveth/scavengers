@@ -1,0 +1,50 @@
+.telon {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 48px 16px;
+  background: var(--velo-pantalla);
+  border: 0;
+  color: var(--texto);
+  overflow: auto;
+}
+.telon::backdrop {
+  background: none;
+}
+html:has(.telon[open]) {
+  overflow: hidden;
+}
+.ventana {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--elevado);
+  border: 1px solid var(--laton-60);
+  box-shadow: var(--elevacion);
+}
+.esquina {
+  position: absolute;
+  margin: -7px;
+}
+.cerrar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+.cerrar:hover {
+  color: var(--texto);
+}

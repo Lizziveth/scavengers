@@ -1,0 +1,31 @@
+.accion,
+.vuelta {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  font: var(--t-dato-fuerte);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.accion {
+  color: var(--runa);
+}
+.vuelta {
+  gap: 8px;
+  color: var(--texto);
+}
+.accion:hover,
+.vuelta:hover span {
+  text-decoration: underline;
+}
+.accion:disabled {
+  color: var(--texto-suave);
+  text-decoration: none;
+  cursor: default;
+}

@@ -1,0 +1,49 @@
+/* cosos de texto*/
+.t-logo {
+  font: var(--t-logo);
+}
+.t-nombre {
+  font: var(--t-nombre);
+}
+.t-titulo {
+  font: var(--t-titulo);
+}
+.t-titulo-medio {
+  font: var(--t-titulo-medio);
+}
+.t-subtitulo {
+  font: var(--t-subtitulo);
+}
+.t-numero-grande {
+  font: var(--t-numero-grande);
+}
+.t-numero {
+  font: var(--t-numero);
+}
+.t-numero-fila {
+  font: var(--t-numero-fila);
+}
+.t-boton {
+  font: var(--t-boton);
+}
+.t-dato {
+  font: var(--t-dato);
+}
+.t-dato-fuerte {
+  font: var(--t-dato-fuerte);
+}
+.t-simbolo {
+  font: var(--t-simbolo);
+}
+.t-lore {
+  font: var(--t-lore);
+}
+.suave {
+  color: var(--texto-suave);
+}
+.laton {
+  color: var(--laton);
+}
+.c-runa {
+  color: var(--runa);
+}
