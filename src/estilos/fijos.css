@@ -1,0 +1,25 @@
+/*estas cosas no cambian en ningun tema */
+:root {
+  --texto: #f3e9df;
+  --laton: #b8955e;
+  --laton-60: #b8955e99;
+  --borde: #6b5162;
+  --borde-60: #6b516299;
+  --godlike: #e8c36a;
+  /*los colores de habilidad xd*/
+  --dano: #ee7468;
+  --cura: #4fb389;
+  --buff: #e8a33d;
+  --debuff: #b08cea;
+  --utilidad: #6f9bee;
+  --pasiva: #a9a2b8;
+  /*los effects que se usaron en figma*/
+  --montura:
+    inset 0 0 0 4px var(--superficie), inset 0 0 0 5px #b8955eb3, 0 24px 48px #00000080;
+  --hundido: inset 0 8px 24px #00000099;
+  --hundido-fino: inset 0 2px 4px #00000080;
+  --elevacion: 0 16px 48px #00000099;
+  --sombra: 0 24px 48px #00000080;
+  --luz: inset 0 1px 0 #ffffff2e;
+  --foco: 0 0 0 2px var(--fondo), 0 0 0 4px var(--texto);
+}
