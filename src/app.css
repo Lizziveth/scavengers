@@ -1,0 +1,35 @@
+.prueba {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.logo {
+  font: var(--t-logo);
+}
+.prueba h1 {
+  font: var(--t-titulo);
+}
+.temas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.boton {
+  min-height: 48px;
+  padding: 0 24px;
+  background: none;
+  border: 1px solid var(--laton);
+  border-radius: 2px;
+  font: var(--t-boton);
+  cursor: pointer;
+}
+.boton:hover {
+  background: var(--seleccion);
+}
+.boton[aria-pressed='true'] {
+  background: var(--runa-profunda);
+  border-color: var(--runa);
+}
