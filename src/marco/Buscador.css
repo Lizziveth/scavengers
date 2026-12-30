@@ -1,0 +1,25 @@
+.buscador input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: var(--t-cuerpo);
+}
+.buscador input::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+.buscador input::-webkit-search-cancel-button {
+  display: none;
+}
+.buscador input:focus-visible {
+  box-shadow: none !important;
+}
+.buscador:hover {
+  border-color: var(--texto);
+}
+.buscador:focus-within {
+  border-color: var(--runa);
+  box-shadow: var(--foco);
+}

@@ -1,0 +1,63 @@
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  height: 72px;
+  border-bottom: 1px solid var(--laton-60);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--texto);
+  text-decoration: none;
+}
+.menu nav {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+}
+.menu nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 71px;
+  color: var(--texto-suave);
+  font: var(--t-boton);
+  text-decoration: none;
+}
+.menu nav a:focus-visible {
+  box-shadow: none !important;
+}
+.menu nav a:focus-visible span {
+  box-shadow: var(--foco);
+}
+.menu nav span {
+  padding: 8px;
+  border-radius: 2px;
+}
+.menu nav a:hover,
+.menu nav a.active {
+  color: var(--texto);
+}
+.menu nav svg {
+  position: absolute;
+  top: 50px;
+  left: calc(50% - 6px);
+  opacity: 0;
+}
+.menu nav a.active svg {
+  opacity: 1;
+}
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  height: 40px;
+  padding: 0 16px;
+  background: var(--fondo-liso);
+  border-bottom: 1px solid var(--laton);
+  border-radius: 2px;
+  box-shadow: var(--hundido-fino);
+}

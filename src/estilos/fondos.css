@@ -1,0 +1,30 @@
+/* el fondo granulado*/
+:root {
+  --grano: url('/imagenes/grano.png');
+}
+.f-superficie {
+  background: var(--grano), var(--superficie);
+}
+.f-escenario {
+  background: var(--grano), linear-gradient(var(--escenario-1), var(--escenario-2));
+}
+.f-nicho {
+  background: var(--grano), linear-gradient(var(--nicho-1), var(--nicho-2));
+}
+.f-godlike {
+  background: var(--grano), linear-gradient(#1e1514, #6b5228);
+}
+.f-dado {
+  background:
+    var(--grano), linear-gradient(135deg, var(--fondo-liso), var(--seleccion-opaca));
+}
+/* estilo fundido figma*/
+.fundido-derecha {
+  background: linear-gradient(90deg, var(--fondo-0), var(--fondo) 92%);
+}
+.fundido-izquierda {
+  background: linear-gradient(270deg, var(--fondo-0), var(--fondo) 92%);
+}
+.fundido-abajo {
+  background: linear-gradient(var(--fondo-0), var(--fondo));
+}

@@ -1,18 +1,20 @@
 @import './letras.css';
 @import './temas.css';
 @import './fijos.css';
+@import './fondos.css';
+@import './textos.css';
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  font-variant-numeric: lining-nums tabular-nums !important;
 }
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--fondo);
+  background: var(--grano), var(--fondo);
   color: var(--texto);
   font: var(--t-cuerpo);
-  font-variant-numeric: lining-nums tabular-nums;
 }
 h1,
 h2,
@@ -29,6 +31,9 @@ textarea {
 }
 :focus-visible {
   outline: none;
-  box-shadow: var(--foco);
+  box-shadow: var(--foco) !important;
 }
-
+/* margenes de pagina*/
+.margen {
+  padding-inline: max(min(80px, 5.56vw), calc((100% - 1280px) / 2));
+}

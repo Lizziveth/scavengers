@@ -1,0 +1,96 @@
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.campo > label {
+  color: var(--texto-suave);
+  font: var(--t-dato);
+}
+.hueco {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--fondo-liso);
+  border: 0;
+  border-bottom: 1px solid var(--laton);
+  border-radius: 2px;
+  box-shadow: var(--hundido-fino);
+  color: var(--texto);
+  font: var(--t-cuerpo);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.hueco::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+.hueco:hover {
+  border-color: var(--texto);
+}
+.hueco:focus {
+  border-color: var(--runa);
+  outline: none;
+  box-shadow: var(--foco);
+}
+.hueco[aria-invalid='true'] {
+  border-color: var(--dano);
+}
+.hueco:disabled {
+  background: none;
+  border: 1px solid var(--borde);
+  box-shadow: none;
+  color: var(--texto-suave);
+}
+textarea.hueco {
+  height: auto;
+  min-height: 96px;
+  padding: 12px 16px 11px;
+  resize: vertical;
+}
+select.hueco {
+  appearance: none;
+  padding-right: 40px;
+  background: url('/iconos/flecha-abajo.svg') right 16px center no-repeat
+    var(--fondo-liso);
+  align-items: center;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+/* En los navegadores que dejan dibujar la lista abierta, la de Figma */
+@supports (appearance: base-select) {
+  select.hueco,
+  select.hueco::picker(select) {
+    appearance: base-select;
+  }
+  select.hueco::picker-icon {
+    display: none;
+  }
+  select.hueco::picker(select) {
+    margin-top: 8px;
+    padding: 8px 0;
+    background: var(--elevado);
+    border: 1px solid var(--laton-60);
+    border-radius: 0;
+    box-shadow: var(--elevacion);
+  }
+  select.hueco option {
+    min-height: 40px;
+    padding: 0 16px;
+    color: var(--texto);
+  }
+  select.hueco option::checkmark {
+    display: none;
+  }
+  select.hueco option:is(:checked, :hover, :focus-visible) {
+    background: var(--seleccion);
+  }
+}
+.error {
+  font: var(--t-dato);
+}
+.error::before {
+  content: '! ';
+  color: var(--dano);
+}

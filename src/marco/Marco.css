@@ -1,0 +1,57 @@
+.marco {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.marco > main {
+  flex: 1;
+  outline: none;
+}
+.escenario {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+}
+.pie {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 96px 48px;
+}
+.pie i {
+  flex: 1;
+  height: 1px;
+  background: var(--laton-60);
+}
+.saltar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 20;
+  padding: 12px 24px;
+  background: var(--elevado);
+  color: var(--texto);
+  font: var(--t-boton);
+}
+.saltar:not(:focus) {
+  clip-path: inset(50%);
+}
+/* Tu cuenta espera, sin conexión… Abajo a la izquierda, para no mover la página */
+.franja {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 9;
+  max-width: calc(100vw - 48px);
+}
+.franja .aviso {
+  border-color: var(--buff);
+}
+.franja .signo {
+  color: var(--buff);
+}
+.acceso {
+  margin-top: clamp(0px, 50vh - 266px, 184px);
+}

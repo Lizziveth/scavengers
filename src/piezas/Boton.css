@@ -1,0 +1,42 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 48px;
+  padding: 0 24px;
+  background: none;
+  border: 1px solid var(--laton);
+  border-radius: 2px;
+  color: var(--texto);
+  font: var(--t-boton);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 120ms;
+}
+.boton:hover {
+  background: var(--seleccion);
+}
+.boton.primario {
+  background: var(--runa-profunda);
+  border-color: var(--runa);
+  box-shadow: var(--luz);
+}
+.boton.primario:hover {
+  background: var(--runa-hover);
+  border-color: var(--texto);
+}
+.boton:disabled {
+  background: none;
+  border-color: var(--borde);
+  box-shadow: none;
+  color: var(--texto-suave);
+  cursor: default;
+}
+.boton.bajo {
+  min-height: 40px;
+}
+.boton.ancho {
+  width: 100%;
+}
