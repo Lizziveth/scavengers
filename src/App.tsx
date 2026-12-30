@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import './App.css'
+import './app.css'
 const TEMAS = ['Morado', 'Verde', 'Rojo', 'Azul', 'ambar', 'Negro']
 export default function App() {
   const [tema, setTema] = useState('morado')
