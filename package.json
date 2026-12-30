@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "vitest run --passWithNoTests",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -14,10 +15,12 @@
     "@fontsource/alegreya-sans": "6.0.1",
     "@fontsource/cinzel": "6.0.0",
     "@fontsource/cinzel-decorative": "6.0.0",
+    "@supabase/supabase-js": "2.121.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
@@ -26,6 +29,7 @@
     "prettier": "3.10.3",
     "typescript": "7.1.2",
     "vite": "8.4.6",
+    "vitest": "5.1.2",
     "wrangler": "4.177.0"
   }
 }
