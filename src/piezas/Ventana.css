@@ -39,6 +39,21 @@ html:has(.telon[open]) {
 .panel > .esquina:nth-child(even) {
   display: none;
 }
+.mitades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hundida {
+  padding: 16px;
+  background: var(--fondo-liso);
+  border-radius: 2px;
+  box-shadow: var(--hundido-fino);
+}
+.hundida.muestra {
+  min-height: 56px;
+  padding: 8px 16px;
+}
 .lista-hundida {
   max-height: 336px;
   margin: 0;

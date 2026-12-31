@@ -1,0 +1,23 @@
+.cuerpo-habilidades {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding-top: 80px;
+}
+.cuerpo-habilidades > nav {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cuerpo-habilidades nav h2 {
+  line-height: 32px;
+}
+.cuerpo-habilidades .grupos {
+  margin-left: 14px;
+  border-left: 1px dashed var(--laton-60);
+}
+.apartado-de-habilidades {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--borde-60);
+}

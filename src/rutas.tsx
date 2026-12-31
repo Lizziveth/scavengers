@@ -3,10 +3,12 @@ import MarcoDeHoja from './hoja/MarcoDeHoja.tsx'
 import { Marco } from './marco/Marco.tsx'
 import AlgoFallo from './paginas/AlgoFallo.tsx'
 import Basico from './paginas/Basico.tsx'
+import Habilidades from './paginas/Habilidades.tsx'
 import Inventario from './paginas/Inventario.tsx'
 import Inicio from './paginas/Inicio.tsx'
 import Showcase from './paginas/Showcase.tsx'
 import NoExiste from './paginas/NoExiste.tsx'
+import PanelFormulas from './paginas/PanelFormulas.tsx'
 import Personajes from './paginas/Personajes.tsx'
 export const rutas = createBrowserRouter([
   {
@@ -21,8 +23,11 @@ export const rutas = createBrowserRouter([
         children: [
           { index: true, element: <Basico /> },
           { path: 'inventario', element: <Inventario /> },
+          { path: 'habilidades', element: <Habilidades /> },
         ],
       },
+      { path: 'panel/formulas', element: <PanelFormulas /> },
+
       { path: 'showcase', element: <Showcase /> },
       { path: '*', element: <NoExiste /> },
     ],

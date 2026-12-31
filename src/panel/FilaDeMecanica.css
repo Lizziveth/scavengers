@@ -1,0 +1,35 @@
+.fila-mecanica {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 64px;
+  padding: 0 16px;
+  border-top: 1px solid var(--borde-60);
+}
+.fila-mecanica:hover {
+  background: var(--seleccion);
+  box-shadow: inset 2px 0 var(--runa);
+}
+.fila-mecanica > .nombre {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 12px;
+  width: 256px;
+}
+.fila-mecanica > .de {
+  flex: none;
+  width: 216px;
+}
+.fila-mecanica > .tipo {
+  display: flex;
+  flex: none;
+  width: 88px;
+}
+.fila-mecanica > .cambio {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
