@@ -9,6 +9,56 @@
 .cabecera-grande + .margen > .placa {
   margin-top: -64px;
 }
+.placa.editable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 32px;
+  align-items: stretch;
+  padding: 32px;
+}
+.fila-stat {
+  display: grid;
+  grid-template-columns: 176px repeat(7, minmax(56px, 72px)) minmax(72px, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-height: 48px;
+  text-align: center;
+}
+.fila-stat.titulos {
+  min-height: 32px;
+}
+.fila-stat > :first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+}
+.fila-stat > :first-child b {
+  width: 52px;
+}
+.fila-stat > :last-child {
+  text-align: right;
+}
+.fila-stat .hueco {
+  height: 40px;
+  padding: 0 8px;
+  text-align: center;
+}
+.fila-stat .hueco:read-only {
+  cursor: default;
+}
+.fila-stat .hueco:read-only:hover {
+  border-color: var(--laton);
+}
+.panel-puntos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding-left: 32px;
+  border-left: 1px solid var(--borde);
+}
 .placa-stats {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

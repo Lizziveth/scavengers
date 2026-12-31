@@ -26,6 +26,23 @@
   height: 40px;
   padding: 0 8px;
 }
+fieldset.dato {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.dato .fecha {
+  display: flex;
+  gap: 8px;
+  width: 216px;
+}
+.dato.editable .fecha .hueco {
+  flex: 1;
+}
+.dato.editable .fecha .hueco:first-child {
+  flex: 0 0 72px;
+}
+
 .dato.editable select.hueco {
   padding-right: 28px;
   background-position-x: right 8px;

@@ -4,7 +4,7 @@ import { AnadirOrigen } from './AnadirOrigen.tsx'
 import { CambiarFit } from './CambiarFit.tsx'
 import { CambiarOrigen } from './CambiarOrigen.tsx'
 import { ElegirFit } from './ElegirFit.tsx'
-import { SubirDeNivel } from './SubirDeNIvel.tsx'
+import { SubirDeNivel } from './SubirDeNivel.tsx'
 type Abierta =
   | { que: 'nivel' }
   | { que: 'fit'; stat?: Sigla }
