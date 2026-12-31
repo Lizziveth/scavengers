@@ -1,0 +1,25 @@
+.filtro {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--borde);
+  border-radius: 2px;
+  color: var(--texto);
+  font: var(--t-dato);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.filtro:hover {
+  background: var(--hueco-hover);
+  border-color: var(--laton);
+}
+.filtro[aria-pressed='true'] {
+  background: var(--seleccion);
+  border-color: var(--runa);
+}
+.filtro:disabled {
+  background: none;
+  border-color: var(--borde);
+  color: var(--texto-suave);
+  cursor: default;
+}

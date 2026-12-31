@@ -1,3 +1,4 @@
+import type { Efecto } from '../calculadora/tipos.ts'
 import type { TipoDeHabilidad } from '../tipos.ts'
 export const NOMBRES = {
   STR: 'Fuerza',
@@ -31,7 +32,7 @@ export type Recurso = {
   evo: number
   extra: number
 }
-export type Carta = { nombre: string; efecto: string }
+export type Carta = { nombre: string; efecto: string; efectos?: Efecto[] }
 export type Bonos = Record<string, number | string | boolean>
 export type Objeto = {
   id: number
@@ -77,6 +78,7 @@ export type Fit = {
   peso: number
   efecto: string
   origen_id: number | null
+  bonos: Efecto[]
 }
 export type Ajustes = {
   ataque?: 'propio' | 'sigue'
@@ -84,6 +86,14 @@ export type Ajustes = {
   movimiento?: number
   critico?: number
   multiplicadorDeDado?: number
+  ronda?: number
+  /** Los elementos a los que es afín y el que tiene más alto */
+  afines?: string[]
+  elementoAlto?: string
+  gruposDeCalculadora?: string[]
+  habilidadElegida?: string
+  /** El último dado de cada habilidad: { "Mina": { "3D20": 14 } } */
+  tiradas?: Record<string, Record<string, number>>
   fitsLibres?: Sigla[]
   notaDeStats?: string
   rotulos?: Record<string, string>

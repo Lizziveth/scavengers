@@ -1,6 +1,8 @@
 import { useSWRConfig } from 'swr'
 import { useAvisar } from '../avisos.ts'
+import { useQuien } from '../quien.ts'
 import { supabase } from '../supabase.ts'
+import { alCambiar } from './equipo.ts'
 import type { Habilidad } from './habilidades.ts'
 import type { Fit, Hoja, Objeto, Origen, Texto } from './tipos.ts'
 type Suyo = Hoja['origenes'][number]
@@ -19,6 +21,7 @@ const todas = (ordenes: Respuesta[]): Respuesta =>
 export function useAcciones(hoja: Hoja) {
   const { mutate } = useSWRConfig()
   const avisar = useAvisar()
+  const puede = useQuien().puedeEditar(hoja.dueno)
   const id = { personaje_id: hoja.id }
   /** Hace el cambio, vuelve a pedir la hoja y dice cómo ha ido */
   async function haz(orden: Respuesta, bien: string) {
@@ -37,12 +40,10 @@ export function useAcciones(hoja: Hoja) {
   }
   /** Equipa sin esperar a la respuesta. Si falla, haz() la deja como estaba */
   async function equipa(cual: Objeto, hueco: string | null) {
-    const objetos = hoja.objetos.map((o) => {
-      const puesto = hueco ?? o.puesto
-      if (o.id === cual.id) return { ...o, equipado: !!hueco, puesto }
-      return o.equipado && o.puesto === hueco ? { ...o, equipado: false } : o
-    })
+    const objetos = alCambiar(hoja.objetos, cual, hueco)
     await mutate(['hoja', hoja.slug], { ...hoja, objetos }, { revalidate: false })
+    // Sin permiso, el cambio se queda en este navegador
+    if (!puede) return true
     return haz(
       hueco
         ? supabase.rpc('equipar', { cual: cual.id, hueco })

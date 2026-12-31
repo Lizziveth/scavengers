@@ -9,6 +9,7 @@ type Comun = {
   formula: string | null
   critico: boolean
   datos: DatoSuelto[]
+  etiquetas: string[]
 }
 /** Una fila de personaje_habilidades, con la de Mecánicas dentro */
 export type FilaDeHoja = {
@@ -17,6 +18,7 @@ export type FilaDeHoja = {
   grupo: string | null
   orden: number
   datos: DatoSuelto[]
+  donde: 'ambas' | 'hoja' | 'calculadora'
   base:
     | (Comun & {
         id: number
@@ -32,6 +34,9 @@ export type Habilidad = Comun & {
   origen_id: number | null
   grupo: string | null
   elemento: string | null
+  donde: FilaDeHoja['donde']
+  /** Solo sale si la tirada es crítica */
+  soloCritico: boolean
   /** Le falta la fórmula */
   pendiente: boolean
   /** La creó el jugador */
@@ -58,6 +63,9 @@ export function unir(fila: FilaDeHoja): Habilidad {
     critico: fila.critico ?? base?.critico ?? false,
     elemento: base?.elemento ?? null,
     datos: datos.some(([nombre]) => nombre === 'Gasta') ? datos : [...datos, ...gasta],
+    etiquetas: fila.etiquetas ?? base?.etiquetas ?? [],
+    donde: fila.donde,
+    soloCritico: datos.some(([nombre]) => nombre === 'Crítico'),
     pendiente: !formula && pide,
     propia: !base,
     cambiada: !!base && !!(fila.nombre ?? fila.efecto ?? fila.formula ?? fila.tipo),

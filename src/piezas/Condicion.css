@@ -8,11 +8,33 @@
 .condicion .t-dato {
   color: var(--texto-suave);
 }
+.condicion .abre {
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+.condicion .abre:hover {
+  text-decoration: underline var(--runa) 1px;
+  text-underline-offset: 5px;
+}
+.condicion select.hueco {
+  flex: none;
+  width: 136px;
+  height: 40px;
+  padding: 0 28px 0 8px;
+  background-position-x: right 8px;
+}
+
 .condicion.encendida {
   background: var(--seleccion);
   border-color: var(--runa);
 }
-.condicion.encendida .t-dato {
+.condicion.encendida > div > .t-dato {
   color: var(--texto);
 }
 .condicion.propia {
