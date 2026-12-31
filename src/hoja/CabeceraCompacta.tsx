@@ -8,13 +8,13 @@ import { EnlaceBoton } from '../piezas/Enlace.tsx'
 import { SubeImagen } from '../piezas/SubeImagen.tsx'
 import { Experiencia } from './Experiencia.tsx'
 import { Retrato } from './Retrato.tsx'
-/** fondo: hasta dónde baja el escenario, desde las pestañas */
+/** fondo: hasta dónde baja el escenario, desde las pestañas. null: ya lo hay */
 export function CabeceraCompacta({
   hoja,
   fondo = 424,
 }: {
   hoja: Hoja
-  fondo?: number
+  fondo?: number | null
 }) {
   const { vida, sp, xp = 0 } = hoja.recursos
   const suyas = hoja.origenes.filter((o) => o.origen.tipo !== 'poder')
@@ -23,7 +23,10 @@ export function CabeceraCompacta({
   const guardar = useGuardarHoja(hoja)
   return (
     <header className="cabecera-compacta">
-      <div className="fondo-escenario f-escenario" style={{ height: fondo + 136 }} />
+      {fondo !== null && (
+        <div className="fondo-escenario f-escenario" style={{ height: fondo + 136 }} />
+      )}
+
       <Fila g={24} llena>
         {puede && !hoja.imagen ? (
           <SubeImagen

@@ -23,9 +23,16 @@ export function porFamilia<T>(
   lista: T[],
   origenDe: (x: T) => number | null,
 ) {
+  const puestos = new Set(hoja.origenes.map((o) => o.origen.id))
   return hoja.origenes
     .map(({ origen }) => {
-      const suyos = new Set(camino(origen, todos).map((o) => o.id))
+      // Si una clase de antes también está en la hoja, lo suyo va con ella
+      const suyos = new Set(
+        camino(origen, todos)
+          .map((o) => o.id)
+          .filter((id) => id === origen.id || !puestos.has(id)),
+      )
+
       return {
         origen,
         rotulo: hoja.ajustes.rotulos?.[origen.slug] ?? origen.nombre,

@@ -42,7 +42,8 @@ export default function Habilidades() {
   const [texto, setTexto] = useState('')
   const buscado = useDeferredValue(texto.trim())
   const { ventana, abre } = useVentanas(hoja)
-  const lista = todas ?? []
+  // Las que solo son una cuenta, como Slash y Bash juntas, van en la calculadora
+  const lista = (todas ?? []).filter((h) => h.donde !== 'calculadora')
   const familias = agrupar(hoja, origenes, lista)
   const propias = lista.filter((h) => h.propia)
   const tipo = notas.get('tipo') ?? ''

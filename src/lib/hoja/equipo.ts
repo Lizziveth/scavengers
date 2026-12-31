@@ -28,6 +28,13 @@ export const claseDePuesto = (puesto: string | null) =>
   puesto?.startsWith('Accesorio') ? 'Accesorio' : puesto
 export const equipadoEn = (objetos: Objeto[], puesto: string) =>
   objetos.find((o) => o.equipado && o.puesto === puesto)
+/** Cómo queda la mochila al poner algo en un hueco. Con null, se guarda */
+export function alCambiar(objetos: Objeto[], cual: Objeto, hueco: string | null) {
+  return objetos.map((o) => {
+    if (o.id === cual.id) return { ...o, equipado: !!hueco, puesto: hueco ?? o.puesto }
+    return o.equipado && o.puesto === hueco ? { ...o, equipado: false } : o
+  })
+}
 /** Todo lo que puede ir en un puesto, esté puesto o guardado */
 export const paraPuesto = (objetos: Objeto[], puesto: string) =>
   objetos.filter((o) => claseDePuesto(o.puesto) === claseDePuesto(puesto))
@@ -47,7 +54,7 @@ const une = (lista: string[]) =>
     ? lista.join('')
     : `${lista.slice(0, -1).join(', ')} y ${lista.at(-1)}`
 /** +800 STR, +200.000 de Vida y −2 ASPD */
-export function textoDeBonos(o: Objeto, sp = 'SP') {
+export function textoDeBonos(o: Objeto, sp = 'SP', conEfecto = true) {
   const lista = AL_LEER.flatMap((clave) => {
     const n = o.bonos[clave]
     if (!n || typeof n === 'boolean') return []
@@ -55,7 +62,7 @@ export function textoDeBonos(o: Objeto, sp = 'SP') {
     if (clave === 'HP') return [`${conSigno(n)} de Vida`]
     return [`${conSigno(n)} ${clave === 'SP' ? `de ${sp}` : clave}`]
   })
-  const partes = [une(lista), lista.length < 2 ? efectoDe(o) : '']
+  const partes = [une(lista), conEfecto && lista.length < 2 ? efectoDe(o) : '']
   return partes.filter(Boolean).join('. ') || 'Sin bonos'
 }
 /** Todas las cartas de la hoja, con la pieza y la ranura en la que están */

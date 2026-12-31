@@ -65,7 +65,6 @@ type PropsFila = {
   tipo: TipoDeHabilidad
   efecto: string
   formula?: string | null
-  critico?: boolean
   pendiente?: boolean
   propia?: boolean
   datos?: DatoSuelto[]
@@ -73,10 +72,11 @@ type PropsFila = {
   derecha?: ReactNode
   abre?: () => void
 }
-/** Crítico, o Crítico, 20+ si dice con qué tirada */
+/** Crítico, 20+ si dice con qué tirada. Si no, Solo con crítico */
 export function Critico({ datos = [] }: { datos?: DatoSuelto[] }) {
-  const tirada = datos.find(([nombre]) => nombre === 'Crítico')?.[1]
-  return <Badge tono="laton">Crítico{tirada && `, ${tirada}`}</Badge>
+  const cuando = datos.find(([nombre]) => nombre === 'Crítico')?.[1]
+  if (!cuando) return null
+  return <Badge tono="laton">{/\d/.test(cuando) ? `Crítico, ${cuando}` : cuando}</Badge>
 }
 export function FilaDeHabilidad(p: PropsFila) {
   return (
@@ -93,7 +93,7 @@ export function FilaDeHabilidad(p: PropsFila) {
       <span className="efecto">{p.efecto || '[qué hace]'}</span>
       {p.formula && <Badge>{p.formula}</Badge>}
       {p.pendiente && <Badge>Sin fórmula</Badge>}
-      {p.critico && <Critico datos={p.datos} />}
+      <Critico datos={p.datos} />
       {p.derecha}
     </button>
   )
@@ -107,9 +107,6 @@ export function HabilidadAbierta(p: PropsAbierta) {
   const datos: DatoSuelto[] = [
     ...(p.formula ? [['Fórmula', p.formula] as DatoSuelto] : []),
     ...(p.pendiente ? [['Fórmula', 'Sin fórmula'] as DatoSuelto] : []),
-    ...(p.critico && !p.datos.some(([nombre]) => nombre === 'Crítico')
-      ? [['Crítico', 'Sí'] as DatoSuelto]
-      : []),
     ...p.datos,
   ]
   return (

@@ -3,7 +3,7 @@ import { supabase } from '../supabase.ts'
 import { unir, type FilaDeHoja } from './habilidades.ts'
 import type { Fit, Hoja, Objeto, Origen, Tipo } from './tipos.ts'
 const ORIGEN = 'id, slug, tipo, nombre, nombre_en, padre_id'
-const FIT = 'id, nombre, tipo, stat, peso, efecto, origen_id'
+const FIT = 'id, nombre, tipo, stat, peso, efecto, origen_id, bonos'
 /** La hoja y todo lo que cuelga de ella, en una sola pregunta */
 const HOJA = `*,
 objetos:personaje_objetos(*, objeto:objetos(slug, conjunto, efecto, imagen)),
@@ -17,6 +17,7 @@ async function pedirHoja([, slug]: [string, string]) {
     .select(HOJA)
     .eq('slug', slug)
     .eq('companeros.tipo', 'companero')
+    .neq('habilidades.donde', 'calculadora')
     .order('orden', { referencedTable: 'companeros' })
     .order('id', { referencedTable: 'objetos' })
     .order('origen_id', { referencedTable: 'origenes' })
@@ -43,7 +44,7 @@ export function useHabilidadesDe(origenes: number[]) {
   })
 }
 const DE_MECANICAS = `id, nombre, nombre_en, tipo, efecto, coste, elemento,
-formula, formula_estado, critico, datos`
+formula, formula_estado, critico, datos, etiquetas`
 /** Todas las de una hoja, con lo de Mecánicas y lo cambiado ya unido */
 export function useHabilidades(personaje: number) {
   return useSWR(['habilidades', personaje], async () => {

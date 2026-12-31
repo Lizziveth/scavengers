@@ -1,0 +1,230 @@
+/* Arriba, la pieza: el rombo y la cuenta. El fondo crece con ellos */
+.zona-de-calculo {
+  position: relative;
+}
+.zona-de-calculo > .fondo-escenario {
+  right: calc(50% - 50vw);
+  left: calc(50% - 50vw);
+}
+.zona-de-calculo > .modo-y-ronda {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: -24px;
+}
+.sin-elegir {
+  min-height: 576px;
+  padding-top: 64px;
+}
+.modos {
+  display: flex;
+  height: 48px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+}
+.modos > a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px 0 16px;
+  border-radius: 2px;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+.modos > a > svg {
+  opacity: 0;
+}
+.modos > a:hover {
+  color: var(--texto);
+}
+.modos > a[aria-current] {
+  background: var(--seleccion-opaca);
+  color: var(--texto);
+}
+.modos > a[aria-current] > svg {
+  opacity: 1;
+}
+.zona-de-calculo > .cuenta-y-rombo {
+  display: grid;
+  grid-template-columns: 448px minmax(0, 1fr);
+  gap: 40px;
+  min-height: 576px;
+  margin: 16px 0 0 -16px;
+}
+.elegida {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 88px;
+}
+.elegida b {
+  color: var(--texto);
+}
+.rombo-de-resultado {
+  position: relative;
+  z-index: 3;
+  width: 448px;
+  height: 448px;
+  margin-top: 96px;
+}
+.rombo-de-resultado > i {
+  position: absolute;
+  inset: 66px;
+  border: 1px solid var(--laton);
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0 0 7px var(--fondo-liso),
+    inset 0 0 0 8px #b8955eb3,
+    0 0 64px #00000099;
+  rotate: 45deg;
+}
+.rombo-de-resultado > output {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 100%;
+}
+.t-numero-pieza {
+  font: var(--t-numero-pieza);
+}
+/* Abajo, la placa: lo que cambia la cuenta y todas las habilidades */
+.placa.resultados {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  margin-top: -64px;
+  padding: 88px 40px 40px;
+}
+.dos-partes {
+  display: grid;
+  grid-template-columns: 363px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.stats-en-combate > .placa-stats {
+  border-block: 1px solid var(--borde-60);
+}
+.stats-en-combate > .sueltas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding-top: 16px;
+}
+.stats-en-combate > .sueltas b {
+  color: var(--texto);
+}
+.stats-en-combate > .sueltas .c-runa {
+  margin-left: 8px;
+  color: var(--runa);
+}
+.buscar-habilidad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  gap: 16px;
+  align-items: end;
+}
+.buscar-habilidad > .busqueda {
+  width: auto !important;
+}
+.fila-calculo {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr) 104px 160px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--borde-60);
+  color: var(--texto);
+  font: var(--t-numero-fila);
+  text-align: right;
+  cursor: pointer;
+}
+.fila-calculo > :nth-child(-n + 2) {
+  text-align: left;
+}
+.fila-calculo > .t-dato {
+  color: var(--texto-suave);
+}
+.fila-calculo > .no-sale {
+  grid-column: 2 / -1;
+}
+.fila-calculo.titulos {
+  min-height: 32px;
+  border: 0;
+  color: var(--texto-suave);
+  font: var(--t-dato);
+  cursor: default;
+}
+.fila-calculo:not(.titulos):is(:hover, [aria-pressed='true']) {
+  background: var(--seleccion);
+  box-shadow: inset 2px 0 var(--runa);
+}
+.fila-calculo:is(:hover, [aria-pressed='true']) > .t-dato {
+  color: var(--texto);
+}
+.pasos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.paso {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-top: 1px solid var(--borde-60);
+}
+.paso:first-child {
+  border-top: 0;
+}
+.paso > .texto {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 264px;
+}
+.paso > :nth-child(3) {
+  flex: none;
+  width: 72px;
+  text-align: right;
+}
+.paso > :last-child {
+  flex: 1;
+  text-align: right;
+}
+.tramo {
+  display: flex;
+  flex: none;
+  width: 270px;
+  height: 16px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+  box-shadow: var(--hundido-fino);
+  overflow: hidden;
+}
+.tramo > i {
+  background: var(--laton);
+  box-shadow: inset 0 1px 0 #ffffff59;
+  transition: width 200ms;
+}
+.tramo > .vida {
+  background: var(--dano);
+}
+.tramo > .suma {
+  background: var(--runa);
+}
+.tramo > .quita {
+  background: none;
+  border: 1px dashed var(--laton-60);
+  box-shadow: none;
+}

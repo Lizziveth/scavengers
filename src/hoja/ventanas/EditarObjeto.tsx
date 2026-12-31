@@ -19,6 +19,7 @@ import { CampoNumero, Numero } from '../../piezas/Numero.tsx'
 import { Panel } from '../../piezas/Panel.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { Archivo } from '../../piezas/SubeImagen.tsx'
+import { EfectoDeObjeto } from '../calculadora/EfectoDeObjeto.tsx'
 import { Silueta } from '../Puesto.tsx'
 const NUEVO = {
   nombre: '',
@@ -263,6 +264,8 @@ export function EditarObjeto({ hoja, objeto, puesto, cierra }: Props) {
           )}
         </>
       )}
+      {objeto && d.puesto && <EfectoDeObjeto hoja={hoja} objeto={objeto} />}
+
       {!objeto && d.puesto && (
         <p className="t-dato suave">
           {cabe

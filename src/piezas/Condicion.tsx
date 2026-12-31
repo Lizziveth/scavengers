@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Children, type ReactNode } from 'react'
 import { Columna } from './Caja.tsx'
 import { Interruptor } from './Interruptor.tsx'
 import './Condicion.css'
@@ -11,6 +11,9 @@ type Props = {
   /** Qué pasa al encenderla. Sin esto, el control va en children */
   cambia?: (encendida: boolean) => void
   apagado?: boolean
+  /** Si se puede abrir, el nombre es un botón */
+  abre?: () => void
+
   children?: ReactNode
 }
 export function Condicion(p: Props) {
@@ -18,10 +21,18 @@ export function Condicion(p: Props) {
   return (
     <div className={clase.filter(Boolean).join(' ')}>
       <Columna llena>
-        <span className="t-boton">{p.nombre}</span>
+        {p.abre ? (
+          <button type="button" className="abre t-boton" onClick={p.abre}>
+            {p.nombre}
+          </button>
+        ) : (
+          <span className="t-boton">{p.nombre}</span>
+        )}
         <span className="t-dato">{p.texto}</span>
       </Columna>
-      {p.children ?? (
+      {Children.toArray(p.children).length > 0 ? (
+        p.children
+      ) : (
         <Interruptor
           nombre={p.nombre}
           encendido={p.encendida}
