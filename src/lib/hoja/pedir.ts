@@ -1,5 +1,6 @@
 import useSWR from 'swr'
 import { supabase } from '../supabase.ts'
+import { unir, type FilaDeHoja } from './habilidades.ts'
 import type { Fit, Hoja, Objeto, Origen, Tipo } from './tipos.ts'
 const ORIGEN = 'id, slug, tipo, nombre, nombre_en, padre_id'
 const FIT = 'id, nombre, tipo, stat, peso, efecto, origen_id'
@@ -39,6 +40,22 @@ export function useHabilidadesDe(origenes: number[]) {
       .returns<{ id: number; nombre: string; tipo: Tipo }[]>()
     if (error) throw error
     return data
+  })
+}
+const DE_MECANICAS = `id, nombre, nombre_en, tipo, efecto, coste, elemento,
+formula, formula_estado, critico, datos`
+/** Todas las de una hoja, con lo de Mecánicas y lo cambiado ya unido */
+export function useHabilidades(personaje: number) {
+  return useSWR(['habilidades', personaje], async () => {
+    const { data, error } = await supabase
+      .from('personaje_habilidades')
+      .select(`*, base:habilidades(${DE_MECANICAS})`)
+      .eq('personaje_id', personaje)
+      .order('orden')
+      .order('id')
+      .returns<FilaDeHoja[]>()
+    if (error) throw error
+    return data.map(unir)
   })
 }
 export type DeCatalogo = Pick<Objeto, 'id' | 'nombre' | 'puesto' | 'bonos'> & {

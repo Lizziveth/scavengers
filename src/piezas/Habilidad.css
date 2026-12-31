@@ -1,0 +1,146 @@
+.filtros-de-tipo {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.filtro-de-tipo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 88px;
+  padding: 0 20px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+  color: var(--texto);
+  text-align: left;
+  cursor: pointer;
+}
+.filtro-de-tipo > span {
+  display: flex;
+  flex-direction: column;
+}
+.filtro-de-tipo:hover {
+  background: var(--hueco-hover);
+  border-color: var(--texto);
+}
+.filtro-de-tipo[aria-pressed='true'] {
+  background: var(--seleccion-opaca);
+  border-color: var(--runa);
+}
+.filtro-de-tipo:disabled {
+  background: none;
+  border-color: var(--borde);
+  color: var(--texto-suave);
+  cursor: default;
+}
+.filtro-de-tipo:disabled svg {
+  opacity: 0.35;
+}
+.enlace-lateral {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 16px 0 8px;
+  border-radius: 2px;
+  color: var(--texto-suave);
+  text-decoration: none;
+}
+.enlace-lateral > svg {
+  opacity: 0;
+}
+.enlace-lateral > span {
+  flex: 1;
+  min-width: 0;
+}
+.enlace-lateral > b {
+  color: var(--texto);
+  font: var(--t-dato);
+}
+.enlace-lateral:hover {
+  background: var(--seleccion);
+  color: var(--texto);
+}
+.enlace-lateral[aria-current] {
+  background: var(--seleccion);
+  color: var(--texto);
+}
+.enlace-lateral[aria-current] > svg {
+  opacity: 1;
+}
+.fila-habilidad {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--borde-60);
+  color: var(--texto);
+  font: var(--t-cuerpo);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-height: auto 57px;
+}
+.fila-habilidad.propia {
+  border-top: 1px dashed var(--laton);
+}
+.fila-habilidad > .tipo {
+  display: flex;
+  flex: none;
+  width: 104px;
+}
+.fila-habilidad > .nombre {
+  flex: none;
+  width: 176px;
+  font: var(--t-boton);
+}
+.fila-habilidad > .efecto {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  color: var(--texto-suave);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+/* El fondo se sale 16 por cada lado, como en Figma, sin mover el texto */
+.fila-habilidad:is(:hover, :focus-visible) {
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  padding: 16px;
+}
+.fila-habilidad:hover {
+  background: var(--seleccion);
+  box-shadow: inset 2px 0 var(--runa);
+}
+.fila-habilidad:hover > .efecto {
+  color: var(--texto);
+}
+.habilidad-abierta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--seleccion);
+  border-top: 1px solid var(--runa);
+  box-shadow: inset 2px 0 var(--runa);
+}
+.habilidad-abierta .detalle {
+  display: flex;
+  gap: 40px;
+  padding-left: 120px;
+}
+.habilidad-abierta .detalle > p {
+  flex: 1;
+  min-width: 0;
+}
+.habilidad-abierta .detalle > div {
+  flex: none;
+  width: 264px;
+}

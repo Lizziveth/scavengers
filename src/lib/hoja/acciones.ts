@@ -1,6 +1,7 @@
 import { useSWRConfig } from 'swr'
 import { useAvisar } from '../avisos.ts'
 import { supabase } from '../supabase.ts'
+import type { Habilidad } from './habilidades.ts'
 import type { Fit, Hoja, Objeto, Origen, Texto } from './tipos.ts'
 type Suyo = Hoja['origenes'][number]
 type Respuesta = PromiseLike<{ error: unknown }>
@@ -22,8 +23,11 @@ export function useAcciones(hoja: Hoja) {
   /** Hace el cambio, vuelve a pedir la hoja y dice cómo ha ido */
   async function haz(orden: Respuesta, bien: string) {
     const { error } = await orden
-    await mutate(['hoja', hoja.slug])
-    mutate('personajes')
+    await Promise.all([
+      mutate(['hoja', hoja.slug]),
+      mutate(['habilidades', hoja.id]),
+      mutate('personajes'),
+    ])
     avisar(
       error
         ? { tipo: 'mal', texto: 'No se ha guardado el cambio. Vuelve a intentarlo' }
@@ -74,6 +78,20 @@ export function useAcciones(hoja: Hoja) {
           ),
         ),
         bien,
+      ),
+    guardaHabilidad: (h: Habilidad | null, datos: object, nombre: string) => {
+      const tabla = supabase.from('personaje_habilidades')
+      return haz(
+        h
+          ? tabla.update(datos).eq('id', h.id)
+          : tabla.insert({ ...datos, ...id, orden: 999 }),
+        `${nombre} guardada`,
+      )
+    },
+    quitaHabilidad: (h: Habilidad) =>
+      haz(
+        supabase.from('personaje_habilidades').delete().eq('id', h.id),
+        `${h.nombre} quitada de la hoja`,
       ),
     guardaTexto: (cual: number | null, datos: DatosDeTexto) => {
       const tabla = supabase.from('personaje_textos')
