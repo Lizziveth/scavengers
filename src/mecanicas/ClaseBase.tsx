@@ -28,7 +28,9 @@ export function ClaseBase({ clase: c, ramas, piden }: Props) {
     <>
       <title>{`${c.nombre}, Scavengers`}</title>
       <Cabecera alto={c.expandida ? 472 : 520} arriba={24}>
-        <Vuelta a="/mecanicas/clases">Clases</Vuelta>
+        <Vuelta a="/mecanicas/clases" edita={`origenes-${c.id}`}>
+          Clases
+        </Vuelta>
         <div className={c.expandida ? 'quien-es propia' : 'quien-es'}>
           <Imagen
             imagen={c.imagen}

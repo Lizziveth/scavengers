@@ -1,5 +1,7 @@
 const LARGA = new Intl.DateTimeFormat('es', { dateStyle: 'long' })
 const DIA = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short' })
+/** Los suecos escriben las fechas igual que la base de datos: 2026-03-12 */
+export const hoy = () => new Date().toLocaleDateString('sv')
 const CORTA = new Intl.DateTimeFormat('es', {
   day: 'numeric',
   month: 'short',
@@ -8,6 +10,10 @@ const CORTA = new Intl.DateTimeFormat('es', {
 /** 2026-03-12 → 12 de marzo de 2026. A mediodía, para que no cambie de día */
 export const fechaLarga = (dia: string | null) =>
   dia ? LARGA.format(new Date(`${dia}T12:00`)) : '[fecha]'
+/** La de la Crónica: 13 de diciembre, 2026 */
+export const fechaEnTitulo = (dia: string | null) =>
+  fechaLarga(dia).replace(/ de (\d{4})$/, ', $1')
+
 /** La de las listas: 12 mar 2026 */
 export const fechaCorta = (dia: string | null) =>
   dia ? CORTA.format(new Date(`${dia}T12:00`)) : '[fecha]'

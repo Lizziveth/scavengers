@@ -11,6 +11,8 @@ export type TablaDeWiki =
   | 'mundo'
   | 'cronica'
 const REPETIDO = '23505'
+/** Otra tabla lo necesita: una clase o un fit que alguien tiene en su hoja */
+const EN_USO = '23503'
 export function useWiki(tabla: TablaDeWiki) {
   const { mutate } = useSWRConfig()
   const avisar = useAvisar()
@@ -21,6 +23,7 @@ export function useWiki(tabla: TablaDeWiki) {
     id: number | null,
     datos: object,
     nombre: string,
+    aviso = `Guardado: ${nombre}`,
   ): Promise<T | null> {
     const suya = supabase.from(tabla)
     const { data, error } = await (
@@ -35,7 +38,7 @@ export function useWiki(tabla: TablaDeWiki) {
       return null
     }
     await refresca()
-    avisar({ tipo: 'bien', texto: `Guardado: ${nombre}` })
+    avisar({ tipo: 'bien', texto: aviso })
     return data[0] as T
   }
   async function borra(id: number, nombre: string) {
@@ -45,7 +48,11 @@ export function useWiki(tabla: TablaDeWiki) {
       .eq('id', id)
       .select('id')
     if (error || !data.length) {
-      avisar({ tipo: 'mal', texto: `No se ha borrado ${nombre}` })
+      const texto =
+        error?.code === EN_USO
+          ? `${nombre} está en la hoja de alguien. Quítalo antes de ahí`
+          : `No se ha borrado ${nombre}`
+      avisar({ tipo: 'mal', texto })
       return false
     }
     await refresca()

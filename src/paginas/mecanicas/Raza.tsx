@@ -43,7 +43,9 @@ function Portada({ raza: r }: { raza: OrigenEntero }) {
       )}
       <div className="margen">
         <div className="relato-de-raza">
-          <Vuelta a="/mecanicas/razas">Razas</Vuelta>
+          <Vuelta a="/mecanicas/razas" edita={`origenes-${r.id}`}>
+            Razas
+          </Vuelta>
           <h1 className={letraDelNombre(r.nombre, 7)}>{r.nombre}</h1>
           <Prosa relato capital>
             {texto}

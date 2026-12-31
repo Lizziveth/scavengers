@@ -1,0 +1,110 @@
+.filtros-del-panel .hueco {
+  width: 200px;
+}
+.fila-de-personaje {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 72px;
+  padding: 0 16px;
+  border-top: 1px solid var(--borde-60);
+}
+.fila-de-personaje:not(.encabezados):hover {
+  background: var(--seleccion);
+  box-shadow: inset 2px 0 var(--runa);
+}
+.fila-de-personaje.encabezados {
+  min-height: 40px;
+  border: 0;
+}
+.encabezados > i {
+  flex: none;
+  width: 40px;
+}
+.fila-de-personaje > .retrato {
+  box-shadow: none;
+}
+.fila-de-personaje > b {
+  flex: none;
+  width: 184px;
+  font-weight: inherit;
+}
+.fila-de-personaje > b.t-boton {
+  font-weight: 700;
+}
+.fila-de-personaje > .jugador {
+  flex: none;
+  width: 168px;
+}
+.fila-de-personaje > .clases {
+  flex: none;
+  width: 248px;
+}
+.fila-de-personaje > .raza {
+  flex: 1;
+  min-width: 0;
+}
+.fila-de-personaje > .nivel {
+  flex: none;
+  width: 88px;
+}
+.encabezados > .nivel {
+  width: 208px;
+}
+@media (width < 1240px) {
+  .fila-de-personaje {
+    gap: 16px;
+  }
+  .fila-de-personaje > .jugador {
+    width: 104px;
+  }
+  .fila-de-personaje > .clases {
+    width: 184px;
+  }
+}
+@media (width < 1024px) {
+  .fila-de-personaje.encabezados {
+    display: none;
+  }
+  .fila-de-personaje {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 12px 8px;
+  }
+  .fila-de-personaje > b {
+    flex: 1;
+  }
+  /* Una línea vacía de lado a lado: lo que va detrás baja */
+  .fila-de-personaje::before {
+    content: '';
+    flex: 1 0 100%;
+    order: 1;
+  }
+  .fila-de-personaje > .nivel {
+    width: auto;
+  }
+  .fila-de-personaje > :is(.jugador, .clases, .raza) {
+    order: 1;
+    flex: none;
+    width: auto;
+  }
+  .fila-de-personaje > .jugador {
+    margin-left: 56px;
+  }
+}
+@media (width < 768px) {
+  .fila-de-personaje > .raza {
+    flex: 1 0 calc(100% - 56px);
+    margin-left: 56px;
+  }
+  .filtros-del-panel {
+    flex: 1 0 100%;
+  }
+  .filtros-del-panel > .campo {
+    flex: 1;
+    min-width: 0;
+  }
+  .filtros-del-panel .hueco {
+    width: 100%;
+  }
+}

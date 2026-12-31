@@ -1,0 +1,55 @@
+bloque-de-cambio {
+  display: flex;
+  gap: 16px;
+  padding: 16px 24px;
+}
+.bloque-de-cambio > p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bloque-de-cambio.c-cura {
+  background: #4fb38924;
+}
+.bloque-de-cambio.c-buff {
+  background: #e8a33d24;
+}
+.bloque-de-cambio.c-dano {
+  background: #ee746824;
+}
+.signo-de-cambio {
+  flex: none;
+  width: 24px;
+  text-align: center;
+}
+.entrada-grande {
+  display: flex;
+  gap: 40px;
+}
+.entrada-grande h2 {
+  text-wrap: wrap;
+}
+.version-y-fecha {
+  flex: none;
+  width: 168px;
+}
+.entrada-grande.pequena {
+  gap: 24px;
+}
+.pequena > .version-y-fecha {
+  width: 144px;
+}
+@media (width < 768px) {
+  .entrada-grande,
+  .entrada-grande.pequena {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .version-y-fecha {
+    width: auto;
+  }
+  .bloque-de-cambio {
+    gap: 12px;
+    padding: 16px;
+  }
+}

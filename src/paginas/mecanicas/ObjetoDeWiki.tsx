@@ -31,7 +31,9 @@ function Portada({ objeto: o }: { objeto: Objeto }) {
       )}
       <div className="margen">
         <span className="volver">
-          <Vuelta a="/mecanicas/objetos">Objetos</Vuelta>
+          <Vuelta a="/mecanicas/objetos" edita={`objetos-${o.id}`}>
+            Objetos
+          </Vuelta>
         </span>
         <h1 className={letraDelNombre(o.nombre, escena ? 11 : 7)}>{o.nombre}</h1>
         {o.subtitulo && <p className="t-lore">{o.subtitulo}</p>}

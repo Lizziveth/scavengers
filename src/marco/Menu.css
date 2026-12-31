@@ -52,6 +52,11 @@
 .abre-menu {
   display: none;
 }
+@media (width < 1280px) {
+  .menu {
+    gap: 40px;
+  }
+}
 @media (width < 1240px) {
   .menu {
     gap: 24px;

@@ -5,6 +5,7 @@ import {
   aEfecto,
   aFormulario,
   conAmbito,
+  conDano,
   controlDe,
   EN_BLANCO,
   QUE_CAMBIA,
@@ -238,7 +239,7 @@ export function EditarModificador({ c, m, objeto, cierra }: Props) {
           )}
         </div>
       )}
-      {f.que === 'reduccion' && (
+      {conDano(f.que) && (
         <Selector
           etiqueta="De qué daño"
           opciones={Object.entries(DANOS)}

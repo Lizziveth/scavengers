@@ -53,7 +53,9 @@ export default function Estado() {
     <>
       <title>{`${e.nombre}, Scavengers`}</title>
       <Cabecera alto={488} arriba={24} g={16}>
-        <Vuelta a="/mecanicas/estados">Estados alterados</Vuelta>
+        <Vuelta a="/mecanicas/estados" edita={`paginas-${e.id}`}>
+          Estados alterados
+        </Vuelta>
         <div className="nombre-y-resumen">
           <Columna g={8} style={{ paddingLeft: 4 }}>
             <h1 className="t-nombre">{e.nombre}</h1>

@@ -1,0 +1,124 @@
+.portada {
+  overflow: clip;
+}
+.portada > .margen {
+  position: relative;
+  height: 720px;
+  padding-top: 16px;
+}
+/* Diez letras: a 1440 miden 178, y encogen con la ventana */
+.portada h1 {
+  margin: -16px 0 0 -0.034em;
+  font:
+    900 min(178px, 12.362vw) / 1.124 'Cinzel Decorative',
+    serif;
+  white-space: nowrap;
+}
+/* El grupo tapa las letras y se corta con la cinta */
+.portada > .margen > img {
+  position: absolute;
+  top: 144px;
+  left: calc(50% - 304px);
+  width: 1040px;
+}
+.entradilla {
+  display: flex;
+  position: absolute;
+  top: 256px;
+  flex-direction: column;
+  gap: 40px;
+  width: 336px;
+}
+/* Dos líneas de latón, y el texto debajo del grupo */
+.cinta {
+  position: relative;
+  z-index: 1;
+  padding: 18px 20px 17px calc(50% - 180px);
+  border-top: 1px solid var(--laton);
+  box-shadow: var(--sombra);
+}
+.cinta::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--laton-60);
+}
+.cinta b {
+  color: var(--texto);
+  font: var(--t-dato-fuerte);
+}
+.cronica-de-inicio {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  padding-top: 72px;
+}
+.cronica-de-inicio > .entradas {
+  display: flex;
+  align-items: flex-start;
+  gap: 72px;
+}
+.entradas > .entrada-grande {
+  flex: 1;
+  min-width: 0;
+}
+@media (width < 1240px) {
+  .portada > .margen > img {
+    top: 18vw;
+    left: 34%;
+    width: 72vw;
+  }
+  .portada > .margen {
+    height: 660px;
+  }
+  .entradilla {
+    top: calc(12.362vw + 72px);
+    width: 300px;
+  }
+  .cronica-de-inicio > .entradas {
+    gap: 40px;
+  }
+}
+@media (width < 1024px) {
+  /* El fondo llega hasta donde llegue el texto */
+  .portada {
+    position: relative;
+    overflow: visible;
+  }
+  .portada > .escenario {
+    top: calc(-1 * var(--alto-menu));
+    height: calc(100% + var(--alto-menu)) !important;
+  }
+  .portada h1 {
+    margin-top: 0;
+  }
+  .portada > .margen {
+    height: auto;
+    padding-bottom: 40px;
+  }
+  .portada > .margen > img {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    margin: -3vw auto 0;
+  }
+  .entradilla {
+    position: static;
+    width: auto;
+    max-width: 480px;
+    padding-top: 24px;
+    gap: 32px;
+  }
+  .cronica-de-inicio > .entradas {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 56px;
+  }
+  .cinta {
+    padding-inline: max(20px, 50% - 320px);
+  }
+}

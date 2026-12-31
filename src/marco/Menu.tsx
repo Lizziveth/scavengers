@@ -24,6 +24,7 @@ export function Menu() {
   const [desplegado, setDesplegado] = useState(false)
 
   const cierra = () => setAbierta(false)
+  const enCronica = pathname.startsWith('/cronica/')
   return (
     <header className="menu margen">
       <Link to="/" className="marca" aria-label="Scavengers, inicio">
@@ -46,7 +47,16 @@ export function Menu() {
         onKeyDown={(e) => e.key === 'Escape' && setDesplegado(false)}
       >
         {ENLACES.map(([a, texto]) => (
-          <NavLink key={a} to={a} end={a === '/'} onClick={() => setDesplegado(false)}>
+          <NavLink
+            key={a}
+            to={a}
+            end={a === '/'}
+            // Una entrada de la Crónica es parte de Inicio
+            className={({ isActive }) =>
+              isActive || (a === '/' && enCronica) ? 'active' : ''
+            }
+            onClick={() => setDesplegado(false)}
+          >
             <span>{texto}</span>
             <Rombo color="var(--runa)" />
           </NavLink>

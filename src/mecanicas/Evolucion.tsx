@@ -141,7 +141,10 @@ export function Evolucion(p: Props) {
       <Escenario alto={680} />
       <div className="margen cabecera-de-evolucion">
         <Columna g={16} alinea="flex-start">
-          <Vuelta a={`/mecanicas/clases/${base.slug}?elegida=${c.slug}`}>
+          <Vuelta
+            a={`/mecanicas/clases/${base.slug}?elegida=${c.slug}`}
+            edita={`origenes-${c.id}`}
+          >
             {base.nombre}
           </Vuelta>
           <h1 className="t-nombre">{c.nombre}</h1>

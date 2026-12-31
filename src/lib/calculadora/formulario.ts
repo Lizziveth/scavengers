@@ -42,12 +42,23 @@ export const QUE_CAMBIA: [Que, string][] = [
   ['base', 'La base de la fórmula'],
   ['aparte', 'Daño aparte, fuera de la cuenta'],
   ['escudo', 'Escudo'],
+  ['umbral', 'Golpes que no me afectan, hasta'],
   ['sin_defensa', 'Mis defensas bajan a 0'],
 ]
 /** Los que solo tienen sentido en % o solo en puntos */
 const SOLO_PORCIENTO = ['reduccion']
 const SOLO_PUNTOS =
-  'base,aparte,critico,dano_critico,tirada,retirada,escudo,sin_defensa'.split(',')
+  'base,aparte,critico,dano_critico,tirada,retirada,escudo,umbral,sin_defensa'.split(
+    ',',
+  )
+/** Los que protegen de una clase de daño */
+export const conDano = (que: Que) => ['reduccion', 'umbral'].includes(que)
+/** 10 + NIVEL ↔ −(10 + NIVEL). Con probar se sabe si el paréntesis es el de fuera */
+function alReves(formula: string) {
+  const dentro = /^−\((.*)\)$/.exec(formula)?.[1]
+  return dentro && probar(dentro).bien ? dentro : `−(${formula})`
+}
+
 export function unidades(que: Que): Formulario['unidad'][] {
   if (SOLO_PORCIENTO.includes(que)) return ['%']
   return SOLO_PUNTOS.includes(que) ? ['puntos'] : ['%', 'puntos']
@@ -73,9 +84,10 @@ export function aEfecto(f: Formulario, nombre: string): Efecto | null {
   if (f.que === 'dano' && !plano) e.paso = f.paso
   if (f.que === 'reduccion') {
     // En la ventana, −40 es recibir menos. En la base se guarda lo que reduce
-    e.cantidad = typeof n === 'number' ? -n : `−(${n})`
-    e.de = f.de
+    e.cantidad = typeof n === 'number' ? -n : alReves(n)
   }
+  if (conDano(f.que)) e.de = f.de
+
   if (f.que === 'aparte') e.nombre = 'de daño aparte'
   if (conAmbito(f.que) && f.donde !== 'todas') {
     e.ambito = { [f.donde]: f.donde === 'etiquetas' ? f.cual.split(',') : f.cual }
@@ -89,7 +101,8 @@ export function aEfecto(f: Formulario, nombre: string): Efecto | null {
 export function aFormulario(e: Efecto): Formulario {
   const [donde, valor] = Object.entries(e.ambito ?? { todas: '' })[0]
   const { cantidad: n } = e
-  const visto = e.que === 'reduccion' && typeof n === 'number' ? -n : n
+  const darVuelta = (x: number | string) => (typeof x === 'number' ? -x : alReves(x))
+  const visto = e.que === 'reduccion' ? darVuelta(n) : n
   return {
     que: e.que === 'suma' ? 'dano' : e.que,
     cuanto: typeof visto === 'number' ? signo(visto) : visto,

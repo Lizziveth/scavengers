@@ -1,0 +1,94 @@
+.cabecera-de-entrada {
+  position: relative;
+  height: 352px;
+  padding-top: 24px;
+}
+.cabecera-de-entrada > .fondo-escenario {
+  position: absolute;
+  z-index: -1;
+  inset: calc(-1 * var(--alto-menu)) 0 0;
+}
+/* La versión se apoya en el borde de abajo y se sale un poco */
+.cabecera-de-entrada > .version {
+  position: absolute;
+  top: 184px;
+  margin-left: -4px;
+  font:
+    900 178px / 200px 'Cinzel Decorative',
+    serif;
+  white-space: nowrap;
+}
+.titulo-de-entrada {
+  position: absolute;
+  top: 96px;
+  left: calc(50% - 88px);
+  width: min(728px, 50vw + 8px);
+}
+.titulo-de-entrada > h1 {
+  text-wrap: wrap;
+}
+.cuerpo-de-entrada {
+  display: flex;
+  align-items: flex-start;
+  gap: 189px;
+  padding-top: 96px;
+}
+.en-esta-entrada {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 16px;
+  width: 363px;
+}
+.cambios {
+  flex: 1;
+  min-width: 0;
+}
+.cambios section > h2 {
+  margin-bottom: 16px;
+}
+.entrada-anterior {
+  padding-top: 24px;
+  border-top: 1px solid var(--borde-60);
+}
+@media (width < 1240px) {
+  .cabecera-de-entrada {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: auto;
+    min-height: 352px;
+    padding-bottom: 32px;
+  }
+  .cabecera-de-entrada > .version,
+  .titulo-de-entrada {
+    position: static;
+    width: auto;
+  }
+  .cabecera-de-entrada > .version {
+    font-size: 128px;
+    line-height: 136px;
+  }
+  .cuerpo-de-entrada {
+    gap: 56px;
+    padding-top: 56px;
+  }
+  .en-esta-entrada {
+    width: 240px;
+  }
+}
+@media (width < 1024px) {
+  .cuerpo-de-entrada {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .en-esta-entrada {
+    width: auto;
+  }
+}
+@media (width < 768px) {
+  .cabecera-de-entrada > .version {
+    font-size: 72px;
+    line-height: 80px;
+  }
+}

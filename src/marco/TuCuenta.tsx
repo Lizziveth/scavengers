@@ -29,7 +29,7 @@ export function TuCuenta({ perfil, cierra }: { perfil: Perfil; cierra: () => voi
           Cerrar sesión
         </Boton>
         {esGM && (
-          <EnlaceBoton tipo="primario" to="/panel/cronica" onClick={cierra}>
+          <EnlaceBoton tipo="primario" to="/panel" onClick={cierra}>
             Panel GM
           </EnlaceBoton>
         )}

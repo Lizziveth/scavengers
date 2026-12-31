@@ -1,0 +1,21 @@
+@import '../../mecanicas/Arbol.css';
+@import './PanelPersonajes.css';
+.con-categoria .hueco {
+  width: 224px;
+}
+.evoluciones-ocultas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 1px dashed var(--debuff);
+  border-radius: 2px;
+}
+@media (width < 768px) {
+  .con-categoria .hueco {
+    width: 100%;
+  }
+  .evoluciones-ocultas {
+    padding: 24px 16px;
+  }
+}
