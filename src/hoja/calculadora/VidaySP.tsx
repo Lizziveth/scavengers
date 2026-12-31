@@ -85,7 +85,7 @@ function Recurso({ c, cual, nombre, etiqueta, empieza, atajos }: Props) {
           />
         </div>
       </Fila>
-      <div className="mitades" style={{ gap: 8 }}>
+      <div className="dos-botones">
         <Boton
           aria-label={`Restar ${numero(puntos)} de ${nombre}`}
           disabled={!puntos}

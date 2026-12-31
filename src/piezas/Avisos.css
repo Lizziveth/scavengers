@@ -31,9 +31,22 @@
 .mal .signo {
   color: var(--dano);
 }
-/* El mismo mensajedentro de la página*/
+@media (width < 768px) {
+  .avisos {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    max-width: none;
+  }
+  .aviso {
+    gap: 8px;
+    padding: 8px 16px;
+  }
+}
+/* El mismo mensaje, dentro de la página: cuando una lista no carga */
 .no-carga {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 16px;
   padding: 24px;

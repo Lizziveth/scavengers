@@ -28,7 +28,7 @@ export function TablaDeEquipo({ hoja, edita }: Props) {
   )
   const sp = hoja.recursos.sp?.nombre ?? 'SP'
   return (
-    <div className="desplaza">
+    <div className="desplaza" role="region" aria-label="Lo que suma" tabIndex={0}>
       <table className="tabla-equipo">
         <thead>
           <tr>

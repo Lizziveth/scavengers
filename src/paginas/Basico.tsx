@@ -7,12 +7,12 @@ import { Identidad } from '../hoja/Identidad.tsx'
 import { Origenes } from '../hoja/Origenes.tsx'
 import { Placa } from '../hoja/Placa.tsx'
 import { useVentanas } from '../hoja/ventanas/useVentanas.tsx'
+import { useEdicion } from '../lib/ancho.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
 import type { Hoja, Sigla } from '../lib/hoja/tipos.ts'
-import { useQuien } from '../lib/quien.ts'
 export default function Basico() {
   const hoja = useHojaActual()
-  const puede = useQuien().puedeEditar(hoja.dueno)
+  const puede = useEdicion(hoja.dueno)
   const [notas] = useSearchParams()
   if (puede && notas.has('editar')) return <EdicionDeBasico hoja={hoja} />
   return <VistaDeBasico hoja={hoja} puede={puede} />

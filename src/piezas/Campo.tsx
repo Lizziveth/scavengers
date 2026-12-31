@@ -1,4 +1,4 @@
-import { useId, type ComponentProps, type ReactNode } from 'react'
+import { useEffect, useId, type ComponentProps, type ReactNode } from 'react'
 import './Campo.css'
 type Extra = { etiqueta: string; error?: string }
 /** el campo pues*/
@@ -9,6 +9,14 @@ export function Campo({
 }: Extra & { children: (p: object) => ReactNode }) {
   const id = useId()
   const nota = error ? `${id}-error` : undefined
+  const falla = !!error
+  // Al pulsar Guardar, el foco salta al primer campo que falla
+  useEffect(() => {
+    if (falla && document.activeElement?.tagName === 'BUTTON') {
+      document.getElementById(id)?.focus()
+    }
+  }, [falla, id])
+
   return (
     <div className="campo">
       <label htmlFor={id}>{etiqueta}</label>
@@ -24,7 +32,9 @@ export function Campo({
 export function CampoTexto({ etiqueta, error, ...p }: Extra & ComponentProps<'input'>) {
   return (
     <Campo etiqueta={etiqueta} error={error}>
-      {(union) => <input type="text" className="hueco" {...p} {...union} />}
+      {(union) => (
+        <input type="text" className="hueco" autoComplete="off" {...p} {...union} />
+      )}
     </Campo>
   )
 }

@@ -21,8 +21,8 @@ export function Barras({ hoja }: { hoja: Hoja }) {
         ahora={vida?.ahora ?? 0}
         max={maximo(hoja, 'vida')}
       />
-      <Fila g={24} alinea="flex-end">
-        <div style={{ width: 416 }}>
+      <div className="barras-dobles">
+        <div>
           <Barra
             tamano="grande"
             tipo="sp"
@@ -37,7 +37,7 @@ export function Barras({ hoja }: { hoja: Hoja }) {
           xp={xp}
           vacia={!Object.keys(hoja.stats).length}
         />
-      </Fila>
+      </div>
     </Columna>
   )
 }

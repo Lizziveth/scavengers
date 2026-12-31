@@ -22,6 +22,7 @@ export function CabeceraEditable({ hoja, cambia, sube, guarda, guardando }: Prop
   return (
     <section className="cabecera-grande corta margen">
       <div className="fondo-escenario f-escenario" />
+      <h1 className="solo-lector">Editar la hoja de {hoja.nombre || '[nombre]'}</h1>
       <div className="textos">
         <Fila g={24} alinea="flex-start" className="nombre-y-apodo">
           <CampoTexto

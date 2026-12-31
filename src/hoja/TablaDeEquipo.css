@@ -55,6 +55,18 @@
   background: var(--seleccion);
   box-shadow: inset 2px 0 var(--runa);
 }
+/* Al deslizar la tabla, el nombre de la pieza se queda */
+@media (width < 1240px) {
+  .tabla-equipo th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    align-content: center;
+    height: 100%;
+    background: var(--fondo);
+  }
+}
+
 .tabla-equipo tfoot tr {
   min-height: 48px;
   border-top: 1px solid var(--laton);

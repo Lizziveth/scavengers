@@ -9,6 +9,29 @@
   box-sizing: border-box;
   font-variant-numeric: lining-nums tabular-nums !important;
 }
+:root {
+  color-scheme: dark;
+  /* Lo que mide el menú. En pantallas pequeñas ocupa dos filas */
+  --alto-menu: 72px;
+}
+html {
+  /* Al ir a un título, que no quede pegado al borde */
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+a,
+button,
+label,
+summary,
+select {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: var(--seleccion);
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
 body {
   margin: 0;
   min-height: 100vh;
@@ -45,4 +68,28 @@ textarea {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+@media (width < 1024px) {
+  :root {
+    --alto-menu: 128px;
+    --t-nombre: 700 56px/60px 'Cinzel Decorative', serif;
+    --t-titulo: 700 40px/48px var(--cinzel);
+  }
+}
+@media (width < 768px) {
+  :root {
+    --t-nombre: 700 34px/38px 'Cinzel Decorative', serif;
+    --t-titulo: 700 32px/40px var(--cinzel);
+    --t-titulo-medio: 700 24px/32px var(--cinzel);
+    --t-subtitulo: 700 20px/28px var(--cinzel);
+    --t-numero-grande: 700 36px/40px var(--cinzel);
+    --t-numero: 700 32px/36px var(--cinzel);
+    --t-numero-fila: 700 20px/28px var(--cinzel);
+    --t-lore: italic 400 19px/28px Alegreya, serif;
+  }
+  /* 20 a cada lado, o más si el móvil tiene la pantalla recortada */
+  .margen {
+    padding-right: max(20px, env(safe-area-inset-right));
+    padding-left: max(20px, env(safe-area-inset-left));
+  }
 }

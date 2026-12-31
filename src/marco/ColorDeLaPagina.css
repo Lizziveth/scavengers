@@ -55,3 +55,18 @@
 .color[aria-pressed='true'] {
   border-color: var(--runa);
 }
+@media (width < 1024px) {
+  .panel-color {
+    top: calc(var(--alto-menu) + 8px);
+  }
+}
+@media (width < 768px) {
+  .panel-color {
+    right: 16px;
+  }
+  .color {
+    width: calc(50% - 6px);
+    gap: 12px;
+    padding: 0 12px;
+  }
+}

@@ -14,6 +14,7 @@ import { EditarModificador } from '../hoja/ventanas/EditarModificador.tsx'
 import { EquipoPuesto } from '../hoja/ventanas/EquipoPuesto.tsx'
 import { Modificadores } from '../hoja/ventanas/Modificadores.tsx'
 import type { Modificador } from '../lib/calculadora/tipos.ts'
+import { useEstrecha } from '../lib/ancho.ts'
 import { useCalculadora } from '../lib/calculadora/useCalculadora.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
 import { agrupar } from '../lib/hoja/habilidades.ts'
@@ -32,6 +33,7 @@ export default function Calculadora() {
   const hoja = useHojaActual()
   const c = useCalculadora(hoja)
   const [notas] = useSearchParams()
+  const estrecha = useEstrecha()
   const modo = notas.get('modo') === 'defensa' ? 'defensa' : 'ataque'
   const { data: origenes = [] } = useOrigenes()
   const { data: habilidades = [], mutate } = useHabilidades(hoja.id)
@@ -44,6 +46,22 @@ export default function Calculadora() {
         abre: (m: Modificador) => setAbierta({ que: 'modificador', m }),
       }
     : {}
+  /** A la izquierda en escritorio. En tableta y móvil, debajo de lo que calculas */
+  const loQueCambia = (
+    <Columna key="cambia" g={40}>
+      <Armas
+        c={c}
+        conDano={modo === 'ataque'}
+        abre={() => setAbierta({ que: 'equipo' })}
+      />
+      <TusModificadores
+        c={c}
+        modo={modo}
+        verTodos={() => setAbierta({ que: 'todos' })}
+        {...edita}
+      />
+    </Columna>
+  )
 
   return (
     <div className="margen">
@@ -72,19 +90,7 @@ export default function Calculadora() {
       </div>
       <section className="placa resultados f-superficie" aria-label="Resultados">
         <div className="dos-partes">
-          <Columna g={40}>
-            <Armas
-              c={c}
-              conDano={modo === 'ataque'}
-              abre={() => setAbierta({ que: 'equipo' })}
-            />
-            <TusModificadores
-              c={c}
-              modo={modo}
-              verTodos={() => setAbierta({ que: 'todos' })}
-              {...edita}
-            />
-          </Columna>
+          {!estrecha && loQueCambia}
           {modo === 'defensa' ? (
             <Defensa
               c={c}
@@ -96,6 +102,7 @@ export default function Calculadora() {
               anade={c.puede ? () => setAbierta({ que: 'habilidad' }) : undefined}
             />
           )}
+          {estrecha && loQueCambia}
         </div>
         {modo === 'ataque' && <StatsEnCombate c={c} />}
       </section>

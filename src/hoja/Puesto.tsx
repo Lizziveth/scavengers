@@ -43,7 +43,7 @@ export function Puesto({ puesto, objeto, alPulsar }: Props) {
     <>
       <span className="nicho f-nicho">
         {foto ? (
-          <img className="foto" src={foto} alt="" />
+          <img className="foto" src={foto} alt="" loading="lazy" />
         ) : (
           <Silueta puesto={puesto} />
         )}

@@ -10,10 +10,10 @@ import { EditarCompanero } from '../hoja/ventanas/EditarCompanero.tsx'
 import { EditarConjunto } from '../hoja/ventanas/EditarConjunto.tsx'
 import { EditarObjeto } from '../hoja/ventanas/EditarObjeto.tsx'
 import { EquipoPuesto } from '../hoja/ventanas/EquipoPuesto.tsx'
+import { useEdicion } from '../lib/ancho.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
 import { equipadoEn, paraPuesto, PUESTOS } from '../lib/hoja/equipo.ts'
 import type { Companero, Objeto } from '../lib/hoja/tipos.ts'
-import { useQuien } from '../lib/quien.ts'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 type Abierta =
   | { que: 'equipo' }
@@ -23,7 +23,7 @@ type Abierta =
   | { que: 'companero'; companero?: Companero }
 export default function Inventario() {
   const hoja = useHojaActual()
-  const puede = useQuien().puedeEditar(hoja.dueno)
+  const puede = useEdicion(hoja.dueno)
   const [abierta, setAbierta] = useState<Abierta | null>(null)
   const abre = (a: Abierta) => setAbierta(a)
   const p = { hoja, cierra: () => setAbierta(null) }

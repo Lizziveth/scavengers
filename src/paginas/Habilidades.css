@@ -5,7 +5,33 @@
   align-items: start;
   padding-top: 80px;
 }
-.cuerpo-habilidades > nav {
+@media (width < 1240px) {
+  .cuerpo-habilidades {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+@media (width < 1024px) {
+  .cuerpo-habilidades {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 40px;
+  }
+}
+.encabezado-de-lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+}
+@media (width < 768px) {
+  .encabezado-de-lista > .busqueda {
+    width: 100% !important;
+  }
+}
+.cuerpo-habilidades > nav,
+.cuerpo-habilidades details > nav {
   display: flex;
   flex-direction: column;
   gap: 16px;

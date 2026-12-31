@@ -78,3 +78,88 @@
 .filtros > .campo {
   width: 176px;
 }
+@media (width < 1240px) {
+  .galeria {
+    gap: 0 24px;
+  }
+  .mis-personajes {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 16px;
+  }
+  .mis-personajes > h2 {
+    width: auto;
+  }
+  .mis-personajes .mio {
+    gap: 24px;
+    height: auto;
+    padding-block: 16px;
+  }
+  .mis-personajes .mio > :first-child {
+    padding-bottom: 0;
+  }
+  .mis-personajes .retrato {
+    width: 72px !important;
+    height: 96px !important;
+  }
+  .mis-personajes .mio > div {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+}
+@media (width < 1024px) {
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 56px 32px;
+  }
+  .galeria > div {
+    gap: 56px;
+  }
+  .mis-personajes .mio {
+    flex-wrap: wrap;
+    gap: 16px 24px;
+  }
+  .mis-personajes .mio > :first-child {
+    flex: 1 1 100% !important;
+  }
+  .mis-personajes .mio > :is(:nth-child(2), :nth-child(3)) {
+    flex: 1 1 160px;
+  }
+}
+@media (width < 768px) {
+  .galeria {
+    gap: 40px 16px;
+  }
+  .galeria > div {
+    gap: 40px;
+  }
+  .galeria > :nth-child(even) {
+    padding-top: 0;
+  }
+  .tarjeta-personaje > div > div:first-child,
+  .tarjeta-personaje .recursos {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .tarjeta-personaje .sobresale {
+    top: -30px;
+  }
+  .mis-personajes {
+    padding: 16px 16px 0;
+  }
+  .mis-personajes .mio > :is(:nth-child(2), :nth-child(3)) {
+    flex: 1 1 calc(50% - 12px);
+  }
+  .mis-personajes .mio > .boton {
+    width: 100%;
+  }
+  .filtros,
+  .filtros > .campo {
+    width: 100%;
+  }
+  .filtros {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

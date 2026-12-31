@@ -21,6 +21,8 @@ export function Menu() {
   const { perfil } = useQuien()
   const { pathname } = useLocation()
   const [abierta, setAbierta] = useState(false)
+  const [desplegado, setDesplegado] = useState(false)
+
   const cierra = () => setAbierta(false)
   return (
     <header className="menu margen">
@@ -28,9 +30,23 @@ export function Menu() {
         <span className="t-logo">Scavengers</span>
         <Icono nombre="latido" color="var(--runa)" />
       </Link>
-      <nav aria-label="Principal">
+      <Boton
+        bajo
+        className="abre-menu"
+        aria-expanded={desplegado}
+        aria-controls="principal"
+        onClick={() => setDesplegado(!desplegado)}
+      >
+        {desplegado ? 'Cerrar' : 'Menú'}
+      </Boton>
+      <nav
+        id="principal"
+        aria-label="Principal"
+        className={desplegado ? 'desplegado' : ''}
+        onKeyDown={(e) => e.key === 'Escape' && setDesplegado(false)}
+      >
         {ENLACES.map(([a, texto]) => (
-          <NavLink key={a} to={a} end={a === '/'}>
+          <NavLink key={a} to={a} end={a === '/'} onClick={() => setDesplegado(false)}>
             <span>{texto}</span>
             <Rombo color="var(--runa)" />
           </NavLink>

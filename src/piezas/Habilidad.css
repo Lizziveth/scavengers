@@ -144,3 +144,53 @@
   flex: none;
   width: 264px;
 }
+@media (width < 1240px) {
+  .filtros-de-tipo {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (width < 768px) {
+  .filtros-de-tipo {
+    gap: 8px;
+  }
+  .filtros-de-tipo > .filtro-de-tipo {
+    gap: 8px;
+    height: 56px;
+    padding: 0 8px;
+  }
+  .filtro-de-tipo > svg {
+    width: 16px;
+    height: 18px;
+  }
+  .filtro-de-tipo b {
+    font: var(--t-boton);
+  }
+  /* Tipo y nombre arriba; lo que hace, debajo y a todo el ancho */
+  .fila-habilidad {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .fila-habilidad > .tipo {
+    width: auto;
+  }
+  .fila-habilidad > .nombre {
+    flex: 1 1 60%;
+    order: -1;
+    width: auto;
+  }
+  .fila-habilidad > .efecto {
+    flex: 1 1 100%;
+  }
+  .habilidad-abierta .detalle {
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 0;
+  }
+  .habilidad-abierta .detalle > div {
+    width: auto;
+  }
+  .habilidad-abierta > :first-child {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}
