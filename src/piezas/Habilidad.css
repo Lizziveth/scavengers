@@ -3,6 +3,9 @@
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
+.filtros-de-tipo.cinco {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 .filtro-de-tipo {
   display: flex;
   align-items: center;
@@ -145,11 +148,15 @@
   width: 264px;
 }
 @media (width < 1240px) {
-  .filtros-de-tipo {
+  .filtros-de-tipo,
+  .filtros-de-tipo.cinco {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (width < 768px) {
+  .filtros-de-tipo.cinco {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .filtros-de-tipo {
     gap: 8px;
   }

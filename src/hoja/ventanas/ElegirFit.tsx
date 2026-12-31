@@ -20,7 +20,7 @@ function Elegible({ f, falta, elegido, elige }: PropsFila) {
       disabled={!!falta}
       onClick={elige}
     >
-      <Peso n={f.peso} />
+      <Peso n={f.peso ?? '[n]'} />
       <span className="texto">
         <span className="clave">{f.nombre}</span>
         <span className="suave">{falta ?? f.efecto}</span>

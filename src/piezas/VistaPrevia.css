@@ -1,0 +1,61 @@
+.vista-previa {
+  position: relative;
+  width: 320px;
+  background: var(--elevado);
+  border: 1px solid var(--laton-60);
+  box-shadow: var(--elevacion);
+  color: var(--texto);
+  font: var(--t-cuerpo);
+  text-align: left;
+}
+.vista-previa > .banda {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-bottom: 1px solid var(--laton);
+  background: #b8955e24;
+}
+.vista-previa > .cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 16px;
+}
+.vista-previa .suave b {
+  color: var(--texto);
+}
+.banda.b-debuff {
+  background: #b08cea24;
+  border-color: var(--debuff);
+}
+.banda.b-dano {
+  background: #ee746824;
+  border-color: var(--dano);
+}
+.banda.b-buff {
+  background: #e8a33d24;
+  border-color: var(--buff);
+}
+.banda.b-cura {
+  background: #4fb38924;
+  border-color: var(--cura);
+}
+.banda.b-utilidad {
+  background: #6f9bee24;
+  border-color: var(--utilidad);
+}
+.banda.b-pasiva {
+  background: #a9a2b824;
+  border-color: var(--pasiva);
+}
+/* La que flota: la coloca ConVista y va por encima de todo */
+.flotante {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 8px;
+  background: none;
+  border: 0;
+  overflow: visible;
+}

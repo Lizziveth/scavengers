@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { Columna } from './Caja.tsx'
+import { ConVista } from './ConVista.tsx'
 import { Accion } from './Enlace.tsx'
 import { Badge } from './Etiqueta.tsx'
 import { Rombo } from './Rombo.tsx'
@@ -32,10 +33,19 @@ type Props = {
   /** Adónde lleva el nombre, o qué hace al pulsarlo */
   a?: string
   alPulsar?: () => void
+  /** Es el que se buscaba: se marca y la página baja hasta él */
+  marcado?: boolean
 }
-export function FilaDeFit({ nombre, efecto, etiqueta, peso, a, alPulsar }: Props) {
+function alLlegar(fila: HTMLElement | null) {
+  fila?.scrollIntoView({ block: 'center' })
+}
+export function FilaDeFit(p: Props) {
+  const { nombre, efecto, etiqueta, peso, a, alPulsar, marcado } = p
   return (
-    <div className="fila-fit">
+    <div
+      className={marcado ? 'fila-fit marcado' : 'fila-fit'}
+      ref={marcado ? alLlegar : undefined}
+    >
       {peso !== undefined && <Peso n={peso} />}
       <div className="texto">
         {alPulsar && (
@@ -44,9 +54,11 @@ export function FilaDeFit({ nombre, efecto, etiqueta, peso, a, alPulsar }: Props
           </button>
         )}
         {a && !alPulsar && (
-          <Link to={a} className="clave">
-            {nombre}
-          </Link>
+          <ConVista de={nombre}>
+            <Link to={a} className="clave">
+              {nombre}
+            </Link>
+          </ConVista>
         )}
         {!a && !alPulsar && <span className="t-boton">{nombre}</span>}
         <p className="suave">{efecto}</p>

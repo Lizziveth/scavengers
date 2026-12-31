@@ -8,25 +8,29 @@ import { Accion } from './Enlace.tsx'
 import { Badge, Chip } from './Etiqueta.tsx'
 import { Gema, Rombo } from './Rombo.tsx'
 import './Habilidad.css'
-const ORDEN: TipoDeHabilidad[] = [
-  'dano',
-  'buff',
-  'debuff',
-  'utilidad',
-  'cura',
-  'pasiva',
-]
+type UnTipo = [clave: string, texto: string, gema: TipoDeHabilidad]
+const ORDEN = (['dano', 'buff', 'debuff', 'utilidad', 'cura', 'pasiva'] as const).map(
+  (tipo): UnTipo => [tipo, TIPOS[tipo], tipo],
+)
+
 type PropsFiltros = {
   /** Cuántas hay de cada tipo */
   cuentas: Record<string, number>
   elegido: string
   elige: (tipo: string) => void
   apagados?: boolean
+  /** Si no son los de habilidad: los de estados */
+  tipos?: UnTipo[]
 }
-export function FiltrosDeTipo({ cuentas, elegido, elige, apagados }: PropsFiltros) {
+export function FiltrosDeTipo(p: PropsFiltros) {
+  const { cuentas, elegido, elige, apagados, tipos = ORDEN } = p
   return (
-    <div className="filtros-de-tipo" role="group" aria-label="Tipo de habilidad">
-      {ORDEN.map((tipo) => (
+    <div
+      className={tipos === ORDEN ? 'filtros-de-tipo' : 'filtros-de-tipo cinco'}
+      role="group"
+      aria-label="Tipo"
+    >
+      {tipos.map(([tipo, texto, gema]) => (
         <button
           key={tipo}
           type="button"
@@ -35,10 +39,10 @@ export function FiltrosDeTipo({ cuentas, elegido, elige, apagados }: PropsFiltro
           disabled={apagados}
           onClick={() => elige(elegido === tipo ? '' : tipo)}
         >
-          <Gema tipo={tipo} ancho={32} alto={36} />
+          <Gema tipo={gema} ancho={32} alto={36} />
           <span>
             <b className="t-numero-fila">{cuentas[tipo] ?? 0}</b>
-            <span className="t-dato">{TIPOS[tipo]}</span>
+            <span className="t-dato">{texto}</span>
           </span>
         </button>
       ))}

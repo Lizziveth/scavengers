@@ -36,6 +36,35 @@
 .busqueda input::-webkit-search-cancel-button {
   display: none;
 }
+.busqueda.grande {
+  gap: 16px;
+  height: 88px;
+  padding: 0 24px;
+  box-shadow: var(--hundido);
+}
+.busqueda.grande:has(button) {
+  border-color: var(--runa);
+}
+.busqueda.grande:focus-within {
+  box-shadow: var(--foco);
+}
+.busqueda.grande > input {
+  height: 100%;
+  font: var(--t-titulo-medio);
+}
+.busqueda.grande > button {
+  margin-right: 0;
+}
+@media (width < 768px) {
+  .busqueda.grande {
+    gap: 8px;
+    height: 64px;
+    padding: 0 16px;
+  }
+  .busqueda.grande > input {
+    font: var(--t-subtitulo);
+  }
+}
 .busqueda button {
   display: grid;
   place-items: center;

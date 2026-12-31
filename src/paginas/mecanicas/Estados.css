@@ -1,0 +1,62 @@
+.fila-de-estado {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 88px;
+  padding: 0 16px;
+  border-top: 1px solid var(--borde-60);
+  color: var(--texto);
+  text-decoration: none;
+}
+.fila-de-estado > .nombre {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 184px;
+}
+.fila-de-estado > .tipo {
+  display: flex;
+  flex: none;
+  width: 144px;
+}
+.fila-de-estado > .efecto {
+  flex: 1;
+  min-width: 0;
+  color: var(--texto-suave);
+}
+.fila-de-estado > .niveles {
+  flex: none;
+  width: 80px;
+  color: var(--texto-suave);
+  text-align: right;
+}
+.fila-de-estado:hover {
+  background: var(--seleccion);
+  box-shadow: inset 2px 0 var(--runa);
+}
+.fila-de-estado:hover > :is(.efecto, .niveles) {
+  color: var(--texto);
+}
+.cargar-mas {
+  padding-top: 24px;
+  border-top: 1px solid var(--borde-60);
+}
+@media (width < 1024px) {
+  .fila-de-estado {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 16px 8px;
+  }
+  .fila-de-estado > .nombre {
+    flex: 1;
+    min-width: 160px;
+  }
+  .fila-de-estado > :is(.tipo, .niveles) {
+    width: auto;
+  }
+  .fila-de-estado > .efecto {
+    flex: none;
+    order: 1;
+    width: 100%;
+  }
+}

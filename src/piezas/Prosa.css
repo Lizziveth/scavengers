@@ -1,0 +1,19 @@
+.prosa {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.prosa > p {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.prosa.relato {
+  gap: 24px;
+  font: var(--t-lore);
+}
+.prosa.con-capital > p:first-child::first-letter {
+  float: left;
+  margin: 4px 16px 0 0;
+  color: var(--laton);
+  font: var(--t-capital);
+}

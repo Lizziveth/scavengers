@@ -1,0 +1,116 @@
+.abecedario {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+  box-shadow: var(--hundido-fino);
+  font: var(--t-boton);
+}
+.abecedario > * {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+}
+.abecedario > a {
+  border-radius: 2px;
+  color: var(--runa);
+  text-decoration: none;
+}
+.abecedario > a:hover {
+  background: var(--seleccion);
+}
+.abecedario > span {
+  color: var(--texto-suave);
+  opacity: 0.8;
+}
+.terminos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 72px;
+  align-items: start;
+  padding-top: 48px;
+}
+.terminos > :is([role], .suave) {
+  grid-column: 1 / -1;
+}
+.letra {
+  display: flex;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--borde-60);
+  scroll-margin-top: 24px;
+}
+.letra > h2 {
+  flex: none;
+  width: 136px;
+  font: var(--t-capital);
+}
+.letra > dl {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  margin: 0;
+  padding-top: 20px;
+}
+.letra > dl > div {
+  scroll-margin-top: 24px;
+}
+.letra > dl > div:target > dt {
+  color: var(--runa);
+}
+.letra dt {
+  margin-bottom: 4px;
+}
+.letra dd {
+  margin: 0;
+}
+@media (width < 1240px) {
+  .abecedario > * {
+    width: auto;
+    flex: 1;
+  }
+  .terminos {
+    gap: 0 40px;
+  }
+  .letra > h2 {
+    width: 72px;
+    font: var(--t-numero-pieza);
+  }
+  .letra > dl {
+    padding-top: 8px;
+  }
+}
+@media (width < 1024px) {
+  .terminos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (width < 768px) {
+  .abecedario {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .abecedario > a {
+    flex: none;
+    width: 44px;
+  }
+  /* Las letras vacías solo ocuparían sitio */
+  .abecedario > span {
+    display: none;
+  }
+  .letra {
+    gap: 16px;
+  }
+  .letra > h2 {
+    width: 40px;
+    font: var(--t-numero);
+  }
+  .letra > dl {
+    padding-top: 8px;
+  }
+}

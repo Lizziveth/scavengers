@@ -1,0 +1,49 @@
+.cabecera-de-wiki {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+}
+.cabecera-de-wiki > .fondo-escenario {
+  position: absolute;
+  inset: calc(-64px - var(--alto-menu)) 0 0;
+  z-index: -1;
+}
+.nombre-enorme {
+  font:
+    900 178px / 200px 'Cinzel Decorative',
+    serif;
+  overflow-wrap: anywhere;
+}
+.nombre-enorme.mediano {
+  font-size: 128px;
+  line-height: 136px;
+}
+@media (width < 1240px) {
+  .nombre-enorme {
+    font-size: 128px;
+    line-height: 136px;
+  }
+  .nombre-enorme.mediano {
+    font-size: 88px;
+    line-height: 96px;
+  }
+}
+.cabecera-de-wiki .titulo-de-pagina p {
+  white-space: nowrap;
+}
+@media (width < 1024px) {
+  .cabecera-de-wiki {
+    min-height: 0 !important;
+    padding-bottom: 32px;
+  }
+}
+@media (width < 768px) {
+  .cabecera-de-wiki {
+    padding-top: 24px !important;
+  }
+  .nombre-enorme,
+  .nombre-enorme.mediano {
+    font-size: 56px;
+    line-height: 64px;
+  }
+}

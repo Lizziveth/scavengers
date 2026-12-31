@@ -1,0 +1,45 @@
+.quien-es {
+  display: flex;
+  align-items: flex-end;
+  gap: 40px;
+}
+.quien-es > div:last-child {
+  min-width: 0;
+}
+.quien-es .prosa {
+  max-width: 640px;
+}
+.quien-es.propia > .retrato.vacio {
+  border: 1px dashed var(--laton);
+}
+.evoluciones {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 32px;
+}
+.nombre-fuerte {
+  color: var(--texto);
+  font: var(--t-boton);
+}
+@media (width >= 1024px) {
+  .evoluciones.con-cima {
+    padding-right: 200px;
+  }
+  /* Con pocas ramas, la columna no puede ser más baja que su arco */
+  .evoluciones.con-cima {
+    min-height: 200px;
+  }
+}
+@media (width >= 1240px) {
+  .evoluciones.con-cima {
+    padding-right: 264px;
+  }
+}
+@media (width < 768px) {
+  .quien-es {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}

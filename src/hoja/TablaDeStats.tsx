@@ -1,4 +1,3 @@
-import { Link } from 'react-router'
 import { puntosDeStat } from '../lib/hoja/niveles.ts'
 import {
   coste,
@@ -14,6 +13,7 @@ import { Columna } from '../piezas/Caja.tsx'
 import { Dato } from '../piezas/Dato.tsx'
 import { Peso } from '../piezas/FilaDeFit.tsx'
 import { Numero } from '../piezas/Numero.tsx'
+import { Clave } from '../piezas/Texto.tsx'
 const COLUMNAS = 'Base,Nivel,Evo,Bonos,Equipo,Armas,De 20'.split(',')
 const VACIA: Partes = { base: 0, nivel: 0, evo: 0, bonos: 0 }
 /** Lo máximo que se pone en Nivel. Después van a De 20 */
@@ -93,13 +93,7 @@ export function TablaDeStats({ hoja, bases, cambia }: Props) {
           {fit && (
             <>
               {': '}
-              <Link
-                to={`/mecanicas/fits?q=${encodeURIComponent(fit)}`}
-                className="en-linea"
-              >
-                {fit}
-              </Link>
-              .
+              <Clave nombre={fit} />.
             </>
           )}
         </p>

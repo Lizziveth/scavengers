@@ -1,0 +1,60 @@
+@import './Estados.css';
+.razas {
+  display: grid;
+  grid-template-columns: 363px minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  padding-top: 40px;
+}
+.lado-de-la-raza {
+  position: sticky;
+  top: 24px;
+}
+.raza-senalada {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+.lista-de-razas {
+  padding-top: 88px;
+}
+.fila-de-estado.de-raza {
+  min-height: 96px;
+}
+.de-raza > b {
+  flex: none;
+  width: 176px;
+}
+.fila-de-estado.de-raza > .niveles {
+  width: 96px;
+}
+@media (width < 1240px) {
+  .razas {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 40px;
+  }
+  .raza-senalada > .retrato {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 363 / 496;
+  }
+}
+@media (width < 1024px) {
+  .razas {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 40px;
+  }
+  .lado-de-la-raza {
+    display: none;
+  }
+  .lista-de-razas {
+    padding-top: 40px;
+  }
+  .de-raza > b {
+    flex: 1;
+  }
+  .fila-de-estado.de-raza > .niveles {
+    width: auto;
+  }
+}

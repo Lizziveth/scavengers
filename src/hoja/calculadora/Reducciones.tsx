@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode } from 'react'
-import { Link } from 'react-router'
 import {
   ELEMENTOS,
   enPorciento,
@@ -15,24 +14,13 @@ import { numero } from '../../lib/numeros.ts'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { Dato } from '../../piezas/Dato.tsx'
 import { Accion } from '../../piezas/Enlace.tsx'
-import '../../piezas/FilaDeFit.css'
+import { Clave } from '../../piezas/Texto.tsx'
 type Props = {
   c: Calculadora
   fuentes: Fuente[]
   recibido: Recibido
   /** Abre la ventana de las reducciones. Solo quien puede editar */
   edita?: () => void
-}
-/** Un nombre que lleva a su página de Mecánicas */
-function Clave({ pagina, children }: { pagina: string; children: string }) {
-  return (
-    <Link
-      className="en-linea"
-      to={`/mecanicas/${pagina}?q=${encodeURIComponent(children)}`}
-    >
-      {children}
-    </Link>
-  )
 }
 export function Reducciones({ c, fuentes, recibido, edita }: Props) {
   const { combate, hoja } = c
@@ -114,8 +102,7 @@ export function Reducciones({ c, fuentes, recibido, edita }: Props) {
                 <b className="t-boton">
                   {numero(Math.floor(cuanto(umbral.efecto.cantidad, combate.valores)))}
                 </b>{' '}
-                un golpe físico no hace nada:{' '}
-                <Clave pagina="fits">{umbral.nombre}</Clave>.
+                un golpe físico no hace nada: <Clave nombre={umbral.nombre} />.
               </>
             )}
           </p>
@@ -146,7 +133,7 @@ export function Inmunidades({ c, edita }: { c: Calculadora; edita?: () => void }
           {g.cuales.map((nombre, i) => (
             <Fragment key={nombre}>
               {i > 0 && ', '}
-              <Clave pagina="estados">{nombre}</Clave>
+              <Clave nombre={nombre} />
             </Fragment>
           ))}
           .

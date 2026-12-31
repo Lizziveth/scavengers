@@ -1,0 +1,101 @@
+.portada-de-objeto > .margen {
+  position: relative;
+  min-height: 520px;
+  padding-top: 24px;
+}
+.portada-de-objeto h1 {
+  max-width: calc(100% - 451px);
+  margin: 8px 0 0 -6px;
+  text-wrap: balance;
+}
+.portada-de-objeto .volver {
+  display: inline-flex;
+}
+.portada-de-objeto > .margen > :is(.hueco-de-objeto, .retrato) {
+  position: absolute;
+  top: 40px;
+  right: max(min(80px, 5.56vw), calc((100% - 1280px) / 2));
+  width: 411px;
+  height: 411px;
+}
+/* La escena ocupa todo el ancho y el nombre va encima, abajo */
+.portada-de-objeto.con-escena > .margen {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 704px;
+  padding-bottom: 24px;
+}
+.con-escena .volver {
+  margin-bottom: auto;
+  padding: 4px 16px;
+  background: var(--grano), var(--fondo);
+  border-radius: 2px;
+}
+.con-escena h1 {
+  max-width: none;
+  text-shadow: 0 2px 12px var(--velo-pantalla);
+}
+.escena {
+  position: absolute;
+  top: calc(64px + var(--alto-menu));
+  left: 0;
+  width: 100%;
+  height: 708px;
+  overflow: hidden;
+}
+.escena > img {
+  display: block;
+  width: 100%;
+  height: 804px;
+  object-fit: cover;
+}
+.escena > i {
+  position: absolute;
+  inset: auto 0 0;
+  height: 420px;
+}
+.con-ficha.del-objeto {
+  padding-top: 48px;
+}
+.ficha-de-raza.de-objeto {
+  width: 363px;
+}
+@media (width < 1240px) {
+  .portada-de-objeto > .margen > :is(.hueco-de-objeto, .retrato) {
+    width: 300px;
+    height: 300px;
+  }
+  .portada-de-objeto > .margen {
+    min-height: 400px;
+  }
+}
+@media (width < 1024px) {
+  .portada-de-objeto > .margen {
+    min-height: 0;
+  }
+  .portada-de-objeto h1 {
+    max-width: none;
+  }
+  .con-ficha > .ficha-de-raza.de-objeto {
+    width: auto;
+  }
+  .portada-de-objeto > .margen > :is(.hueco-de-objeto, .retrato) {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin-top: 32px;
+  }
+  .portada-de-objeto.con-escena > .margen {
+    min-height: 480px;
+  }
+  .escena {
+    height: 484px;
+  }
+  .escena > img {
+    height: 484px;
+  }
+  .escena > i {
+    height: 280px;
+  }
+}

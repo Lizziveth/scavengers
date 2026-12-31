@@ -5,6 +5,13 @@
   padding: 16px 0;
   border-top: 1px solid var(--borde-60);
 }
+/* El fondo se sale 16 por cada lado, sin mover el texto */
+.fila-fit.marcado {
+  margin: 0 -16px;
+  padding: 16px;
+  background: var(--seleccion);
+  box-shadow: inset 2px 0 var(--runa);
+}
 .fila-fit .texto {
   display: flex;
   flex: 1;

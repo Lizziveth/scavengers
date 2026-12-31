@@ -1,0 +1,149 @@
+.cabecera-de-evolucion {
+  position: relative;
+  padding-top: 24px;
+}
+/* Los arcos acaban en el borde del fondo; los nombres quedan debajo */
+.camino {
+  display: grid;
+  grid-template-columns: repeat(6, 176px);
+  align-items: end;
+  justify-content: space-between;
+  height: 468px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cabecera-de-evolucion > .camino {
+  margin-top: -64px;
+}
+.peldano {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 16px;
+}
+.peldano > .retrato {
+  width: 176px !important;
+}
+.peldano:not(.actual, .final) > .retrato > svg {
+  display: none !important;
+}
+.peldano > .retrato:not(.vacio) {
+  border: 1px solid var(--laton-60);
+  box-shadow: none;
+}
+.peldano.actual > .retrato {
+  border: 1px solid var(--runa);
+  box-shadow: 0 0 16px var(--brillo);
+}
+.peldano.actual > .retrato.vacio {
+  background: var(--grano), linear-gradient(var(--nicho-1), var(--nicho-2));
+}
+.peldano.final > .retrato {
+  border: 1px solid var(--godlike);
+}
+.peldano.final > .retrato.vacio {
+  gap: 0;
+  background: var(--grano), linear-gradient(#1e1514, #6b5228);
+  box-shadow: none;
+  font-size: 0;
+}
+.peldano.final polygon {
+  stroke: var(--godlike);
+}
+.peldano > a {
+  display: flex;
+  flex-direction: column;
+  height: 44px;
+  color: var(--texto);
+  text-decoration: none;
+}
+/* Sin poder subir imagen, el arco entero es el enlace */
+.peldano > div.retrato + a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.peldano > a:hover > b {
+  color: var(--runa);
+}
+.peldano.final > a > b {
+  color: var(--godlike);
+}
+.requisitos-y-bonos {
+  display: grid;
+  grid-template-columns: 411px minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+}
+.requisitos > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.requisitos li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-top: 1px solid var(--borde-60);
+}
+.bonos-al-evolucionar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 32px;
+}
+.bonos-al-evolucionar > div {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-top: 1px solid var(--borde-60);
+}
+.por-nivel {
+  padding-top: 12px;
+  border-top: 1px solid var(--borde-60);
+}
+@media (width < 1240px) {
+  .camino {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .peldano > .retrato {
+    width: 100% !important;
+  }
+  .requisitos-y-bonos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: 40px;
+  }
+}
+@media (width < 1024px) {
+  .cabecera-de-evolucion > .camino {
+    margin-top: 0;
+  }
+  .requisitos-y-bonos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* En el móvil el camino se desliza de lado */
+@media (width < 768px) {
+  .escenario:has(+ .cabecera-de-evolucion) {
+    height: 480px !important;
+  }
+  .camino {
+    display: flex;
+    justify-content: flex-start;
+    height: auto;
+    margin-right: -20px;
+    padding: 16px 16px 8px 0;
+    overflow-x: auto;
+  }
+  .peldano {
+    flex: none;
+    width: 112px;
+    height: 220px !important;
+  }
+  .bonos-al-evolucionar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+}

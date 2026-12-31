@@ -1,0 +1,180 @@
+.portada-de-raza > .margen {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding-top: 40px;
+}
+.relato-de-raza {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 696px;
+  min-width: 0;
+  margin-top: -16px;
+}
+.relato-de-raza > h1 {
+  margin: 8px 0 32px -8px;
+  white-space: nowrap;
+}
+/* Con imagen: ocupa la mitad izquierda y se funde con el fondo */
+.a-sangre > .margen {
+  position: relative;
+  justify-content: flex-end;
+  min-height: 768px;
+}
+.a-sangre .relato-de-raza {
+  flex: none;
+  width: 600px;
+}
+.a-sangre .relato-de-raza > h1 {
+  margin: 8px 11px 48px 0;
+  text-shadow: 0 2px 12px var(--velo-pantalla);
+  /* Crece hacia la izquierda, encima de la imagen */
+  align-self: flex-end;
+}
+.imagen-a-sangre {
+  position: absolute;
+  top: calc(64px + var(--alto-menu));
+  left: 0;
+  width: max(768px, calc(50% + 48px));
+  height: 700px;
+  overflow: hidden;
+}
+.imagen-a-sangre > img {
+  position: absolute;
+  top: -212px;
+  left: -9.1%;
+  width: 112%;
+  height: 1168px;
+  object-fit: cover;
+}
+.imagen-a-sangre > .fundido-derecha {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 368px;
+}
+.imagen-a-sangre > .fundido-abajo {
+  position: absolute;
+  inset: auto 0 0;
+  height: 136px;
+}
+.quien-la-representa {
+  position: absolute;
+  bottom: 22px;
+  left: max(min(80px, 5.56vw), calc((100% - 1280px) / 2));
+}
+.quien-la-representa > a {
+  color: var(--runa);
+  text-decoration: none;
+}
+.quien-la-representa > a:hover {
+  text-decoration: underline;
+}
+.con-ficha {
+  display: flex;
+  align-items: flex-start;
+  gap: 72px;
+}
+.con-ficha > :not(.ficha-de-raza) {
+  flex: 1;
+  min-width: 0;
+}
+.subrazas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 33px;
+}
+.subrazas > div {
+  padding: 16px 0;
+  border-top: 1px solid var(--laton-60);
+}
+.subrazas h3 {
+  margin-bottom: 4px;
+}
+.ficha-de-raza {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 16px;
+  width: 411px;
+  padding: 32px;
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+}
+.ficha-de-raza .dato:not(.largo) > :last-child {
+  text-align: right;
+}
+@media (width < 1240px) {
+  .a-sangre .relato-de-raza {
+    width: 50%;
+  }
+  .imagen-a-sangre {
+    width: 56%;
+  }
+  .imagen-a-sangre > .fundido-derecha {
+    width: 60%;
+  }
+  .portada-de-raza .retrato {
+    width: 300px !important;
+    height: 450px !important;
+  }
+  .con-ficha {
+    gap: 40px;
+  }
+  .ficha-de-raza {
+    width: 320px;
+    padding: 24px;
+  }
+}
+@media (width < 1024px) {
+  .portada-de-raza .retrato {
+    width: 200px !important;
+    height: 300px !important;
+  }
+  .con-ficha {
+    flex-direction: column;
+    gap: 56px;
+  }
+  .con-ficha > * {
+    align-self: stretch;
+    width: auto;
+  }
+  .con-ficha > .ficha-de-raza {
+    order: -1;
+  }
+}
+@media (width < 768px) {
+  .portada-de-raza > .margen {
+    flex-direction: column;
+    padding-top: 40px;
+  }
+  .relato-de-raza > h1 {
+    margin: 8px 0 24px;
+    white-space: normal;
+  }
+  .a-sangre > .margen {
+    min-height: 0;
+    padding-top: 300px;
+  }
+  .a-sangre .relato-de-raza,
+  .imagen-a-sangre {
+    width: 100%;
+  }
+  .a-sangre .relato-de-raza > h1 {
+    align-self: flex-start;
+    margin: 8px 0 24px;
+  }
+  .imagen-a-sangre {
+    height: 360px;
+  }
+  .imagen-a-sangre > .fundido-derecha {
+    display: none;
+  }
+  .quien-la-representa {
+    position: static;
+  }
+  .subrazas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

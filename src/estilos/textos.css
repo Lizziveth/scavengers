@@ -17,6 +17,12 @@
 .t-numero-grande {
   font: var(--t-numero-grande);
 }
+.t-numero-pieza {
+  font: var(--t-numero-pieza);
+}
+.t-capital {
+  font: var(--t-capital);
+}
 .t-numero {
   font: var(--t-numero);
 }

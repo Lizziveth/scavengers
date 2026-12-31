@@ -1,0 +1,20 @@
+.con-gema {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.selector-en-fila > .campo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+}
+.selector-en-fila .hueco {
+  width: 288px;
+}
+@media (width < 768px) {
+  .selector-en-fila,
+  .selector-en-fila .hueco {
+    width: 100%;
+  }
+}

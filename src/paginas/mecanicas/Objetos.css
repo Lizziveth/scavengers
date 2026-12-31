@@ -1,0 +1,74 @@
+.filtros-de-objetos .hueco {
+  width: 224px;
+}
+.objetos-de-wiki {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: -40px;
+  padding-bottom: 40px;
+}
+.fila-de-objeto {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 24px;
+  border-radius: 2px;
+  color: var(--texto);
+  text-decoration: none;
+}
+/* La segunda columna va 40 más abajo */
+.fila-de-objeto:nth-child(even) {
+  top: 40px;
+}
+.fila-de-objeto > .datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.bonos-y-cartas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+.fila-de-objeto:hover > .hueco-de-objeto {
+  border-color: var(--texto);
+}
+.fila-de-objeto:hover .t-subtitulo {
+  color: var(--runa);
+}
+@media (width < 1240px) {
+  .fila-de-objeto > .hueco-de-objeto {
+    width: 160px;
+    height: 160px;
+  }
+}
+@media (width < 1024px) {
+  .objetos-de-wiki {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    margin-top: 40px;
+  }
+  .fila-de-objeto:nth-child(even) {
+    top: 0;
+  }
+}
+@media (width < 768px) {
+  .fila-de-objeto {
+    gap: 16px;
+  }
+  .filtros-de-objetos {
+    flex: 1 0 100%;
+  }
+  .filtros-de-objetos > .campo {
+    flex: 1;
+    min-width: 0;
+  }
+  .filtros-de-objetos .hueco {
+    width: 100%;
+  }
+}

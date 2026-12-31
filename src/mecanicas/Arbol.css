@@ -1,0 +1,175 @@
+.arbol {
+  container-type: inline-size;
+}
+.columnas-del-arbol {
+  display: flex;
+  min-height: 68px;
+}
+.columnas-del-arbol > div {
+  display: flex;
+  flex-direction: column;
+}
+.lineas {
+  position: relative;
+}
+.lineas > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lineas li {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  height: 56px;
+}
+.lineas i {
+  height: 1.5px;
+  background: var(--laton);
+}
+.lineas > i {
+  position: absolute;
+}
+.lineas > .tronco {
+  width: 1.5px;
+}
+.lineas .conector {
+  flex: 1;
+}
+.lineas li:not(:has(.oculta, [aria-current])) > .conector {
+  margin-left: 12px;
+}
+/* El camino hasta la elegida, y lo que viene después */
+.lineas .encendido .conector,
+.lineas > .encendido {
+  background: var(--runa);
+}
+.lineas .encendido .conector {
+  height: 2px;
+}
+.lineas > .brazo.encendido {
+  height: 2px;
+  margin-top: -1px;
+}
+.lineas > .tronco.encendido {
+  width: 2px;
+}
+.nodo {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  border-radius: 2px;
+  color: var(--texto);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nodo > svg {
+  color: var(--laton);
+}
+.encendido .nodo {
+  font: var(--t-boton);
+}
+.encendido .nodo > svg {
+  color: var(--runa);
+}
+.nodo[aria-current],
+a.nodo:hover {
+  padding: 0 16px 0 12px;
+  background: var(--seleccion-opaca);
+  border: 1px solid var(--runa);
+  box-shadow: 0 0 16px var(--brillo);
+}
+/* La caja sale alrededor, sin mover el nombre */
+a.nodo:not([aria-current]):hover {
+  z-index: 1;
+  margin: 0 -17px 0 -13px;
+}
+a.nodo:hover > svg {
+  color: var(--runa);
+}
+.nodo.oculta {
+  padding: 0 16px 0 12px;
+  background: var(--fondo-liso);
+  border: 1px dashed var(--debuff);
+  color: var(--debuff);
+  font: var(--t-boton);
+}
+.nodo.oculta > svg {
+  color: var(--debuff);
+}
+.nodo.oculta:hover {
+  margin: 0 !important;
+}
+.nodo > .su-nivel {
+  display: none;
+}
+.columna-godlike {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  top: -300px;
+  right: 0;
+  bottom: 0;
+  width: 264px;
+  padding: 0 16px 80px;
+  border: 1px solid var(--godlike);
+  border-radius: 132px 132px 2px 2px;
+  box-shadow:
+    inset 0 0 0 7px var(--fondo-liso),
+    inset 0 0 0 8px #e8c36a99,
+    0 24px 48px #00000080;
+  color: var(--texto);
+  text-align: center;
+  text-decoration: none;
+}
+.columna-godlike > .t-titulo-medio {
+  color: var(--godlike);
+}
+a.columna-godlike:hover > .t-titulo-medio {
+  text-decoration: underline;
+}
+@media (width < 1240px) {
+  .columna-godlike {
+    width: 200px;
+  }
+  .columna-godlike > .t-titulo-medio {
+    font: var(--t-subtitulo);
+  }
+}
+@media (width < 1024px) {
+  .columna-godlike {
+    position: static;
+    width: auto;
+    margin-top: 24px;
+    padding: 32px 16px;
+    border-radius: 2px;
+  }
+}
+/* En el móvil no caben cuatro columnas: una lista, con cada nivel más adentro */
+@media (width < 768px) {
+  .columnas-del-arbol,
+  .lineas > i,
+  .lineas .conector {
+    display: none;
+  }
+  .lineas {
+    height: auto !important;
+  }
+  .lineas li {
+    position: static;
+    width: auto !important;
+    height: 48px;
+    margin-left: calc(var(--nivel) * 20px);
+  }
+  .nodo > .su-nivel {
+    display: inline;
+    margin-left: -12px;
+    color: var(--texto-suave);
+    font: var(--t-dato);
+  }
+}

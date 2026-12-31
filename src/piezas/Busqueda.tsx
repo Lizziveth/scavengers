@@ -6,10 +6,16 @@ type Props = {
   /** Buscar entre las 248 */
   texto: string
   ancho?: number
+  /** La de 88, con el texto como un título y cuántos hay */
+  grande?: string
 }
-export function Busqueda({ valor, cambia, texto, ancho = 280 }: Props) {
+export function Busqueda({ valor, cambia, texto, ancho = 280, grande }: Props) {
+  const grandota = grande !== undefined
   return (
-    <search className="busqueda" style={{ width: ancho }}>
+    <search
+      className={grandota ? 'busqueda grande' : 'busqueda'}
+      style={{ width: grandota ? undefined : ancho }}
+    >
       <Icono nombre="lupa" />
       <input
         type="search"
@@ -19,6 +25,11 @@ export function Busqueda({ valor, cambia, texto, ancho = 280 }: Props) {
         value={valor}
         onChange={(e) => cambia(e.target.value)}
       />
+      {valor && grande && (
+        <span className="suave" role="status">
+          {grande}
+        </span>
+      )}
       {valor && (
         <button
           type="button"

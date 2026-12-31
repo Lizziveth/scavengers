@@ -94,9 +94,6 @@
   gap: 4px;
   height: 100%;
 }
-.t-numero-pieza {
-  font: var(--t-numero-pieza);
-}
 /* Abajo, la placa: lo que cambia la cuenta y todas las habilidades */
 .placa.resultados {
   display: flex;

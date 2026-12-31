@@ -1,0 +1,40 @@
+.de-su-clase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.fila-habilidad.por-escribir {
+  pointer-events: none;
+}
+/* En la lista general, a la derecha va de quién es, con su enlace */
+.con-origen {
+  position: relative;
+}
+.con-origen:has(> .de-quien) > .fila-habilidad {
+  margin: 0;
+  width: 100%;
+  padding: 16px 112px 16px 16px;
+}
+.con-origen > .de-quien {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  justify-content: flex-end;
+  inset: 0 16px 0 auto;
+  width: 80px;
+  margin-block: auto;
+  height: 32px;
+  color: var(--runa);
+  font: var(--t-dato-fuerte);
+  text-align: right;
+  text-decoration: none;
+}
+.con-origen > .de-quien:hover {
+  text-decoration: underline;
+}
+@media (width >= 1240px) {
+  .de-su-clase.en-dos {
+    grid-template-columns: 411px minmax(0, 1fr);
+    gap: 72px;
+  }
+}
