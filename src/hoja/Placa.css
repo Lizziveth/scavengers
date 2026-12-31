@@ -90,3 +90,61 @@
 .placa-resumen b {
   color: var(--texto);
 }
+@media (width < 1240px) {
+  .placa.editable {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px;
+  }
+  .placa.editable > :first-child {
+    overflow-x: auto;
+  }
+  .fila-stat {
+    min-width: 720px;
+  }
+  .panel-puntos {
+    padding: 24px 0 0;
+    border-top: 1px solid var(--borde);
+    border-left: 0;
+  }
+  .stat {
+    padding: 16px;
+  }
+}
+@media (width < 1024px) {
+  .stat > :first-child {
+    flex-wrap: wrap;
+    gap: 0 8px !important;
+  }
+  .stat {
+    padding: 12px;
+  }
+  .stat .t-numero {
+    font-size: 28px;
+  }
+  .stat .t-dato {
+    white-space: nowrap;
+  }
+}
+@media (width < 768px) {
+  .placa-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat {
+    min-height: 0;
+  }
+  .stat:nth-child(5n + 1) {
+    border-left: 1px solid var(--borde);
+  }
+  .stat:nth-child(odd) {
+    border-left: 0;
+  }
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--borde);
+  }
+  .placa-resumen {
+    padding: 12px;
+  }
+  .placa-resumen > div {
+    margin-left: 0 !important;
+  }
+}

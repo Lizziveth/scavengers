@@ -1,7 +1,7 @@
+import { useEdicion } from '../lib/ancho.ts'
 import { useGuardarHoja } from '../lib/hoja/guardar.ts'
 import { maximo } from '../lib/hoja/stats.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'
-import { useQuien } from '../lib/quien.ts'
 import { Barra } from '../piezas/Barra.tsx'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 import { EnlaceBoton } from '../piezas/Enlace.tsx'
@@ -19,15 +19,17 @@ export function CabeceraCompacta({
   const { vida, sp, xp = 0 } = hoja.recursos
   const suyas = hoja.origenes.filter((o) => o.origen.tipo !== 'poder')
   const clases = suyas.map((o) => o.origen.nombre).join(', ') || '[clase], [raza]'
-  const puede = useQuien().puedeEditar(hoja.dueno)
+  const puede = useEdicion(hoja.dueno)
   const guardar = useGuardarHoja(hoja)
   return (
     <header className="cabecera-compacta">
       {fondo !== null && (
-        <div className="fondo-escenario f-escenario" style={{ height: fondo + 136 }} />
+        <div
+          className="fondo-escenario f-escenario"
+          style={{ height: `calc(${fondo + 64}px + var(--alto-menu))` }}
+        />
       )}
-
-      <Fila g={24} llena>
+      <Fila g={24} llena className="quien">
         {puede && !hoja.imagen ? (
           <SubeImagen
             texto="Subir"
@@ -44,7 +46,7 @@ export function CabeceraCompacta({
           </p>
         </Columna>
       </Fila>
-      <div style={{ width: 248 }}>
+      <div className="medida" style={{ width: 248 }}>
         <Barra
           tamano="fina"
           tipo="vida"
@@ -53,7 +55,7 @@ export function CabeceraCompacta({
           max={maximo(hoja, 'vida')}
         />
       </div>
-      <div style={{ width: 184 }}>
+      <div className="medida" style={{ width: 184 }}>
         <Barra
           tamano="fina"
           tipo="sp"
@@ -62,7 +64,7 @@ export function CabeceraCompacta({
           max={maximo(hoja, 'sp')}
         />
       </div>
-      <div style={{ width: 152 }}>
+      <div className="medida" style={{ width: 152 }}>
         <Experiencia tamano="fina" nivel={hoja.nivel} xp={xp} />
       </div>
       {puede && (

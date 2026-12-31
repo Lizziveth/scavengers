@@ -26,6 +26,7 @@ export function Retrato({ imagen, nombre, ancho, alto, vacio = 'Sin retrato' }: 
         alt={nombre}
         width={ancho}
         height={alto}
+        loading={ancho === 296 ? 'lazy' : undefined}
         onError={(e) => {
           const otra = direccion(imagen, '296x376')
           if (!e.currentTarget.src.endsWith(otra)) e.currentTarget.src = otra

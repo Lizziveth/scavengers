@@ -33,3 +33,11 @@
 .grupo > summary:hover > i {
   background: var(--laton);
 }
+.grupo > summary > :last-child {
+  white-space: nowrap;
+}
+@media (width < 1240px) {
+  .grupo:not(.fino) > summary > .suave {
+    display: none;
+  }
+}

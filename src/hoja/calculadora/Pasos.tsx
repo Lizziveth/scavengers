@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { numero, porcentaje } from '../../lib/numeros.ts'
+import { Rombo } from '../../piezas/Rombo.tsx'
 import './Calculadora.css'
 type PropsPaso = {
   titulo: string
@@ -37,16 +38,36 @@ export function RomboDeResultado({ arriba, n, abajo }: PropsRombo) {
   const texto = n === null ? '—' : numero(n)
   // Con más de siete cifras el número se encoge para no salirse
   const letra = Math.min(72, Math.floor(620 / texto.length))
+  const caja = useRef<HTMLDivElement>(null)
+  const [fuera, setFuera] = useState(false)
+  useEffect(() => {
+    const mira = new IntersectionObserver(([e]) => setFuera(!e.isIntersecting))
+    if (caja.current) mira.observe(caja.current)
+    return () => mira.disconnect()
+  }, [])
   return (
-    <div className="rombo-de-resultado">
-      <i className="f-dado" />
-      <output>
-        <span className="suave">{arriba}</span>
-        <span className="t-numero-pieza" style={{ fontSize: letra }}>
-          {texto}
-        </span>
-        <b className="t-boton">{abajo}</b>
-      </output>
-    </div>
+    <>
+      <div ref={caja} className="rombo-de-resultado">
+        <i className="f-dado" />
+        <output>
+          <span className="suave">{arriba}</span>
+          <span
+            className="t-numero-pieza"
+            style={{ fontSize: `calc(var(--rombo) * ${letra / 448})` }}
+          >
+            {texto}
+          </span>
+          <b className="t-boton">{abajo}</b>
+        </output>
+      </div>
+      {fuera && (
+        <div className="resultado-fijo" aria-hidden="true">
+          <Rombo lado={16} color="var(--laton)" />
+          <span className="suave">{arriba}</span>
+          <b className="t-numero-fila">{texto}</b>
+          <span className="t-dato">{abajo}</span>
+        </div>
+      )}
+    </>
   )
 }

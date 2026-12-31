@@ -1,6 +1,10 @@
 /* Arriba, la pieza: el rombo y la cuenta. El fondo crece con ellos */
 .zona-de-calculo {
+  --rombo: 448px;
   position: relative;
+}
+.resultado-fijo {
+  display: none;
 }
 .zona-de-calculo > .fondo-escenario {
   right: calc(50% - 50vw);
@@ -49,7 +53,7 @@
 }
 .zona-de-calculo > .cuenta-y-rombo {
   display: grid;
-  grid-template-columns: 448px minmax(0, 1fr);
+  grid-template-columns: var(--rombo) minmax(0, 1fr);
   gap: 40px;
   min-height: 576px;
   margin: 16px 0 0 -16px;
@@ -66,13 +70,13 @@
 .rombo-de-resultado {
   position: relative;
   z-index: 3;
-  width: 448px;
-  height: 448px;
+  width: var(--rombo);
+  height: var(--rombo);
   margin-top: 96px;
 }
 .rombo-de-resultado > i {
   position: absolute;
-  inset: 66px;
+  inset: calc(var(--rombo) * 66 / 448);
   border: 1px solid var(--laton);
   border-radius: 2px;
   box-shadow:
@@ -158,6 +162,11 @@
   grid-template-columns: 280px minmax(0, 1fr);
   gap: 48px;
   align-items: center;
+}
+.dos-botones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 .dos-mitades {
   display: grid;
@@ -291,4 +300,141 @@
   background: none;
   border: 1px dashed var(--laton-60);
   box-shadow: none;
+}
+@media (width < 1240px) {
+  .zona-de-calculo {
+    --rombo: 320px;
+  }
+  .zona-de-calculo > .cuenta-y-rombo {
+    gap: 32px;
+  }
+  .paso > .texto {
+    flex: 1 1 200px;
+    width: auto;
+    min-width: 0;
+  }
+  .paso > .tramo {
+    flex: 1 1 96px;
+    width: auto;
+  }
+  .paso > :last-child {
+    flex: none;
+    min-width: 104px;
+  }
+  .placa.resultados {
+    padding: 72px 24px 32px;
+  }
+  .dos-partes {
+    grid-template-columns: 296px minmax(0, 1fr);
+    gap: 32px;
+  }
+  .fila-calculo {
+    grid-template-columns: 152px minmax(0, 1fr) 88px 96px;
+    gap: 12px;
+  }
+  .reservas,
+  .dos-mitades {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+/* Todo en una columna: primero lo que calculas y después lo que lo cambia */
+@media (width < 1024px) {
+  .zona-de-calculo > .cuenta-y-rombo {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 16px;
+    margin: 16px 0 0;
+  }
+  .rombo-de-resultado {
+    margin-top: 0;
+  }
+  .elegida {
+    width: 100%;
+  }
+  .dos-partes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+  .reservas,
+  .dos-mitades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (width < 768px) {
+  .zona-de-calculo {
+    --rombo: 264px;
+  }
+  .zona-de-calculo > .modo-y-ronda {
+    justify-content: center;
+    margin-top: 0;
+  }
+  .elegida > :first-child {
+    flex-wrap: wrap;
+  }
+  .paso {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 4px 12px;
+    padding-block: 10px;
+  }
+  .paso > .tramo {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 10px;
+  }
+  .paso > :last-child {
+    min-width: 80px;
+  }
+  .placa.resultados {
+    padding: 48px 12px 24px;
+  }
+  .fila-calculo {
+    grid-template-columns: minmax(0, 1fr) 80px 80px;
+    gap: 0 8px;
+    padding: 8px;
+  }
+  /* La fórmula baja a la segunda línea */
+  .fila-calculo > :nth-child(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .fila-calculo.titulos > :nth-child(2) {
+    display: none;
+  }
+  .fila-calculo:not(.titulos) {
+    font: var(--t-boton);
+  }
+  .buscar-habilidad,
+  .tercios,
+  .reservas,
+  .dos-mitades {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fila-editable.con-tipo {
+    grid-template-columns: minmax(0, 1fr) 72px auto;
+  }
+  .fila-editable.con-tipo > select {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .resultado-fijo {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 7;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px calc(8px + env(safe-area-inset-bottom));
+    background: var(--elevado);
+    border-top: 1px solid var(--laton);
+    box-shadow: var(--elevacion);
+  }
+  .resultado-fijo > :last-child {
+    margin-left: auto;
+  }
+  /* Los avisos, por encima de esa línea */
+  body:has(.resultado-fijo) .avisos {
+    bottom: 64px;
+  }
 }

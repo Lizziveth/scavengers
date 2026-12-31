@@ -1,17 +1,18 @@
-import { useDeferredValue, useState } from 'react'
+import { useDeferredValue, useState, type ReactNode } from 'react'
 import { useSearchParams } from 'react-router'
 import { CabeceraCompacta } from '../hoja/CabeceraCompacta.tsx'
 import { EditarHabilidad } from '../hoja/ventanas/EditarHabilidad.tsx'
 import { useVentanas } from '../hoja/ventanas/useVentanas.tsx'
+import { useEdicion, useEstrecha } from '../lib/ancho.ts'
 import { coincide } from '../lib/buscar.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
 import { agrupar, type Habilidad } from '../lib/hoja/habilidades.ts'
 import { useHabilidades, useOrigenes } from '../lib/hoja/pedir.ts'
-import { useQuien } from '../lib/quien.ts'
 import { Busqueda } from '../piezas/Busqueda.tsx'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 import { Accion } from '../piezas/Enlace.tsx'
 import { Cargando, NoCarga, Vacio } from '../piezas/EstadoDeLista.tsx'
+import { Grupo } from '../piezas/Grupo.tsx'
 import {
   EnlaceLateral,
   FilaDeHabilidad,
@@ -33,7 +34,7 @@ function cuenta(lista: Habilidad[]) {
 }
 export default function Habilidades() {
   const hoja = useHojaActual()
-  const puede = useQuien().puedeEditar(hoja.dueno)
+  const puede = useEdicion(hoja.dueno)
   const { data: origenes = [] } = useOrigenes()
   const { data: todas, error, mutate } = useHabilidades(hoja.id)
   const [notas, setNotas] = useSearchParams()
@@ -42,6 +43,7 @@ export default function Habilidades() {
   const [texto, setTexto] = useState('')
   const buscado = useDeferredValue(texto.trim())
   const { ventana, abre } = useVentanas(hoja)
+  const estrecha = useEstrecha()
   // Las que solo son una cuenta, como Slash y Bash juntas, van en la calculadora
   const lista = (todas ?? []).filter((h) => h.donde !== 'calculadora')
   const familias = agrupar(hoja, origenes, lista)
@@ -118,7 +120,7 @@ export default function Habilidades() {
       )}
       {lista.length > 0 && (
         <div className="cuerpo-habilidades">
-          <nav aria-label="Clases, razas y poderes">
+          <Indice cerrado={estrecha} elegido={`${titulo} ${debajo}`}>
             {TIPOS_DE_ORIGEN.map(([suTipo, nombre]) => {
               const suyas = familias.filter((f) => f.origen.tipo === suTipo)
               if (!suyas.length) return null
@@ -174,9 +176,9 @@ export default function Habilidades() {
                 )}
               </div>
             )}
-          </nav>
+          </Indice>
           <Columna g={16} style={{ minWidth: 0 }}>
-            <Fila g={24} reparte="space-between">
+            <div className="encabezado-de-lista">
               <Fila g={16} alinea="baseline">
                 <h2 className="t-titulo-medio">{titulo}</h2>
                 <span className="suave">{debajo}</span>
@@ -186,7 +188,7 @@ export default function Habilidades() {
                 valor={texto}
                 cambia={setTexto}
               />
-            </Fila>
+            </div>
             <div>
               {vistas.map((h) =>
                 h.id === abierta ? (
@@ -222,6 +224,18 @@ export default function Habilidades() {
         />
       )}
     </div>
+  )
+}
+type PropsIndice = { cerrado: boolean; elegido: string; children: ReactNode }
+/** A la izquierda en escritorio. En tableta y móvil, plegado encima de la lista */
+function Indice({ cerrado, elegido, children }: PropsIndice) {
+  const lista = <nav aria-label="Clases, razas y poderes">{children}</nav>
+  if (!cerrado) return lista
+  return (
+    // Al elegir otra cosa se vuelve a dibujar, y por eso se cierra
+    <Grupo key={elegido} fino titulo="Clases, razas y poderes" recuento="Elegir">
+      {lista}
+    </Grupo>
   )
 }
 const APARTADOS = [

@@ -17,7 +17,13 @@ export function useTema() {
   const [elegido, setElegido] = useState<Tema | null>(null)
   const tema = elegido ?? perfil?.tema ?? guardado()
   useEffect(() => {
-    document.documentElement.dataset.tema = tema
+    const raiz = document.documentElement
+    raiz.dataset.tema = tema
+    // La barra de arriba del móvil, del color del fondo
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', getComputedStyle(raiz).getPropertyValue('--fondo'))
+
     try {
       localStorage.setItem('tema', tema)
     } catch {}
