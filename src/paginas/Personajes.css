@@ -1,0 +1,80 @@
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 296px));
+  justify-content: space-between;
+  gap: 0 32px;
+  padding-top: 40px;
+}
+.galeria > div {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+.galeria > :nth-child(even) {
+  padding-top: 48px;
+}
+.tarjeta-personaje {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 2px;
+  color: var(--texto);
+  text-decoration: none;
+}
+.tarjeta-personaje:hover h3 {
+  text-decoration: underline var(--runa) 1px;
+  text-underline-offset: 5px;
+}
+.tarjeta-personaje .retrato {
+  width: 100% !important;
+}
+.tarjeta-personaje .recursos {
+  display: flex;
+  gap: 24px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--borde-60);
+}
+.tarjeta-personaje .sobresale {
+  position: absolute;
+  top: -56px;
+  left: 0;
+  width: 100%;
+}
+.mis-personajes {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  min-height: 136px;
+  padding: 0 32px;
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+}
+.mis-personajes > h2 {
+  width: 144px;
+}
+.mis-personajes .mio {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 134px;
+}
+/* El retrato es más alto que la franja: se apoya abajo y asoma por arriba */
+.mis-personajes .mio > :first-child {
+  padding-bottom: 22px;
+}
+.mis-personajes .retrato {
+  border-radius: 56px 56px 0 0;
+}
+.mis-personajes .mio + .mio {
+  border-top: 1px solid var(--borde);
+}
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.filtros > .campo {
+  width: 176px;
+}

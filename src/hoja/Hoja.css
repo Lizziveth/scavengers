@@ -25,6 +25,22 @@
   right: calc(max(min(80px, 5.56vw), (100% - 1280px) / 2) + 16px);
   z-index: 1;
 }
+.nombre-y-apodo > :first-child {
+  flex: 0 0 360px;
+}
+.nombre-y-apodo > :last-child {
+  flex: 1;
+}
+.cambiar-imagen {
+  position: absolute;
+  bottom: 72px;
+  left: 126px;
+  background: var(--elevado);
+  white-space: nowrap;
+}
+.cambiar-imagen:has(:focus-visible) {
+  box-shadow: var(--foco);
+}
 .nombre-grande {
   padding-left: 8px;
   font: var(--t-nombre);
@@ -52,6 +68,13 @@
   padding-bottom: 8px;
   border-bottom: 1px solid var(--borde-60);
 }
+.rejilla-de-ajustes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
 .tarjeta-origen {
   display: flex;
   flex-direction: column;

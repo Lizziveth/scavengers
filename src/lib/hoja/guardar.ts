@@ -10,6 +10,7 @@ export type Cambios = Partial<
     | 'titulo'
     | 'apodo'
     | 'nivel'
+    | 'es_npc'
     | 'imagen'
     | 'oculta'
     | 'identidad'

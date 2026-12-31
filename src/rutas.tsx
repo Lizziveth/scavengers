@@ -6,12 +6,14 @@ import Basico from './paginas/Basico.tsx'
 import Inicio from './paginas/Inicio.tsx'
 import Showcase from './paginas/Showcase.tsx'
 import NoExiste from './paginas/NoExiste.tsx'
+import Personajes from './paginas/Personajes.tsx'
 export const rutas = createBrowserRouter([
   {
     element: <Marco />,
     errorElement: <AlgoFallo />,
     children: [
       { index: true, element: <Inicio /> },
+      { path: 'personajes', element: <Personajes /> },
       {
         path: 'personajes/:slug',
         element: <MarcoDeHoja />,
