@@ -93,3 +93,6 @@ textarea {
     padding-left: max(20px, env(safe-area-inset-left));
   }
 }
+main {
+  overflow-x: clip;
+}
