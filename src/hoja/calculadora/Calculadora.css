@@ -101,6 +101,70 @@
   margin-top: -64px;
   padding: 88px 40px 40px;
 }
+.tercios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+/* A la derecha, en Defensa: apartados con una línea encima */
+.apartados {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+.apartados > section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.apartados > section + section {
+  padding-top: 32px;
+  border-top: 1px solid var(--borde);
+}
+.apartados p > b {
+  color: var(--texto);
+}
+/* Una línea de la ventana Defensa: nombre, cantidad y quitar */
+.fila-editable {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px auto;
+  gap: 8px;
+  align-items: center;
+}
+.fila-editable.con-tipo {
+  grid-template-columns: minmax(0, 1fr) 152px 72px auto;
+}
+.fila-editable .hueco {
+  height: 40px;
+  padding: 0 8px;
+}
+.fila-editable select.hueco {
+  padding-right: 28px;
+  background-position-x: right 8px;
+}
+.solo-con {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.solo-con > .hueco {
+  flex: 0 1 240px;
+}
+.reservas {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.dos-mitades {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: start;
+}
 .dos-partes {
   display: grid;
   grid-template-columns: 363px minmax(0, 1fr);

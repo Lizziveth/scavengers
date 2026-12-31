@@ -68,6 +68,32 @@ export function useCambios(hoja: Hoja, mods: Modificador[]) {
         supabase.from('personajes').update({ ajustes }).eq('id', hoja.id),
       )
     },
+    async guardaDefensa(cambios: Partial<Ajustes>, recursos: Hoja['recursos']) {
+      const ajustes = { ...hoja.ajustes, ...cambios }
+      mutate(deHoja, { ...hoja, ajustes, recursos }, { revalidate: false })
+      const bien = await guarda(() =>
+        supabase.from('personajes').update({ ajustes, recursos }).eq('id', hoja.id),
+      )
+      if (bien) avisar({ tipo: 'bien', texto: 'Defensa guardada' })
+      return bien
+    },
+    /** Vida, SP y escudos. Siempre se puede deshacer */
+    async gasta(recursos: Hoja['recursos'], texto: string) {
+      const pone = (r: Hoja['recursos']) => {
+        mutate(deHoja, { ...hoja, recursos: r }, { revalidate: false })
+        return guarda(() =>
+          supabase.from('personajes').update({ recursos: r }).eq('id', hoja.id),
+        )
+      }
+      avisar({
+        tipo: 'bien',
+        clave: 'gasto',
+        texto,
+        accion: 'Deshacer',
+        alPulsar: () => pone(hoja.recursos),
+      })
+      await pone(recursos)
+    },
     async crea(nuevo: Partial<Modificador>, cual?: number) {
       const tabla = supabase.from('modificadores')
       const fila = { ...nuevo, personaje_id: hoja.id }

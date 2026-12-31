@@ -1,4 +1,4 @@
-import type { Efecto } from '../calculadora/tipos.ts'
+import type { Efecto, Escudo } from '../calculadora/tipos.ts'
 import type { TipoDeHabilidad } from '../tipos.ts'
 export const NOMBRES = {
   STR: 'Fuerza',
@@ -80,7 +80,27 @@ export type Fit = {
   origen_id: number | null
   bonos: Efecto[]
 }
+/** Una reducción apuntada a mano. Con objeto, solo cuenta si lo llevas */
+export type Reduccion = {
+  de: string
+  nombre: string
+  cantidad: number
+  objeto?: string
+}
+export type Golpe = {
+  cuanto: number
+  clase: 'fisica' | 'magica'
+  alcance: 'cuerpo' | 'distancia'
+  elementos: string[]
+  forma: string
+}
+/** Carta de rayo, 5: suma un 5 % del máximo. En negativo, lo resta */
+export type Atajo = [nombre: string, porciento: number]
 export type Ajustes = {
+  reducciones?: Reduccion[]
+  inmunidades?: { cuando: string; cuales: string[] }[]
+  atajos?: { vida?: Atajo[]; sp?: Atajo[] }
+  golpe?: Golpe
   ataque?: 'propio' | 'sigue'
   aspd?: number
   movimiento?: number
@@ -117,7 +137,15 @@ export type Hoja = {
   oculta: boolean
   identidad: Record<string, string>
   stats: Partial<Record<Sigla, Partes>>
-  recursos: { vida?: Recurso; sp?: Recurso; xp?: number }
+  recursos: {
+    vida?: Recurso
+    sp?: Recurso
+    xp?: number
+    /** Lo puesto a mano y lo que se ha gastado de cada escudo */
+    escudos?: Partial<Record<Escudo, { puesto?: number; gastado?: number }>>
+    recibido?: number
+    curado?: number
+  }
   ajustes: Ajustes
   objetos: Objeto[]
   origenes: { nivel: number; experiencia: number; origen: Origen }[]

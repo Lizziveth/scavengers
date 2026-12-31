@@ -29,6 +29,9 @@ export type Que =
   | 'reduccion'
   | 'escudo'
   | 'sin_defensa'
+  // Por debajo de esto, el golpe no hace nada
+  | 'umbral'
+
 /** Vacío: a todas */
 export type Ambito = {
   etiquetas?: string[]
@@ -67,6 +70,14 @@ export type Modificador = {
   objeto_id: number | null
   efectos: Efecto[]
 }
+/** Los tres que se gastan antes que la Vida, en este orden */
+export const ESCUDOS = {
+  armadura: 'Armadura',
+  clase: 'Armor class',
+  falsa: 'Vida falsa',
+} as const
+export type Escudo = keyof typeof ESCUDOS
+
 /** De qué puede proteger algo. Son las filas de Reducciones, en Defensa */
 export const DANOS: Record<string, string> = {
   general: 'Todo',
@@ -90,6 +101,8 @@ export const DANOS: Record<string, string> = {
   sombra: 'De sombra',
   tiempo: 'De tiempo',
   gravedad: 'De gravedad',
+  veneno: 'De veneno',
+  estelar: 'Estelar',
   demoniaca: 'Demoníaco',
   maldito: 'Maldito',
   sagrada: 'Sagrado',

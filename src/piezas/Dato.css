@@ -13,6 +13,10 @@
 .dato > :last-child {
   min-width: 0;
 }
+.dato.cuenta > span {
+  color: var(--texto);
+  font: var(--t-boton);
+}
 .dato.largo {
   display: block;
 }

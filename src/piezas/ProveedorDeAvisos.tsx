@@ -12,7 +12,10 @@ export function ProveedorDeAvisos({ children }: { children: ReactNode }) {
   const avisar = useCallback(
     (aviso: Aviso) => {
       const n = siguiente++
-      setAvisos((lista) => [...lista.slice(-2), { ...aviso, n }])
+      setAvisos((lista) => {
+        const quedan = lista.filter((a) => !aviso.clave || a.clave !== aviso.clave)
+        return [...quedan.slice(-2), { ...aviso, n }]
+      })
       setTimeout(() => quitar(n), aviso.tipo === 'mal' ? 12000 : 6000)
     },
     [quitar],

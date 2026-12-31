@@ -1,6 +1,6 @@
 import type { Valores } from '../formulas/piezas.ts'
 import { SIGLAS } from '../hoja/tipos.ts'
-import { conSigno } from '../numeros.ts'
+import { conSigno, numero } from '../numeros.ts'
 import { cuanto, type Activo } from './combate.ts'
 import { DANOS, ETIQUETAS } from './tipos.ts'
 import type { Ambito, Efecto, Modificador } from './tipos.ts'
@@ -51,7 +51,12 @@ export function textoDe(m: Modificador, activos: Activo[], valores: Valores) {
   const cuenta = m.encendido && m.rondas
   const quedan = m.quedan === 1 ? 'Queda 1 ronda' : `Quedan ${m.quedan} rondas`
   if (m.control !== 'automatica') {
-    const texto = m.detalle || m.efectos.map((e) => describir(e, valores)).join(', ')
+    const [solo, otro] = m.efectos
+    const da = solo?.que === 'escudo' && !otro && typeof solo.cantidad === 'string'
+    const texto =
+      (m.detalle || m.efectos.map((e) => describir(e, valores)).join(', ')) +
+      (da ? `, ${numero(cuanto(solo.cantidad, valores))}` : '')
+
     return cuenta ? `${texto}. ${quedan}` : texto
   }
   // Los automáticos dicen lo que hacen en esta ronda
