@@ -28,6 +28,17 @@ html:has(.telon[open]) {
   border: 1px solid var(--laton-60);
   box-shadow: var(--elevacion);
 }
+.telon.lado {
+  padding: 0;
+}
+.panel {
+  min-height: 100vh;
+  margin: 0 0 0 auto;
+}
+/* Los dos remaches de la derecha quedarían fuera de la pantalla */
+.panel > .esquina:nth-child(even) {
+  display: none;
+}
 .lista-hundida {
   max-height: 336px;
   margin: 0;

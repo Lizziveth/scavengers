@@ -1,0 +1,70 @@
+import { useGuardarHoja } from '../lib/hoja/guardar.ts'
+import { maximo } from '../lib/hoja/stats.ts'
+import type { Hoja } from '../lib/hoja/tipos.ts'
+import { useQuien } from '../lib/quien.ts'
+import { Barra } from '../piezas/Barra.tsx'
+import { Columna, Fila } from '../piezas/Caja.tsx'
+import { EnlaceBoton } from '../piezas/Enlace.tsx'
+import { SubeImagen } from '../piezas/SubeImagen.tsx'
+import { Experiencia } from './Experiencia.tsx'
+import { Retrato } from './Retrato.tsx'
+/** fondo: hasta dónde baja el escenario, desde las pestañas */
+export function CabeceraCompacta({
+  hoja,
+  fondo = 424,
+}: {
+  hoja: Hoja
+  fondo?: number
+}) {
+  const { vida, sp, xp = 0 } = hoja.recursos
+  const suyas = hoja.origenes.filter((o) => o.origen.tipo !== 'poder')
+  const clases = suyas.map((o) => o.origen.nombre).join(', ') || '[clase], [raza]'
+  const puede = useQuien().puedeEditar(hoja.dueno)
+  const guardar = useGuardarHoja(hoja)
+  return (
+    <header className="cabecera-compacta">
+      <div className="fondo-escenario f-escenario" style={{ height: fondo + 136 }} />
+      <Fila g={24} llena>
+        {puede && !hoja.imagen ? (
+          <SubeImagen
+            texto="Subir"
+            alSubir={(imagen) => guardar({ imagen })}
+            estilo={{ width: 72, height: 96 }}
+          />
+        ) : (
+          <Retrato imagen={hoja.imagen} nombre="" ancho={72} alto={96} vacio=" " />
+        )}
+        <Columna style={{ minWidth: 0 }}>
+          <h1 className="t-titulo-medio">{hoja.nombre}</h1>
+          <p className="suave">
+            {clases}, nivel {hoja.nivel}
+          </p>
+        </Columna>
+      </Fila>
+      <div style={{ width: 248 }}>
+        <Barra
+          tamano="fina"
+          tipo="vida"
+          nombre="Vida"
+          ahora={vida?.ahora ?? 0}
+          max={maximo(hoja, 'vida')}
+        />
+      </div>
+      <div style={{ width: 184 }}>
+        <Barra
+          tamano="fina"
+          tipo="sp"
+          nombre={sp?.nombre ?? 'SP'}
+          ahora={sp?.ahora ?? 0}
+          max={maximo(hoja, 'sp')}
+        />
+      </div>
+      <div style={{ width: 152 }}>
+        <Experiencia tamano="fina" nivel={hoja.nivel} xp={xp} />
+      </div>
+      {puede && (
+        <EnlaceBoton to={`/personajes/${hoja.slug}?editar`}>Editar hoja</EnlaceBoton>
+      )}
+    </header>
+  )
+}

@@ -1,3 +1,4 @@
+import { direccion } from '../lib/retrato.ts'
 import { Rombo } from '../piezas/Rombo.tsx'
 import './Retrato.css'
 type Props = {
@@ -7,10 +8,6 @@ type Props = {
   alto: number
   /** Lo que se lee cuando no hay imagen */
   vacio?: string
-}
-/** retrato-mara → /imagenes/retrato-mara-72x96.webp. Una dirección no se toca */
-function direccion(imagen: string, medida: string) {
-  return imagen.startsWith('retrato-') ? `/imagenes/${imagen}-${medida}.webp` : imagen
 }
 export function Retrato({ imagen, nombre, ancho, alto, vacio = 'Sin retrato' }: Props) {
   const medida = { width: ancho, height: alto }

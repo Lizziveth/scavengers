@@ -1,0 +1,70 @@
+.desplaza {
+  overflow-x: auto;
+}
+.tabla-equipo {
+  display: block;
+  min-width: 1216px;
+  font: var(--t-dato);
+}
+.tabla-equipo :is(thead, tbody, tfoot) {
+  display: block;
+}
+.tabla-equipo tr {
+  display: grid;
+  grid-template-columns: minmax(168px, 1fr) 72px 64px repeat(12, 56px) 52px 56px;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  min-height: 40px;
+  padding: 0 8px;
+  border-top: 1px solid var(--borde-60);
+}
+.tabla-equipo thead tr {
+  min-height: 32px;
+  border: 0;
+  color: var(--texto-suave);
+}
+.tabla-equipo :is(th, td) {
+  padding: 0;
+  font-weight: inherit;
+  text-align: right;
+}
+.tabla-equipo th:first-child {
+  text-align: left;
+}
+.tabla-equipo tbody th {
+  font: var(--t-boton);
+}
+.tabla-equipo tbody button {
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+/* Toda la fila es el botón */
+.tabla-equipo tbody button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.tabla-equipo tbody tr:hover {
+  background: var(--seleccion);
+  box-shadow: inset 2px 0 var(--runa);
+}
+.tabla-equipo tfoot tr {
+  min-height: 48px;
+  border-top: 1px solid var(--laton);
+}
+.tabla-equipo tfoot :is(th, td) {
+  font: var(--t-dato-fuerte);
+}
+.tabla-equipo tfoot th {
+  font: var(--t-boton);
+}
+.tabla-equipo .resta {
+  color: var(--dano);
+}

@@ -8,12 +8,23 @@ type Props = Omit<ComponentProps<'input'>, 'value' | 'onChange'> & {
   cero?: string
   /** Los que se ven sin entrar. Dentro salen todos */
   decimales?: number
+  /** Un símbolo delante: $ */
+  simbolo?: string
 }
 export function Numero(props: Props) {
-  const { valor, cambia, cero, decimales = 2, className = '', ...p } = props
+  const {
+    valor,
+    cambia,
+    cero,
+    decimales = 2,
+    simbolo = '',
+    className = '',
+    ...p
+  } = props
   /** Lo que se está escribiendo. null: nadie está dentro */
   const [texto, setTexto] = useState<string | null>(null)
-  const quieto = cero && !valor ? cero : numero(valor, decimales)
+  const quieto = cero && !valor ? cero : simbolo + numero(valor, decimales)
+
   return (
     <input
       type="text"
@@ -35,7 +46,10 @@ export function Numero(props: Props) {
         const n = leerNumero(e.target.value)
         if (n !== null) cambia?.(n)
       }}
-      onBlur={() => setTexto(null)}
+      onBlur={(e) => {
+        setTexto(null)
+        p.onBlur?.(e)
+      }}
     />
   )
 }

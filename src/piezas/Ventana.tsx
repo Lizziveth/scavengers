@@ -1,8 +1,7 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Fila } from './Caja.tsx'
 import { Esquinas } from './Esquinas.tsx'
-import { Icono } from './Icono.tsx'
-import './Ventana.css'
+import { Cerrar, Telon } from './Telon.tsx'
 type Props = {
   titulo: string
   cierra: () => void
@@ -10,47 +9,22 @@ type Props = {
   className?: string
   children: ReactNode
 }
-export function Ventana({
-  titulo,
-  cierra,
-  ancho = 480,
-  className = '',
-  children,
-}: Props) {
-  const id = useId()
-  const telon = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
-    telon.current?.showModal()
-  }, [])
+export function Ventana(p: Props) {
+  const { titulo, cierra, ancho = 480, className = '', children } = p
   return (
-    <dialog
-      ref={telon}
-      className="telon"
-      aria-labelledby={id}
-      onClose={cierra}
-      onMouseDown={(e) => e.target === telon.current && telon.current.close()}
-    >
+    <Telon titulo={titulo} cierra={cierra}>
       <div className={`ventana ${className}`} style={{ width: ancho }}>
         <Esquinas />
         <Fila reparte="space-between">
-          <h2 id={id} className="t-subtitulo">
-            {titulo}
-          </h2>
-          <button
-            type="button"
-            className="cerrar"
-            aria-label="Cerrar"
-            onClick={() => telon.current?.close()}
-          >
-            <Icono nombre="cerrar" color="currentColor" />
-          </button>
+          <h2 className="t-subtitulo">{titulo}</h2>
+          <Cerrar cierra={cierra} />
         </Fila>
         {children}
       </div>
-    </dialog>
+    </Telon>
   )
 }
-/** l0os botones de abajo a la derecha */
+/** Los botones de abajo, a la derecha */
 export function PieDeVentana({ children }: { children: ReactNode }) {
   return (
     <Fila g={8} reparte="flex-end" style={{ paddingTop: 8 }}>

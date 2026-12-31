@@ -1,0 +1,31 @@
+.tarjeta-npc {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px;
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+}
+.tres-puntos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--texto-suave);
+  cursor: pointer;
+}
+.tres-puntos:hover {
+  color: var(--texto);
+}
+.tres-puntos > i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+}

@@ -1,0 +1,30 @@
+/* El dinero se lee como un número grande y se escribe en el mismo sitio */
+.dinero.hueco {
+  height: 40px;
+  padding: 0;
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  font: var(--t-numero);
+}
+.dinero.hueco:hover {
+  border-color: var(--laton);
+}
+.dinero.hueco:focus {
+  border-color: var(--runa);
+}
+.fila-pulsable {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fila-pulsable:hover {
+  background: var(--seleccion);
+}

@@ -1,9 +1,20 @@
 import { useSWRConfig } from 'swr'
 import { useAvisar } from '../avisos.ts'
 import { supabase } from '../supabase.ts'
-import type { Fit, Hoja, Origen } from './tipos.ts'
+import type { Fit, Hoja, Objeto, Origen, Texto } from './tipos.ts'
 type Suyo = Hoja['origenes'][number]
 type Respuesta = PromiseLike<{ error: unknown }>
+/** Lo que se puede cambiar de un objeto */
+export type DatosDeObjeto = Partial<Omit<Objeto, 'id' | 'objeto'>> & {
+  objeto_id?: number | null
+}
+export type DatosDeTexto = Partial<Omit<Texto, 'id'>> & {
+  tipo?: string
+  privada?: boolean
+}
+/** Hace varias órdenes a la vez. Falla si falla una */
+const todas = (ordenes: Respuesta[]): Respuesta =>
+  Promise.all(ordenes).then((r) => ({ error: r.find((x) => x.error)?.error ?? null }))
 export function useAcciones(hoja: Hoja) {
   const { mutate } = useSWRConfig()
   const avisar = useAvisar()
@@ -20,8 +31,62 @@ export function useAcciones(hoja: Hoja) {
     )
     return !error
   }
+  /** Equipa sin esperar a la respuesta. Si falla, haz() la deja como estaba */
+  async function equipa(cual: Objeto, hueco: string | null) {
+    const objetos = hoja.objetos.map((o) => {
+      const puesto = hueco ?? o.puesto
+      if (o.id === cual.id) return { ...o, equipado: !!hueco, puesto }
+      return o.equipado && o.puesto === hueco ? { ...o, equipado: false } : o
+    })
+    await mutate(['hoja', hoja.slug], { ...hoja, objetos }, { revalidate: false })
+    return haz(
+      hueco
+        ? supabase.rpc('equipar', { cual: cual.id, hueco })
+        : supabase
+            .from('personaje_objetos')
+            .update({ equipado: false })
+            .eq('id', cual.id),
+      hueco ? `${cual.nombre} equipado` : `${cual.nombre} guardado en la mochila`,
+    )
+  }
   return {
     haz,
+    equipa,
+    guardaObjeto: (este: Objeto | null, datos: DatosDeObjeto) => {
+      const tabla = supabase.from('personaje_objetos')
+      return haz(
+        este
+          ? tabla.update(datos).eq('id', este.id)
+          : tabla.insert({ ...datos, ...id }),
+        `${datos.nombre ?? este?.nombre} guardado`,
+      )
+    },
+    borraObjeto: (o: Objeto) =>
+      haz(
+        supabase.from('personaje_objetos').delete().eq('id', o.id),
+        `${o.nombre} borrado`,
+      ),
+    guardaCartas: (cambios: Pick<Objeto, 'id' | 'cartas'>[], bien: string) =>
+      haz(
+        todas(
+          cambios.map(({ id: cual, cartas }) =>
+            supabase.from('personaje_objetos').update({ cartas }).eq('id', cual),
+          ),
+        ),
+        bien,
+      ),
+    guardaTexto: (cual: number | null, datos: DatosDeTexto) => {
+      const tabla = supabase.from('personaje_textos')
+      return haz(
+        cual ? tabla.update(datos).eq('id', cual) : tabla.insert({ ...datos, ...id }),
+        `${datos.titulo ?? 'Texto'} guardado`,
+      )
+    },
+    borraTexto: (t: Pick<Texto, 'id' | 'titulo'>) =>
+      haz(
+        supabase.from('personaje_textos').delete().eq('id', t.id),
+        `${t.titulo} borrado`,
+      ),
     anadeOrigen: (o: Origen) =>
       haz(
         supabase.rpc('anadir_origen', { hoja: hoja.id, nuevo: o.id }),

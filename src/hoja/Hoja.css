@@ -13,6 +13,18 @@
   inset: -136px 0 0;
   z-index: -1;
 }
+.cabecera-compacta {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 0 48px;
+}
+.cabecera-compacta > .fondo-escenario {
+  right: calc(50% - 50vw);
+  bottom: auto;
+  left: calc(50% - 50vw);
+}
 .cabecera-grande .textos {
   display: flex;
   flex-direction: column;

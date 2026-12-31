@@ -42,12 +42,25 @@ export type Objeto = {
   mejora: number
   bonos: Bonos
   cartas: (Carta | null)[]
+  efecto: string | null
+  imagen: string | null
   objeto: {
+    slug: string
     conjunto: string | null
     efecto: string | null
     imagen: string | null
   } | null
 }
+/** Un texto de la hoja: un compañero, un capítulo, una nota… */
+export type Texto<Datos = Record<string, unknown>> = {
+  id: number
+  titulo: string
+  contenido: string
+  orden: number
+  datos: Datos
+}
+export type Companero = Texto<{ nivel?: number; etiqueta?: string; imagen?: string }>
+
 export type Origen = {
   id: number
   slug: string
@@ -100,5 +113,6 @@ export type Hoja = {
   origenes: { nivel: number; experiencia: number; origen: Origen }[]
   fits: { requisito: string | null; efecto: string | null; fit: Fit }[]
   habilidades: { origen_id: number | null }[]
+  companeros: Companero[]
 }
 export type Tipo = TipoDeHabilidad

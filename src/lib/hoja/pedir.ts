@@ -1,11 +1,12 @@
 import useSWR from 'swr'
 import { supabase } from '../supabase.ts'
-import type { Fit, Hoja, Origen, Tipo } from './tipos.ts'
+import type { Fit, Hoja, Objeto, Origen, Tipo } from './tipos.ts'
 const ORIGEN = 'id, slug, tipo, nombre, nombre_en, padre_id'
 const FIT = 'id, nombre, tipo, stat, peso, efecto, origen_id'
 /** La hoja y todo lo que cuelga de ella, en una sola pregunta */
 const HOJA = `*,
-objetos:personaje_objetos(*, objeto:objetos(conjunto, efecto, imagen)),
+objetos:personaje_objetos(*, objeto:objetos(slug, conjunto, efecto, imagen)),
+companeros:personaje_textos(id, titulo, contenido, orden, datos),
 origenes:personaje_origenes(nivel, experiencia, origen:origenes(${ORIGEN})),
 fits:personaje_fits(requisito, efecto, fit:fits(${FIT})),
 habilidades:personaje_habilidades(origen_id)`
@@ -14,6 +15,8 @@ async function pedirHoja([, slug]: [string, string]) {
     .from('personajes')
     .select(HOJA)
     .eq('slug', slug)
+    .eq('companeros.tipo', 'companero')
+    .order('orden', { referencedTable: 'companeros' })
     .order('id', { referencedTable: 'objetos' })
     .order('origen_id', { referencedTable: 'origenes' })
     .order('fit_id', { referencedTable: 'fits' })
@@ -34,6 +37,22 @@ export function useHabilidadesDe(origenes: number[]) {
       .in('origen_id', origenes)
       .order('id')
       .returns<{ id: number; nombre: string; tipo: Tipo }[]>()
+    if (error) throw error
+    return data
+  })
+}
+export type DeCatalogo = Pick<Objeto, 'id' | 'nombre' | 'puesto' | 'bonos'> & {
+  slug: string
+  ranuras: number
+}
+/** Los objetos de Mecánicas. Solo los pide si hacen falta */
+export function useObjetos(hacenFalta: boolean) {
+  return useSWR(hacenFalta ? 'objetos-para-copiar' : null, async () => {
+    const { data, error } = await supabase
+      .from('objetos')
+      .select('id, slug, nombre, puesto, bonos, ranuras')
+      .order('nombre')
+      .returns<DeCatalogo[]>()
     if (error) throw error
     return data
   })

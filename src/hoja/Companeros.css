@@ -1,0 +1,37 @@
+.companeros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.companeros.grandes {
+  grid-template-columns: repeat(4, minmax(0, 296px));
+  gap: 32px;
+}
+.companero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+}
+button.companero {
+  cursor: pointer;
+}
+button.companero:hover b {
+  text-decoration: underline var(--runa) 1px;
+  text-underline-offset: 5px;
+}
+.companero .retrato {
+  width: 100% !important;
+}
+.companero .datos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
