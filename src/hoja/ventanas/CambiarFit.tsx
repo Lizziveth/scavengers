@@ -1,0 +1,47 @@
+import { useAcciones } from '../../lib/hoja/acciones.ts'
+import type { Hoja } from '../../lib/hoja/tipos.ts'
+import { Boton } from '../../piezas/Boton.tsx'
+import { Columna } from '../../piezas/Caja.tsx'
+import { CampoLargo, CampoTexto } from '../../piezas/Campo.tsx'
+import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
+type Props = { hoja: Hoja; suyo: Hoja['fits'][number]; cierra: () => void }
+export function CambiarFit({ hoja, suyo, cierra }: Props) {
+  const { cambiaFit, quitaFit } = useAcciones(hoja)
+  const { fit } = suyo
+  async function guarda(datos: FormData) {
+    const texto = (campo: string) => String(datos.get(campo)).trim()
+    const efecto = texto('efecto')
+    const cambios = {
+      requisito: texto('requisito') || null,
+      efecto: efecto && efecto !== fit.efecto ? efecto : null,
+    }
+    if (await cambiaFit(fit, cambios)) cierra()
+  }
+  return (
+    <Ventana titulo={fit.nombre} cierra={cierra}>
+      <form action={guarda}>
+        <Columna g={16}>
+          <CampoTexto
+            etiqueta="Cómo lo conseguiste"
+            name="requisito"
+            defaultValue={suyo.requisito ?? ''}
+            placeholder="100, 300, nivel 127…"
+          />
+          <CampoLargo
+            etiqueta="Qué hace en tu hoja"
+            name="efecto"
+            defaultValue={suyo.efecto ?? fit.efecto}
+          />
+          <PieDeVentana>
+            <Boton onClick={async () => (await quitaFit(fit)) && cierra()}>
+              Quitar de la hoja
+            </Boton>
+            <Boton type="submit" tipo="primario">
+              Guardar fit
+            </Boton>
+          </PieDeVentana>
+        </Columna>
+      </form>
+    </Ventana>
+  )
+}

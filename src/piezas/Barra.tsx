@@ -23,8 +23,12 @@ export function Pista({ tipo, ahora, max, nombre, alta }: PropsPista) {
     </div>
   )
 }
-type Props = Omit<PropsPista, 'alta'> & { tamano: 'grande' | 'fina' | 'mini' }
-export function Barra({ tamano, ...p }: Props) {
+type Props = Omit<PropsPista, 'alta'> & {
+  tamano: 'grande' | 'fina' | 'mini'
+  /** Número de 48 en vez de 40 */
+  destaca?: boolean
+}
+export function Barra({ tamano, destaca, ...p }: Props) {
   const [a, m] = [numero(p.ahora), numero(p.max)]
   return (
     <div style={{ display: 'grid', gap: tamano === 'mini' ? 4 : 8, minWidth: 0 }}>
@@ -33,7 +37,7 @@ export function Barra({ tamano, ...p }: Props) {
           <span className="t-boton" style={{ width: 48 }}>
             {p.nombre}
           </span>
-          <span className="t-numero">{a}</span>
+          <span className={destaca ? 't-numero-grande' : 't-numero'}>{a}</span>
           <span className="suave">de {m}</span>
         </Fila>
       )}

@@ -6,6 +6,17 @@ export function numero(n: number, decimales = 0) {
   const signo = n < 0 && Number(entero + (resto ?? '')) > 0 ? '−' : ''
   return signo + conPuntos + (cola ? `,${cola}` : '')
 }
+/** "1.446" → 1446, "1,5" → 1.5 y "−2" → -2. Si no es un número, null */
+export function leerNumero(texto: string) {
+  const limpio = texto
+    .trim()
+    .replace('−', '-')
+    .replace(/\.(?=\d{3}(\D|$))/g, '')
+    .replace(',', '.')
+  if (!limpio) return 0
+  const n = Number(limpio)
+  return Number.isFinite(n) ? n : null
+}
 /** 1000 pasa a +1.000 y -2 → −2 */
 export function conSigno(n: number) {
   return n > 0 ? `+${numero(n)}` : numero(n)

@@ -1,0 +1,42 @@
+.placa {
+  position: relative;
+  z-index: 2;
+  padding: 5px 8px;
+  border: 1px solid var(--laton);
+  border-radius: 2px;
+  box-shadow: var(--montura);
+}
+.cabecera-grande + .margen > .placa {
+  margin-top: -64px;
+}
+.placa-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 108px;
+  padding: 16px 24px;
+  border-left: 1px solid var(--borde);
+}
+.stat:nth-child(5n + 1) {
+  border-left: 0;
+}
+.stat:nth-child(n + 6) {
+  border-top: 1px solid var(--borde);
+}
+.placa-resumen {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  min-height: 56px;
+  padding: 0 24px;
+  border-top: 1px solid var(--borde);
+  color: var(--texto-suave);
+}
+.placa-resumen b {
+  color: var(--texto);
+}

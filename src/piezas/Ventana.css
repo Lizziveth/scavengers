@@ -28,6 +28,28 @@ html:has(.telon[open]) {
   border: 1px solid var(--laton-60);
   box-shadow: var(--elevacion);
 }
+.lista-hundida {
+  max-height: 336px;
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--fondo-liso);
+  border-radius: 2px;
+  box-shadow: var(--hundido-fino);
+  list-style: none;
+  overflow: auto;
+}
+.lista-de-fits {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: max(320px, 100vh - 340px);
+  overflow: auto;
+}
+.lista-hundida > li {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
 .esquina {
   position: absolute;
   margin: -7px;

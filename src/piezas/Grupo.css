@@ -1,0 +1,35 @@
+.grupo > summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-radius: 2px;
+  list-style: none;
+  cursor: pointer;
+}
+.grupo.fino > summary {
+  gap: 12px;
+  min-height: 40px;
+}
+.grupo > summary::-webkit-details-marker {
+  display: none;
+}
+.grupo > summary > i {
+  flex: 1;
+  height: 1px;
+  min-width: 16px;
+  background: var(--laton-60);
+}
+.grupo > summary > .cerrado {
+  display: block;
+}
+.grupo > summary > .abierto,
+.grupo[open] > summary > .cerrado {
+  display: none;
+}
+.grupo[open] > summary > .abierto {
+  display: block;
+}
+.grupo > summary:hover > i {
+  background: var(--laton);
+}

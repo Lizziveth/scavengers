@@ -1,0 +1,32 @@
+.dato {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dato > i {
+  flex: 1;
+  min-width: 16px;
+  height: 1px;
+  border-bottom: 1px dotted var(--texto-suave);
+  opacity: 0.7;
+}
+.dato > :last-child {
+  min-width: 0;
+}
+.dato.largo {
+  display: block;
+}
+/* En edición, el valor es un campo de 216 */
+.dato.editable {
+  justify-content: space-between;
+}
+.dato.editable .hueco {
+  flex: none;
+  width: 216px;
+  height: 40px;
+  padding: 0 8px;
+}
+.dato.editable select.hueco {
+  padding-right: 28px;
+  background-position-x: right 8px;
+}

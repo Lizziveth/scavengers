@@ -1,0 +1,87 @@
+/* La cabecera de Básico: textos a la izquierda y retrato a la derecha */
+.cabecera-grande {
+  position: relative;
+  min-height: 656px;
+  padding-top: 48px;
+}
+.cabecera-grande.corta {
+  min-height: 568px;
+}
+/* Llega hasta arriba del todo, por detrás del menú y las pestañas */
+.fondo-escenario {
+  position: absolute;
+  inset: -136px 0 0;
+  z-index: -1;
+}
+.cabecera-grande .textos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(816px, 100% - 464px);
+}
+.cabecera-grande .en-arco {
+  position: absolute;
+  top: -32px;
+  right: calc(max(min(80px, 5.56vw), (100% - 1280px) / 2) + 16px);
+  z-index: 1;
+}
+.nombre-grande {
+  padding-left: 8px;
+  font: var(--t-nombre);
+  overflow-wrap: anywhere;
+}
+/* El cuerpo de la hoja: fits a la izquierda, clases e identidad a la derecha */
+.cuerpo-basico {
+  display: grid;
+  grid-template-columns: minmax(0, 845fr) minmax(0, 363fr);
+  gap: 72px;
+  align-items: start;
+  padding-top: 72px;
+}
+.apartado-vacio {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--borde-60);
+}
+.dos-columnas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+  align-items: start;
+}
+.apartado-corto {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--borde-60);
+}
+.tarjeta-origen {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 16px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+  color: var(--texto);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tarjeta-origen:hover {
+  background: var(--hueco-hover);
+  border-color: var(--texto);
+}
+/* Los poderes van de dos en dos; si el último queda solo, ocupa la fila */
+.poderes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.poderes > :last-child:nth-child(odd) {
+  grid-column: span 2;
+}
+.cuerpo-basico > aside {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  padding-top: 12px;
+}
