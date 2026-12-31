@@ -8,6 +8,9 @@
   font: var(--t-cuerpo);
   text-align: left;
 }
+.vista-previa.ancha {
+  width: min(384px, 100vw - 16px);
+}
 .vista-previa > .banda {
   display: flex;
   flex-direction: column;

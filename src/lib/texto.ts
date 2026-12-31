@@ -18,6 +18,10 @@ export function trocear(texto: string): Trozo[] {
   if (desde < texto.length) trozos.push({ t: 'texto', v: texto.slice(desde) })
   return trozos
 }
+const LISTA = new Intl.ListFormat('es')
+/** ['Uno', 'Dos', 'Tres'] → Uno, Dos y Tres */
+export const enLista = (cosas: string[]) => LISTA.format(cosas)
+
 /** Una línea vacía separa los párrafos */
 export const parrafos = (texto: string) =>
   texto

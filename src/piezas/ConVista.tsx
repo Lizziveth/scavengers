@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import { createPortal } from 'react-dom'
 import { useEntrada } from '../lib/mecanicas/pedir.ts'
 import { VistaPrevia } from './VistaPrevia.tsx'
-const ANCHO = 336
 /** Lo que se espera antes de abrir y de cerrar, en milésimas */
 const [ABRE, CIERRA] = [250, 150]
 /** Lo que haya dentro abre la vista previa de ese nombre */
@@ -53,9 +52,9 @@ function Flotante({ de, junto, cierra }: Props) {
     const alto = este.offsetHeight
     const cabe = sitio.bottom + alto < window.innerHeight
     este.style.top = `${cabe ? sitio.bottom : Math.max(0, sitio.top - alto)}px`
-    const tope = Math.max(0, window.innerWidth - ANCHO)
+    const tope = Math.max(0, window.innerWidth - este.offsetWidth)
     este.style.left = `${Math.max(0, Math.min(sitio.left, tope))}px`
-  }, [entrada, junto])
+  }, [data, junto])
   if (!data) return null
   return createPortal(
     <div ref={caja} popover="manual" className="flotante">

@@ -95,7 +95,9 @@ export type Entrada = {
     | 'fit'
     | 'objeto'
     | 'habilidad'
+    | 'mundo'
     | 'personaje'
+    | 'sesion'
   nombre: string
   nombre_en: string | null
   resumen: string | null

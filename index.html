@@ -11,11 +11,8 @@
     <meta name="theme-color" content="#170e1b" />
     <meta name="description" content="Hojas, reglas y crónica de Scavengers." />
     <title>Scavengers</title>
-    <script>
-      try {
-        document.documentElement.dataset.tema = localStorage.getItem('tema') || 'morado'
-      } catch {}
-    </script>
+    <link rel="preconnect" href="%VITE_SUPABASE_URL%" crossorigin />
+    <script src="/tema.js"></script>
   </head>
   <body>
     <div id="root"></div>

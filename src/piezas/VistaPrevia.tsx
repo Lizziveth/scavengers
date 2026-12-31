@@ -4,7 +4,7 @@ import { listaDeBonos } from '../lib/mecanicas/bonos.ts'
 import { rutaDe } from '../lib/mecanicas/ruta.ts'
 import { CATEGORIAS, type Categoria, type Entrada } from '../lib/mecanicas/tipos.ts'
 import { conSigno } from '../lib/numeros.ts'
-import { sinMarcas } from '../lib/texto.ts'
+import { enLista, sinMarcas } from '../lib/texto.ts'
 import { TIPOS, type TipoDeHabilidad } from '../lib/tipos.ts'
 import { Fila } from './Caja.tsx'
 import { EnlaceRosa } from './Enlace.tsx'
@@ -42,6 +42,11 @@ function presenta(e: Entrada): [color: string, debajo: string, enlace: string] {
       return ['laton', 'Raza', `Ver ${nombre}`]
     case 'regla':
       return ['laton', 'Regla', 'Ver la regla']
+    case 'mundo':
+      return ['laton', detalle ?? 'Mundo', 'Ver en Mundo']
+    case 'sesion':
+      return ['laton', detalle ?? 'Sesión', 'Leer la sesión']
+
     case 'personaje':
       return ['laton', detalle ?? '', 'Ver su hoja']
   }
@@ -63,15 +68,14 @@ export function VistaPrevia({ entrada: e }: { entrada: Entrada }) {
   const [color, debajo, enlace] = presenta(e)
   const { requisitos, porNivel } = e.datos
   const { HP = '[n.º]', SP = '[n.º]' } = porNivel ?? {}
-  const pide =
-    requisitos && `${requisitos.slice(0, -1).join(', ')} y ${requisitos.at(-1)}`
+  const pide = requisitos && enLista(requisitos)
   let texto: ReactNode = sinMarcas(e.resumen ?? '') || '[qué hace]'
   // De un estado, la primera frase: lo demás está en su página
   if (e.tipo === 'estado') texto = `${texto}`.split(/(?<=\.) (?=\p{Lu})/u)[0]
   if (e.tipo === 'clase' && e.detalle) texto = `Requisitos: ${pide ?? '[requisitos]'}.`
   if (e.tipo === 'objeto' && !e.resumen) texto = null
   return (
-    <div className="vista-previa">
+    <div className={e.datos.requisitos ? 'vista-previa ancha' : 'vista-previa'}>
       <Esquinas />
       <div className={`banda b-${color}`}>
         <b className="t-subtitulo">{e.nombre}</b>

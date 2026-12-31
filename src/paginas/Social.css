@@ -55,7 +55,7 @@
   min-height: 56px;
   border-top: 1px solid var(--borde-60);
 }
-.fila-de-objetivo.pulsable {
+.fila-de-objetivo.se-edita {
   border-radius: 0;
 }
 .fila-de-objetivo > b {

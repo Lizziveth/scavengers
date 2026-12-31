@@ -23,7 +23,9 @@ const QUE_ES: Record<Entrada['tipo'], string> = {
   fit: 'Fits',
   objeto: 'Objetos',
   termino: 'Glosario',
+  mundo: 'Mundo',
   personaje: 'Personajes',
+  sesion: 'Sesiones',
 }
 /** La gema de un estado o una habilidad. Lo demás, su nombre a secas */
 function Tipo({ entrada: e }: { entrada: Entrada }) {

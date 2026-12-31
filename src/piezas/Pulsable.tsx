@@ -13,7 +13,7 @@ export function Pulsable({ edita, nombre, className = '', children }: Props) {
   return (
     <button
       type="button"
-      className={`pulsable ${className}`}
+      className={`se-edita ${className}`}
       title={nombre}
       onClick={edita}
     >
