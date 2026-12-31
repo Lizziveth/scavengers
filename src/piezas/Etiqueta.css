@@ -32,6 +32,13 @@
   background: #6f9bee24;
   border-color: var(--utilidad);
 }
+.etiqueta.pulsable {
+  cursor: pointer;
+}
+.etiqueta.pulsable:hover {
+  background: var(--hueco-hover);
+  border-color: var(--texto);
+}
 .chip {
   display: inline-flex;
   align-items: center;

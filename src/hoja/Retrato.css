@@ -1,0 +1,54 @@
+.retrato {
+  display: block;
+  position: relative;
+  flex: none;
+  border-radius: 999px 999px 2px 2px;
+  box-shadow:
+    0 0 0 4px var(--fondo),
+    0 0 0 5px var(--laton),
+    0 24px 48px #00000099;
+  overflow: hidden;
+}
+.retrato img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.retrato.vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 0 8px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton-60);
+  box-shadow: var(--hundido);
+  color: var(--texto-suave);
+  font: var(--t-dato);
+  text-align: center;
+}
+label.retrato.vacio:hover {
+  background: var(--hueco-hover);
+  border-color: var(--texto);
+}
+label.retrato {
+  cursor: pointer;
+}
+label.retrato:has(:focus-visible) {
+  box-shadow: var(--foco);
+}
+.retrato.rectangulo {
+  border-radius: 2px;
+}
+.retrato.rectangulo:not(.vacio) {
+  border: 1px solid var(--laton-60);
+  box-shadow: none;
+}
+
+.retrato.con-error {
+  border-color: var(--dano);
+  color: var(--dano);
+}

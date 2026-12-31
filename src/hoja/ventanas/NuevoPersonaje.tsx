@@ -1,0 +1,90 @@
+import { useActionState, useState } from 'react'
+import { useNavigate } from 'react-router'
+import { useSWRConfig } from 'swr'
+import { useOrigenes } from '../../lib/hoja/pedir.ts'
+import { useQuien } from '../../lib/quien.ts'
+import { conSlugLibre } from '../../lib/slug.ts'
+import { supabase } from '../../lib/supabase.ts'
+import { Boton } from '../../piezas/Boton.tsx'
+import { Columna, Fila } from '../../piezas/Caja.tsx'
+import { CampoTexto } from '../../piezas/Campo.tsx'
+import { Selector } from '../../piezas/Selector.tsx'
+import { SubeImagen } from '../../piezas/SubeImagen.tsx'
+import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
+export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
+  const { perfil } = useQuien()
+  const { data: origenes = [] } = useOrigenes()
+  const { mutate } = useSWRConfig()
+  const navega = useNavigate()
+  const [nombre, setNombre] = useState('')
+  const [clase, setClase] = useState('')
+  const [raza, setRaza] = useState('')
+  const [imagen, setImagen] = useState<string | null>(null)
+  const deTipo = (tipo: string) =>
+    origenes
+      .filter((o) => o.tipo === tipo)
+      .map((o) => [String(o.id), o.nombre] as const)
+  const [error, crea, creando] = useActionState(async () => {
+    const limpio = nombre.trim()
+    if (!limpio) return 'Falta el nombre'
+    const r = await conSlugLibre(limpio, (slug) =>
+      supabase
+        .from('personajes')
+        .insert({ slug, nombre: limpio, imagen, dueno: perfil?.id })
+        .select('id, slug')
+        .single(),
+    )
+    if (r.error || !r.data) return 'No se ha podido crear. Vuelve a intentarlo'
+    for (const nuevo of [clase, raza].filter(Boolean)) {
+      await supabase.rpc('anadir_origen', { hoja: r.data.id, nuevo: Number(nuevo) })
+    }
+    mutate('personajes')
+    navega(`/personajes/${r.data.slug}`)
+    return ''
+  }, '')
+  return (
+    <Ventana titulo="Nuevo personaje" cierra={cierra}>
+      <form action={crea}>
+        <Columna g={16}>
+          <Fila g={24} alinea="flex-end">
+            <SubeImagen
+              imagen={imagen}
+              alSubir={setImagen}
+              estilo={{ width: 112, height: 144 }}
+            />
+            <Columna g={16} llena>
+              <CampoTexto
+                etiqueta="Nombre"
+                value={nombre}
+                placeholder="Nombre del personaje"
+                error={error}
+                onChange={(e) => setNombre(e.target.value)}
+              />
+              <Selector
+                etiqueta="Clase"
+                vacio="Elige una clase"
+                opciones={deTipo('clase')}
+                value={clase}
+                onChange={(e) => setClase(e.target.value)}
+              />
+            </Columna>
+          </Fila>
+          <Selector
+            etiqueta="Raza"
+            vacio="Elige una raza"
+            opciones={deTipo('raza')}
+            value={raza}
+            onChange={(e) => setRaza(e.target.value)}
+          />
+          <p className="suave">El resto de la hoja se completa después.</p>
+          <PieDeVentana>
+            <Boton onClick={cierra}>Cancelar</Boton>
+            <Boton type="submit" tipo="primario" cargando={creando && 'Creando…'}>
+              Crear personaje
+            </Boton>
+          </PieDeVentana>
+        </Columna>
+      </form>
+    </Ventana>
+  )
+}

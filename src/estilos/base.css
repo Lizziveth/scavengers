@@ -37,3 +37,12 @@ textarea {
 .margen {
   padding-inline: max(min(80px, 5.56vw), calc((100% - 1280px) / 2));
 }
+/* Texto que solo oye quien usa un lector de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

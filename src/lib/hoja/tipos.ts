@@ -1,0 +1,104 @@
+import type { TipoDeHabilidad } from '../tipos.ts'
+export const NOMBRES = {
+  STR: 'Fuerza',
+  AGI: 'Agilidad',
+  DEX: 'Destreza',
+  CNS: 'Constitución',
+  INT: 'Inteligencia',
+  LCK: 'Suerte',
+  CHR: 'Carisma',
+  SAB: 'Sabiduría',
+  ATK: 'Ataque',
+  MATK: 'Ataque mágico',
+} as const
+export type Sigla = keyof typeof NOMBRES
+export const SIGLAS = Object.keys(NOMBRES) as Sigla[]
+/** Cada estadística, por partes. de20: puntos gastados después de los 700 */
+export type Partes = {
+  base: number
+  nivel: number
+  evo: number
+  bonos: number
+  de20?: number
+  factor?: number
+}
+/** Vida o SP: ahora es lo que queda; el máximo es la suma del resto y el equipo */
+export type Recurso = {
+  nombre?: string
+  ahora: number
+  base: number
+  nivel: number
+  evo: number
+  extra: number
+}
+export type Carta = { nombre: string; efecto: string }
+export type Bonos = Record<string, number | string | boolean>
+export type Objeto = {
+  id: number
+  nombre: string
+  cantidad: number
+  puesto: string | null
+  equipado: boolean
+  mejora: number
+  bonos: Bonos
+  cartas: (Carta | null)[]
+  objeto: {
+    conjunto: string | null
+    efecto: string | null
+    imagen: string | null
+  } | null
+}
+export type Origen = {
+  id: number
+  slug: string
+  tipo: 'clase' | 'raza' | 'poder'
+  nombre: string
+  nombre_en: string | null
+  padre_id: number | null
+}
+export type Fit = {
+  id: number
+  nombre: string
+  tipo: 'estadistica' | 'clase' | 'raza' | 'natural'
+  stat: Sigla | null
+  peso: number
+  efecto: string
+  origen_id: number | null
+}
+export type Ajustes = {
+  ataque?: 'propio' | 'sigue'
+  aspd?: number
+  movimiento?: number
+  critico?: number
+  multiplicadorDeDado?: number
+  fitsLibres?: Sigla[]
+  notaDeStats?: string
+  rotulos?: Record<string, string>
+  notas?: Record<string, string>
+  orden?: number
+  retirado?: boolean
+  dinero?: number
+  pesoMax?: number
+  conjuntos?: { nombre: string; piezas: string; efecto: string }[]
+}
+export type Hoja = {
+  id: number
+  dueno: string | null
+  slug: string
+  nombre: string
+  titulo: string | null
+  apodo: string | null
+  nivel: number
+  es_npc: boolean
+  imagen: string | null
+  oculta: boolean
+  identidad: Record<string, string>
+  stats: Partial<Record<Sigla, Partes>>
+  recursos: { vida?: Recurso; sp?: Recurso; xp?: number }
+  ajustes: Ajustes
+  objetos: Objeto[]
+  origenes: { nivel: number; experiencia: number; origen: Origen }[]
+  fits: { requisito: string | null; efecto: string | null; fit: Fit }[]
+  habilidades: { origen_id: number | null }[]
+}
+export type Tipo = TipoDeHabilidad

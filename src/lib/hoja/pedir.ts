@@ -1,0 +1,65 @@
+import useSWR from 'swr'
+import { supabase } from '../supabase.ts'
+import type { Fit, Hoja, Origen, Tipo } from './tipos.ts'
+const ORIGEN = 'id, slug, tipo, nombre, nombre_en, padre_id'
+const FIT = 'id, nombre, tipo, stat, peso, efecto, origen_id'
+/** La hoja y todo lo que cuelga de ella, en una sola pregunta */
+const HOJA = `*,
+objetos:personaje_objetos(*, objeto:objetos(conjunto, efecto, imagen)),
+origenes:personaje_origenes(nivel, experiencia, origen:origenes(${ORIGEN})),
+fits:personaje_fits(requisito, efecto, fit:fits(${FIT})),
+habilidades:personaje_habilidades(origen_id)`
+async function pedirHoja([, slug]: [string, string]) {
+  const { data, error } = await supabase
+    .from('personajes')
+    .select(HOJA)
+    .eq('slug', slug)
+    .order('id', { referencedTable: 'objetos' })
+    .order('origen_id', { referencedTable: 'origenes' })
+    .order('fit_id', { referencedTable: 'fits' })
+    .maybeSingle<Hoja>()
+  if (error) throw error
+  return data
+}
+export function useHoja(slug: string) {
+  return useSWR(['hoja', slug] as [string, string], pedirHoja)
+}
+/** Las habilidades de unas clases. Con la lista vacía no pregunta nada */
+export function useHabilidadesDe(origenes: number[]) {
+  const clave = origenes.length ? ['habilidades-de', ...origenes] : null
+  return useSWR(clave, async () => {
+    const { data, error } = await supabase
+      .from('habilidades')
+      .select('id, nombre, tipo')
+      .in('origen_id', origenes)
+      .order('id')
+      .returns<{ id: number; nombre: string; tipo: Tipo }[]>()
+    if (error) throw error
+    return data
+  })
+}
+/** Los fits de un tipo que hay en Mecánicas */
+export function useFits(tipo: Fit['tipo']) {
+  return useSWR(['fits', tipo], async () => {
+    const { data, error } = await supabase
+      .from('fits')
+      .select(FIT)
+      .eq('tipo', tipo)
+      .order('nombre')
+      .returns<Fit[]>()
+    if (error) throw error
+    return data
+  })
+}
+/** Todas las clases, razas y poderes. Hacen falta para saber de dónde viene cada una */
+export function useOrigenes() {
+  return useSWR('origenes', async () => {
+    const { data, error } = await supabase
+      .from('origenes')
+      .select(ORIGEN)
+      .order('id')
+      .returns<Origen[]>()
+    if (error) throw error
+    return data
+  })
+}
