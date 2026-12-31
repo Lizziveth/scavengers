@@ -4,6 +4,7 @@ import { useQuien } from '../quien.ts'
 import { supabase } from '../supabase.ts'
 import { alCambiar } from './equipo.ts'
 import type { Habilidad } from './habilidades.ts'
+import type { TextoDeHoja } from './textos.ts'
 import type { Fit, Hoja, Objeto, Origen, Texto } from './tipos.ts'
 type Suyo = Hoja['origenes'][number]
 type Respuesta = PromiseLike<{ error: unknown }>
@@ -29,6 +30,7 @@ export function useAcciones(hoja: Hoja) {
     await Promise.all([
       mutate(['hoja', hoja.slug]),
       mutate(['habilidades', hoja.id]),
+      mutate(['textos', hoja.id]),
       mutate('personajes'),
     ])
     avisar(
@@ -100,6 +102,33 @@ export function useAcciones(hoja: Hoja) {
         cual ? tabla.update(datos).eq('id', cual) : tabla.insert({ ...datos, ...id }),
         `${datos.titulo ?? 'Texto'} guardado`,
       )
+    },
+    /** Sin aviso: se usa mientras alguien escribe */
+    guardaNota: async (cual: number, datos: DatosDeTexto) => {
+      // Primero en este navegador: si vuelves enseguida, ya está lo nuevo
+      mutate(
+        ['textos', hoja.id],
+        (antes?: TextoDeHoja[]) =>
+          antes?.map((t) => (t.id === cual ? ({ ...t, ...datos } as TextoDeHoja) : t)),
+        { revalidate: false },
+      )
+      const { data, error } = await supabase
+        .from('personaje_textos')
+        .update(datos)
+        .eq('id', cual)
+        .select('id')
+      mutate(['textos', hoja.id])
+      return !error && data.length > 0
+    },
+    creaNota: async (datos: DatosDeTexto) => {
+      const { data, error } = await supabase
+        .from('personaje_textos')
+        .insert({ ...datos, ...id, tipo: 'nota', privada: true })
+        .select('id')
+        .single()
+      await mutate(['textos', hoja.id])
+      if (error) avisar({ tipo: 'mal', texto: 'No se ha podido crear la nota.' })
+      return data?.id as number | undefined
     },
     borraTexto: (t: Pick<Texto, 'id' | 'titulo'>) =>
       haz(

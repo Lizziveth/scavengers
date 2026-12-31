@@ -1,0 +1,69 @@
+.cuerpo-de-notas {
+  display: grid;
+  grid-template-columns: 363px minmax(0, 1fr);
+  gap: 72px;
+  align-items: start;
+  margin-top: -41px;
+}
+.lista-de-notas {
+  position: relative;
+  padding-top: 240px;
+}
+.lista-de-notas > div {
+  position: relative;
+}
+.nueva-nota {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+.titulo-de-nota {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--texto);
+}
+.titulo-de-nota:hover {
+  background: var(--seleccion);
+}
+.papel {
+  display: block;
+  width: 100%;
+  min-height: 600px;
+  /* El texto no pasa de 640 */
+  padding: 48px max(64px, calc(100% - 704px)) 48px 64px;
+  background: var(--fondo-liso);
+  border: 0;
+  border-bottom: 1px solid var(--laton);
+  border-radius: 2px;
+  box-shadow: var(--hundido);
+  color: var(--texto);
+  field-sizing: content;
+  resize: vertical;
+}
+.papel::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+@media (width < 1240px) {
+  .cuerpo-de-notas {
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+@media (width < 1024px) {
+  .cuerpo-de-notas {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 24px;
+  }
+  .lista-de-notas {
+    padding-top: 0;
+  }
+  .papel {
+    min-height: 400px;
+    padding: 24px;
+  }
+}

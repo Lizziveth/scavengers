@@ -1,0 +1,32 @@
+.hechos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hechos > li {
+  display: flex;
+  position: relative;
+  gap: 12px;
+  padding: 0 0 20px 6px;
+}
+.hechos > li > svg {
+  z-index: 1;
+  margin: 4px 6px 0 0;
+}
+/* La línea que une un remache con el siguiente */
+.hechos > li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: -4px;
+  left: 12px;
+  width: 1px;
+  background: var(--laton-60);
+}
+.hechos > li > :last-child {
+  flex: 1;
+  min-width: 0;
+}
+.hechos > li > :last-child > span {
+  display: block;
+}

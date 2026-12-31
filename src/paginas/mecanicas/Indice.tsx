@@ -125,7 +125,8 @@ function muestra(p: Pagina): ReactNode {
   }
 }
 export default function Indice() {
-  const { data: casillas = [], error, isLoading, mutate } = usePaginas('portada')
+  const { data = [], error, isLoading, mutate } = usePaginas('portada')
+  const casillas = data.filter((p) => p.slug in CASILLAS)
   const { data: cuentas = [] } = useRecuentos()
   const cuantas = (que: string) => cuentas.find((c) => c.que === que)?.count ?? 0
   return (

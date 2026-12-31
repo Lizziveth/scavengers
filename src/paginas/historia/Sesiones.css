@@ -1,0 +1,89 @@
+.portada-de-sesiones {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  min-height: 424px;
+  padding-top: 96px;
+}
+.portada-de-sesiones > p {
+  max-width: 360px;
+}
+/* El grupo asoma por la derecha y se funde con el fondo */
+.dibujo-del-grupo {
+  position: absolute;
+  top: calc(64px + var(--alto-menu));
+  right: 0;
+  left: 0;
+  height: 424px;
+  overflow: hidden;
+}
+.dibujo-del-grupo > img {
+  position: absolute;
+  top: -32px;
+  left: max(25%, calc(50% - 360px));
+  width: 1160px;
+}
+.dibujo-del-grupo > .fundido-izquierda {
+  position: absolute;
+  inset: 0 auto 0 max(25%, calc(50% - 360px));
+  width: 560px;
+}
+.dibujo-del-grupo > .fundido-abajo {
+  position: absolute;
+  inset: auto 0 0;
+  height: 200px;
+}
+.ultima-sesion {
+  display: flex;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+.numero-y-fecha {
+  flex: none;
+  width: 168px;
+}
+@media (width < 1024px) {
+  .dibujo-del-grupo {
+    height: 360px;
+  }
+  .dibujo-del-grupo > img,
+  .dibujo-del-grupo > .fundido-izquierda {
+    left: 30%;
+  }
+  .dibujo-del-grupo > img {
+    width: 800px;
+  }
+  .portada-de-sesiones {
+    min-height: 360px;
+    padding-top: 56px;
+  }
+}
+@media (width < 768px) {
+  .dibujo-del-grupo {
+    height: 280px;
+  }
+  .dibujo-del-grupo > img,
+  .dibujo-del-grupo > .fundido-izquierda {
+    left: 0;
+  }
+  .dibujo-del-grupo > img {
+    top: -8px;
+    width: 460px;
+  }
+  .dibujo-del-grupo > .fundido-izquierda {
+    display: none;
+  }
+  .portada-de-sesiones {
+    min-height: 0;
+    padding-top: 260px;
+  }
+  .ultima-sesion {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .numero-y-fecha {
+    width: auto;
+  }
+}

@@ -124,6 +124,15 @@ export type Ajustes = {
   dinero?: number
   pesoMax?: number
   conjuntos?: { nombre: string; piezas: string; efecto: string }[]
+  grupo?: Grupo
+}
+/** Con quién viaja. Si alguien tiene hoja, slug dice cuál */
+export type Integrante = { slug?: string; nombre: string; texto: string }
+export type Grupo = {
+  nombre: string
+  objetivo: string
+  detalle: string
+  quienes: Integrante[]
 }
 export type Hoja = {
   id: number

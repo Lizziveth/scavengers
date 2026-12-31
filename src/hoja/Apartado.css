@@ -1,0 +1,29 @@
+.pulsable {
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pulsable:hover {
+  background: var(--seleccion);
+  box-shadow:
+    -8px 0 var(--seleccion),
+    8px 0 var(--seleccion);
+}
+.textos-en-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 48px;
+  align-items: start;
+}
+@media (width < 768px) {
+  .textos-en-dos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

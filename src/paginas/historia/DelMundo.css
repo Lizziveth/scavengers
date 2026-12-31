@@ -1,0 +1,70 @@
+.escena-del-mundo {
+  position: absolute;
+  top: calc(64px + var(--alto-menu));
+  right: 0;
+  width: max(61%, calc(50% + 160px));
+  height: 704px;
+  overflow: hidden;
+}
+.escena-del-mundo > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.escena-del-mundo > .fundido-izquierda {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 600px;
+}
+.escena-del-mundo > .fundido-abajo {
+  position: absolute;
+  inset: auto 0 0;
+  height: 240px;
+}
+.portada-del-mundo {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 704px;
+  padding-top: 24px;
+}
+.portada-del-mundo > h1 {
+  margin: 8px 0 8px -6px;
+  text-shadow: 0 2px 12px var(--velo-pantalla);
+}
+.portada-del-mundo > .prosa {
+  max-width: 560px;
+  padding-top: 40px;
+}
+.con-ficha.del-mundo {
+  padding-top: 48px;
+}
+@media (width < 1024px) {
+  .escena-del-mundo {
+    width: 60%;
+    height: 520px;
+  }
+  .escena-del-mundo > .fundido-izquierda {
+    width: 80%;
+  }
+  .portada-del-mundo {
+    min-height: 520px;
+  }
+}
+@media (width < 768px) {
+  .escena-del-mundo {
+    width: 100%;
+    height: 320px;
+  }
+  .escena-del-mundo > .fundido-izquierda {
+    display: none;
+  }
+  .escena-del-mundo ~ .portada-del-mundo {
+    padding-top: 232px;
+  }
+  .portada-del-mundo {
+    min-height: 0;
+  }
+}

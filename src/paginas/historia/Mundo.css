@@ -1,0 +1,77 @@
+/* De seis en seis: una grande y dos altas, y debajo tres iguales */
+.fichas-de-mundo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 56px 32px;
+}
+.ficha-de-mundo {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  grid-column: span 4;
+}
+.ficha-de-mundo:nth-child(6n + 1) {
+  grid-column: span 6;
+}
+.ficha-de-mundo:nth-child(6n + 2),
+.ficha-de-mundo:nth-child(6n + 3) {
+  grid-column: span 3;
+}
+.ficha-de-mundo > .retrato {
+  width: 100% !important;
+  height: 264px;
+  margin-bottom: 16px;
+}
+.ficha-de-mundo:nth-child(6n + 1) > .retrato,
+.ficha-de-mundo:nth-child(6n + 2) > .retrato,
+.ficha-de-mundo:nth-child(6n + 3) > .retrato {
+  height: 408px;
+}
+.ficha-de-mundo.en-arco > .retrato {
+  align-self: center;
+  max-width: 296px;
+}
+.ficha-de-mundo > h2,
+.ficha-de-mundo > .t-dato {
+  margin-bottom: 4px;
+}
+.ficha-de-mundo a {
+  color: inherit;
+  text-decoration: none;
+}
+/* El enlace cubre la ficha. La imagen que se sube va por encima */
+.ficha-de-mundo a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ficha-de-mundo > label.retrato {
+  z-index: 1;
+}
+.ficha-de-mundo:hover a {
+  text-decoration: underline var(--runa);
+}
+@media (width < 1024px) {
+  .fichas-de-mundo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+  .ficha-de-mundo:nth-child(n) {
+    grid-column: auto;
+  }
+  .ficha-de-mundo:nth-child(n) > .retrato {
+    height: 320px;
+  }
+}
+@media (width < 768px) {
+  .fichas-de-mundo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ficha-de-mundo:nth-child(n) > .retrato {
+    height: 240px;
+  }
+  .ficha-de-mundo.en-arco:nth-child(n) > .retrato {
+    width: 208px !important;
+    height: 264px;
+  }
+}

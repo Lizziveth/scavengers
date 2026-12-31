@@ -1,0 +1,89 @@
+.portada-de-historia {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-height: 448px;
+  padding-top: 56px;
+}
+.portada-de-historia > .margen:first-child {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+}
+.portada-de-historia h1 {
+  max-width: 528px;
+  text-wrap: wrap;
+}
+.portada-de-historia .t-lore {
+  flex: 0 1 600px;
+}
+/* Empieza en el margen y se sale por la derecha de la pantalla */
+.hitos {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  padding-left: max(min(80px, 5.56vw), calc((100% - 1280px) / 2));
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hitos > li {
+  display: flex;
+  flex: 1 0 200px;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 24px;
+}
+.hitos > li.hoy {
+  flex: 0 0 200px;
+}
+.raya {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 24px;
+}
+.raya > i {
+  flex: 1;
+  height: 1px;
+  background: var(--laton-60);
+}
+.cuerpo-del-resumen {
+  display: grid;
+  grid-template-columns: minmax(0, 845fr) minmax(0, 363fr);
+  gap: 72px;
+  align-items: start;
+  padding-top: 72px;
+}
+.barra-de-clase > :first-child {
+  flex: none;
+  width: 104px;
+}
+.barra-de-clase > .pista {
+  flex: 1;
+}
+.barra-de-clase > b {
+  flex: none;
+  width: 32px;
+  text-align: right;
+}
+@media (width < 1024px) {
+  .portada-de-historia > .margen:first-child {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .portada-de-historia .t-lore {
+    flex: none;
+  }
+  .cuerpo-del-resumen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+  }
+}
+@media (width < 768px) {
+  .hitos {
+    padding-left: 20px;
+  }
+}

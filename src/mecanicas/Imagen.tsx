@@ -8,10 +8,12 @@ type Props = {
   /** Con esto, pulsar la imagen la cambia */
   sube?: (imagen: string) => void
   arco?: boolean
+  rombo?: boolean
 }
 /** La imagen de una entrada de la wiki, o su hueco */
-export function Imagen({ imagen, estilo, sube, arco = true }: Props) {
-  if (sube) return <SubeImagen {...{ imagen, estilo, arco }} alSubir={sube} />
+export function Imagen({ imagen, estilo, sube, arco = true, rombo = arco }: Props) {
+  if (sube) return <SubeImagen {...{ imagen, estilo, arco, rombo }} alSubir={sube} />
+
   const forma = arco ? '' : 'rectangulo'
   if (imagen) {
     return (
@@ -22,7 +24,7 @@ export function Imagen({ imagen, estilo, sube, arco = true }: Props) {
   }
   return (
     <div className={`retrato vacio ${forma}`} style={estilo}>
-      {arco && Number(estilo.width) > 176 && (
+      {rombo && Number(estilo.width) > 176 && (
         <Rombo lado={34} color="none" borde="var(--laton)" />
       )}
       Sin imagen

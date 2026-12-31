@@ -1,0 +1,129 @@
+.su-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: -17px;
+}
+.integrantes-y-objetivo {
+  display: flex;
+  align-items: flex-start;
+  gap: 56px;
+}
+.integrantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.integrantes > li {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+}
+/* La sombra del retrato cae sobre el nombre: se pinta después */
+.integrantes > li > :not(.retrato) {
+  position: relative;
+}
+.integrantes > li > b {
+  padding-top: 16px;
+}
+.integrantes a {
+  color: inherit;
+  text-decoration: none;
+}
+.integrantes a:hover {
+  text-decoration: underline var(--runa);
+}
+.objetivo-del-grupo {
+  flex: 1;
+  min-width: 240px;
+  padding-top: 188px;
+}
+.cuerpo-social {
+  display: grid;
+  grid-template-columns: minmax(0, 845fr) minmax(0, 363fr);
+  gap: 72px;
+  align-items: start;
+  padding-top: 72px;
+}
+.fila-de-objetivo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-top: 1px solid var(--borde-60);
+}
+.fila-de-objetivo.pulsable {
+  border-radius: 0;
+}
+.fila-de-objetivo > b {
+  flex: 1;
+}
+.fila-de-objetivo > .t-dato {
+  flex: none;
+  width: 88px;
+}
+.fila-de-objetivo > :last-child {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  width: 112px;
+}
+.integrante-editable {
+  padding-top: 16px;
+  border-top: 1px solid var(--borde-60);
+}
+@media (width < 1240px) {
+  .integrantes-y-objetivo {
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .objetivo-del-grupo {
+    padding-top: 0;
+  }
+  .cuerpo-social {
+    gap: 40px;
+  }
+}
+@media (width < 1024px) {
+  .su-grupo {
+    margin-top: 16px;
+  }
+  .integrantes > li {
+    width: 152px;
+  }
+  .integrantes > li > .retrato {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 200 / 254;
+  }
+  .cuerpo-social {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 56px;
+    padding-top: 56px;
+  }
+}
+@media (width < 768px) {
+  .integrantes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  .integrantes > li {
+    width: auto;
+  }
+  .fila-de-objetivo {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-block: 12px;
+  }
+  .fila-de-objetivo > b {
+    flex: none;
+    width: 100%;
+  }
+  .fila-de-objetivo > :last-child {
+    width: auto;
+  }
+}

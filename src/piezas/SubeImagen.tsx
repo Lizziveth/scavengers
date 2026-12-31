@@ -24,9 +24,13 @@ type Props = {
   /** Subir retrato, Subir escena… */
   texto?: string
   arco?: boolean
+  /** El rombo del hueco grande. Los arcos ya lo llevan */
+  rombo?: boolean
   estilo: CSSProperties
 }
-export function SubeImagen({ alSubir, imagen, texto, arco = true, estilo }: Props) {
+export function SubeImagen(p: Props) {
+  const { alSubir, imagen, texto, arco = true, rombo = arco, estilo } = p
+
   const { estado, elige } = useSubida(alSubir)
   const nombre = texto ?? 'Subir imagen'
   const forma = arco ? '' : 'rectangulo'
@@ -46,7 +50,7 @@ export function SubeImagen({ alSubir, imagen, texto, arco = true, estilo }: Prop
   const clase = `retrato vacio ${forma} ${mal ? 'con-error' : ''}`
   return (
     <label className={clase} style={estilo} aria-live="polite">
-      {arco && Number(estilo.width) > 112 && (
+      {rombo && Number(estilo.width) > 112 && (
         <Rombo lado={34} color="none" borde="var(--laton)" />
       )}
       {estado === 'subiendo' && 'Subiendo…'}

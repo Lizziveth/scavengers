@@ -2,7 +2,7 @@ import { numero, porcentaje } from '../lib/numeros.ts'
 import { Fila } from './Caja.tsx'
 import './Barra.css'
 type PropsPista = {
-  tipo: 'vida' | 'sp' | 'xp'
+  tipo: 'vida' | 'sp' | 'xp' | 'cuantos'
   ahora: number
   max: number
   nombre: string

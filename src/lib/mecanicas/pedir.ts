@@ -14,14 +14,14 @@ import type {
 
 type Respuesta<T> = PromiseLike<{ data: T | null; error: unknown }>
 /** Pide algo y lo guarda con ese nombre. Con null, todavía no pregunta */
-function usePide<T>(clave: unknown[] | null, orden: () => Respuesta<T>) {
+export function usePide<T>(clave: unknown[] | null, orden: () => Respuesta<T>) {
   return useSWR(clave, async () => {
     const { data, error } = await orden()
     if (error) throw error
     return data as T
   })
 }
-const tabla = (nombre: string) => supabase.from(nombre).select('*')
+export const tabla = (nombre: string) => supabase.from(nombre).select('*')
 export const useClasesYRazas = () =>
   usePide(['clases-y-razas'], () =>
     tabla('origenes').order('orden').order('id').returns<OrigenEntero[]>(),

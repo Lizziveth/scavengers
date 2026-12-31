@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import MarcoDeHoja from './hoja/MarcoDeHoja.tsx'
+import { MarcoDeHistoria } from './historia/MarcoDeHistoria.tsx'
 import { Marco } from './marco/Marco.tsx'
 import { MarcoDeMecanicas } from './mecanicas/MarcoDeMecanicas.tsx'
 import AlgoFallo from './paginas/AlgoFallo.tsx'
@@ -7,8 +8,14 @@ import Basico from './paginas/Basico.tsx'
 import Buscar from './paginas/Buscar.tsx'
 import Calculadora from './paginas/Calculadora.tsx'
 import Habilidades from './paginas/Habilidades.tsx'
+import HistoriaDeHoja from './paginas/HistoriaDeHoja.tsx'
 import Inventario from './paginas/Inventario.tsx'
 import Inicio from './paginas/Inicio.tsx'
+import DelMundo from './paginas/historia/DelMundo.tsx'
+import Mundo from './paginas/historia/Mundo.tsx'
+import Resumen from './paginas/historia/Resumen.tsx'
+import Sesion from './paginas/historia/Sesion.tsx'
+import Sesiones from './paginas/historia/Sesiones.tsx'
 import Clase from './paginas/mecanicas/Clase.tsx'
 import Clases from './paginas/mecanicas/Clases.tsx'
 import Estado from './paginas/mecanicas/Estado.tsx'
@@ -24,8 +31,10 @@ import Razas from './paginas/mecanicas/Razas.tsx'
 import Reglas from './paginas/mecanicas/Reglas.tsx'
 import Showcase from './paginas/Showcase.tsx'
 import NoExiste from './paginas/NoExiste.tsx'
+import Notas from './paginas/Notas.tsx'
 import PanelFormulas from './paginas/PanelFormulas.tsx'
 import Personajes from './paginas/Personajes.tsx'
+import Social from './paginas/Social.tsx'
 export const rutas = createBrowserRouter([
   {
     element: <Marco />,
@@ -41,6 +50,20 @@ export const rutas = createBrowserRouter([
           { path: 'inventario', element: <Inventario /> },
           { path: 'habilidades', element: <Habilidades /> },
           { path: 'calculadora', element: <Calculadora /> },
+          { path: 'historia', element: <HistoriaDeHoja /> },
+          { path: 'social', element: <Social /> },
+          { path: 'notas', element: <Notas /> },
+        ],
+      },
+      {
+        path: 'historia',
+        element: <MarcoDeHistoria />,
+        children: [
+          { index: true, element: <Resumen /> },
+          { path: 'sesiones', element: <Sesiones /> },
+          { path: 'sesiones/:numero', element: <Sesion /> },
+          { path: 'mundo', element: <Mundo /> },
+          { path: 'mundo/:slug', element: <DelMundo /> },
         ],
       },
       { path: 'buscar', element: <Buscar /> },
