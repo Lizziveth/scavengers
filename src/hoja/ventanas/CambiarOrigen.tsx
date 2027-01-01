@@ -46,7 +46,15 @@ export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
     <Ventana titulo={origen.nombre} cierra={cierra}>
       {origen.tipo !== 'poder' && (
         <Fila g={16}>
-          <CampoNumero etiqueta="Nivel" valor={nivel} cambia={setNivel} />
+          <CampoNumero
+            etiqueta="Nivel"
+            valor={nivel}
+            cambia={(n) => {
+              // En un nivel nuevo se empieza sin experiencia
+              setNivel(n)
+              setExperiencia(n === suyo.nivel ? suyo.experiencia : 0)
+            }}
+          />
           <CampoNumero
             etiqueta="Experiencia"
             valor={experiencia}

@@ -1,0 +1,25 @@
+.tabla-de-xp {
+  width: 100%;
+  margin-bottom: 16px;
+  border-collapse: collapse;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.tabla-de-xp :is(th, td) {
+  height: 32px;
+  padding: 0 8px;
+  text-align: right;
+}
+.tabla-de-xp :is(th, td):first-child {
+  width: 96px;
+  text-align: left;
+}
+.tabla-de-xp thead th {
+  font: inherit;
+}
+.tabla-de-xp tbody th {
+  color: var(--laton);
+  font: var(--t-boton);
+}
+.tabla-de-xp tbody tr {
+  border-top: 1px solid var(--borde-60);
+}

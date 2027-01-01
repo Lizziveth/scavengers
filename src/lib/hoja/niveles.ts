@@ -23,7 +23,12 @@ const SALTOS = [
   [280, 2000],
   [299, 2500],
   [350, 3000],
+  [390, 4000],
+  [391, 5000],
+  [398, 3400],
 ]
+/** El último nivel de la tabla de experiencia */
+export const NIVEL_MAXIMO = 400
 /** Experiencia para pasar de este nivel al siguiente: del 127 al 128, 44.000 */
 export function paraSubir(nivel: number) {
   let total = 100
@@ -33,12 +38,19 @@ export function paraSubir(nivel: number) {
   })
   return total
 }
-/** Suma experiencia y sube todos los niveles que toquen */
+/** Toda la experiencia que hace falta para llegar a este nivel desde el 1 */
+export function experienciaHasta(nivel: number) {
+  let total = 0
+  for (let n = 1; n < nivel; n++) total += paraSubir(n)
+  return total
+}
+/** Suma experiencia y cambia todos los niveles que toquen. Si es negativa, bajan */
 export function sumarExperiencia(nivel: number, xp: number, gana: number) {
   let queda = xp + gana
   let nuevo = nivel
   while (queda >= paraSubir(nuevo)) queda -= paraSubir(nuevo++)
-  return { nivel: nuevo, xp: queda }
+  while (queda < 0 && nuevo > 1) queda += paraSubir(--nuevo)
+  return { nivel: nuevo, xp: Math.max(0, queda) }
 }
 /** Puntos de estadística por nivel, de diez en diez: 10 hasta el 10, 15 hasta el 20… */
 const POR_DECENA = [10, 15, 20, 25, 30, 35, 40, 100, 150, 200, 250, 300, 350, 400, 450]

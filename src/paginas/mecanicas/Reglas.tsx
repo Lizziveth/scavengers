@@ -4,6 +4,7 @@ import type { Nivel, Pagina } from '../../lib/mecanicas/tipos.ts'
 import { usePaginas } from '../../lib/mecanicas/pedir.ts'
 import { TituloDePagina } from '../../marco/TituloDePagina.tsx'
 import { Cabecera } from '../../mecanicas/Cabecera.tsx'
+import { TablaDeExperiencia } from '../../mecanicas/TablaDeExperiencia.tsx'
 import { Columna } from '../../piezas/Caja.tsx'
 import { Cargando, NoCarga } from '../../piezas/EstadoDeLista.tsx'
 import { EnlaceLateral } from '../../piezas/Habilidad.tsx'
@@ -98,6 +99,7 @@ export default function Reglas() {
                 {r.niveles.length > 0 && r.niveles !== suma && (
                   <Niveles niveles={r.niveles} />
                 )}
+                {r.slug === 'experiencia' && <TablaDeExperiencia />}
               </section>
             ))}
           </Columna>
