@@ -31,6 +31,12 @@ export function CambiarFit({ hoja, suyo, cierra }: Props) {
             defaultValue={suyo.requisito ?? ''}
             placeholder="100, 300, nivel 127…"
           />
+          {fit.tipo === 'estadistica' && (
+            <p className="t-dato suave">
+              Si lo conseguiste de otra forma, escríbelo: «Orbe», «Nivel 90»… Así no
+              gasta puntos.
+            </p>
+          )}
           <CampoLargo
             etiqueta="Qué hace en tu hoja"
             name="efecto"

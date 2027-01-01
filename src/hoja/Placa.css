@@ -45,10 +45,11 @@
   text-align: center;
 }
 .fila-stat .hueco:read-only {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--texto-suave);
   cursor: default;
-}
-.fila-stat .hueco:read-only:hover {
-  border-color: var(--laton);
 }
 .panel-puntos {
   display: flex;

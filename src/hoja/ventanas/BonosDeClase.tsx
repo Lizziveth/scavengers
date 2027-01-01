@@ -24,8 +24,9 @@ export function FaltaEnMecanicas({ pasos }: { pasos: Origen[] }) {
       <p className="t-dato suave">
         {faltan.some((o) => o.nivel && loQueFalta(o).length > (o.bonos ? 0 : 1)) &&
           'Mientras tanto, sus niveles cuentan como los de la clase anterior. '}
-        Corrígelo a mano en Ajustes de la hoja. O, cuando estén en Mecánicas, pulsa la
-        clase y «Poner al día con Mecánicas».
+        Corrígelo a mano: la Vida y el SP en Ajustes de la hoja, y las estadísticas en
+        la columna Bonos. O, cuando estén en Mecánicas, pulsa la clase y «Poner al día
+        con Mecánicas».
       </p>
     </div>
   )

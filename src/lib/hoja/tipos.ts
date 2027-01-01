@@ -129,7 +129,6 @@ export type Ajustes = {
   habilidadElegida?: string
   /** El último dado de cada habilidad: { "Mina": { "3D20": 14 } } */
   tiradas?: Record<string, Record<string, number>>
-  fitsLibres?: Sigla[]
   /** En qué niveles se puso cada punto de CNS. De eso depende la Vida que da */
   constitucion?: Tramos
   /** La Vida de la CNS está escrita en extra, y no se calcula */

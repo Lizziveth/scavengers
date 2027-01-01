@@ -9,8 +9,9 @@ import {
   tramosDe,
   type Tramos,
 } from '../lib/hoja/constitucion.ts'
-import { conDeStats, fitsGanados } from '../lib/hoja/stats.ts'
-import type { Hoja } from '../lib/hoja/tipos.ts'
+import { puntosDeFit } from '../lib/hoja/fits.ts'
+import { conDeStats } from '../lib/hoja/stats.ts'
+import { SIGLAS, type Hoja } from '../lib/hoja/tipos.ts'
 import { borrarImagen } from '../lib/imagen.ts'
 import { Columna } from '../piezas/Caja.tsx'
 import { SinGuardar } from '../piezas/SinGuardar.tsx'
@@ -51,19 +52,22 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
   async function guarda() {
     if (!h.nombre.trim()) return
     setGuardando(true)
-    const ganados = fitsGanados(hoja.stats, h.stats)
-    const fitsLibres = [...(h.ajustes.fitsLibres ?? []), ...ganados]
+    const ganados = SIGLAS.filter(
+      (s) => puntosDeFit(h.stats, s) > puntosDeFit(hoja.stats, s),
+    )
     const bien = await guardar({
       ...borrador,
       stats: h.stats,
       recursos: conDeStats(hoja, h),
-      ajustes: { ...h.ajustes, fitsLibres, constitucion: tramosDe(h) },
+      ajustes: { ...h.ajustes, constitucion: tramosDe(h) },
     })
     setGuardando(false)
     if (!bien) return
     if (borrador.imagen) borrarImagen(hoja.imagen)
     pendiente.current = false
-    const extra = ganados.length ? `. Fits libres nuevos: ${ganados.join(', ')}` : ''
+    const extra = ganados.length
+      ? `. Puntos de fit nuevos en ${ganados.join(', ')}`
+      : ''
     avisar({ tipo: 'bien', texto: `Hoja guardada${extra}` })
     navega(`/personajes/${hoja.slug}`)
   }
@@ -82,7 +86,8 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
         <div className="cuerpo-basico">
           <Columna g={8}>
             <Fits
-              hoja={h}
+              // Los puntos de fit cuentan cuando la tabla ya está guardada
+              hoja={{ ...h, stats: hoja.stats }}
               elige={(stat) => abre({ que: 'fit', stat })}
               cambia={(suyo) => abre({ que: 'cambia-fit', suyo })}
             />

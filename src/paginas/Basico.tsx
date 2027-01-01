@@ -8,6 +8,7 @@ import { Origenes } from '../hoja/Origenes.tsx'
 import { Placa } from '../hoja/Placa.tsx'
 import { useVentanas } from '../hoja/ventanas/useVentanas.tsx'
 import { useEdicion } from '../lib/ancho.ts'
+import { todosLosLibres } from '../lib/hoja/fits.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
 import type { Hoja, Sigla } from '../lib/hoja/tipos.ts'
 export default function Basico() {
@@ -18,7 +19,7 @@ export default function Basico() {
   return <VistaDeBasico hoja={hoja} puede={puede} />
 }
 function VistaDeBasico({ hoja, puede }: { hoja: Hoja; puede: boolean }) {
-  const sinFits = !hoja.fits.length && !hoja.ajustes.fitsLibres?.length
+  const sinFits = !hoja.fits.length && !todosLosLibres(hoja)
   const { ventana, abre } = useVentanas(hoja)
   const elige = puede ? (stat?: Sigla) => abre({ que: 'fit', stat }) : undefined
   const sube = puede ? () => abre({ que: 'nivel' }) : undefined

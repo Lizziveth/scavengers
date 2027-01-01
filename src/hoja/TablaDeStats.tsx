@@ -1,3 +1,4 @@
+import { todosLosLibres } from '../lib/hoja/fits.ts'
 import { puntosDeStat } from '../lib/hoja/niveles.ts'
 import {
   coste,
@@ -58,12 +59,12 @@ export function TablaDeStats({ hoja, bases, cambia }: Props) {
         {SIGLAS.map((s) => {
           const p = partesDe(hoja, s)
           const ataque = s === 'ATK' || s === 'MATK'
-          const deEquipo = (n: number, que: string) => (
+          const fija = (n: number, que: string, donde: string) => (
             <Numero
               valor={n}
               aria-label={`${s}, ${que}`}
               decimales={0}
-              title="Se cambia en Inventario"
+              title={donde}
               tabIndex={-1}
             />
           )
@@ -79,19 +80,19 @@ export function TablaDeStats({ hoja, bases, cambia }: Props) {
                 <span className="suave">{numero(p.base)}</span>
               )}
               {ataque ? <span className="suave">—</span> : celda(s, 'nivel', 'Nivel')}
-              {celda(s, 'evo', 'Evo')}
+              {fija(p.evo, 'Evo', 'La da la clase al evolucionar')}
               {celda(s, 'bonos', 'Bonos')}
-              {deEquipo(p.equipo, 'Equipo')}
-              {deEquipo(p.armas, 'Armas')}
+              {fija(p.equipo, 'Equipo', 'Se cambia en Inventario')}
+              {fija(p.armas, 'Armas', 'Se cambia en Inventario')}
               {celda(s, 'de20', 'De 20')}
               <span className="t-numero-fila">{numero(total(hoja, s))}</span>
             </div>
           )
         })}
         <p className="t-dato suave">
-          En LCK, CHR y SAB, subir 1 cuesta 10 puntos. En las demás, desde los 700
-          cuesta 20, y se ponen en De 20. ATK y MATK no suben con puntos de nivel.{' '}
-          {nota}
+          En LCK, CHR y SAB, subir 1 cuesta 10 puntos. En las demás, cuando Nivel llega
+          a 700, subir 1 cuesta 20: esos puntos van en De 20. Lo que está en gris se
+          suma solo. ATK y MATK no suben con puntos de nivel. {nota}
           {fit && (
             <>
               {': '}
@@ -119,7 +120,7 @@ export function TablaDeStats({ hoja, bases, cambia }: Props) {
           <Dato nombre="Repartidos">
             {numero(repartidos)} de {numero(ganados)}
           </Dato>
-          <Dato nombre="Fits libres">{ajustes.fitsLibres?.length ?? 0}</Dato>
+          <Dato nombre="Puntos de fit">{todosLosLibres(hoja)}</Dato>
           <Dato nombre="DEF">{numero(DEF)}</Dato>
           <Dato nombre="MDEF">{numero(MDEF)}</Dato>
           <Dato nombre="ASPD">{numero(ASPD)}</Dato>

@@ -1,7 +1,6 @@
 import { deConjuntos } from './conjuntos.ts'
 import { vidaDeCNS } from './constitucion.ts'
 import {
-  SIGLAS,
   type Hoja,
   type Objeto,
   type Partes,
@@ -71,14 +70,6 @@ export function coste(s: Sigla) {
 /** Lo que suman los puntos repartidos. En Suerte, 1.040 puntos son 104 */
 export function puntosDeNivel(stats: Hoja['stats'], s: Sigla) {
   return (stats[s]?.nivel ?? 0) / coste(s)
-}
-/** Un fit libre por cada 100 puntos de nivel que se cruzan, por estadística */
-export function fitsGanados(antes: Hoja['stats'], despues: Hoja['stats']) {
-  const centenas = (stats: Hoja['stats'], s: Sigla) =>
-    Math.floor(puntosDeNivel(stats, s) / 100)
-  return SIGLAS.flatMap((s) =>
-    Array<Sigla>(Math.max(0, centenas(despues, s) - centenas(antes, s))).fill(s),
-  )
 }
 /** Vida o SP cuando están llenos */
 export type ConVida = ConStats & Pick<Hoja, 'recursos' | 'ajustes' | 'nivel'>

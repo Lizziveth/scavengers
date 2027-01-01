@@ -1,3 +1,4 @@
+import { todosLosLibres } from '../lib/hoja/fits.ts'
 import { puntosDeStat } from '../lib/hoja/niveles.ts'
 import { puntosRepartidos, secundarias, total } from '../lib/hoja/stats.ts'
 import { NOMBRES, SIGLAS, type Hoja, type Sigla } from '../lib/hoja/tipos.ts'
@@ -23,7 +24,7 @@ export function Stat({ sigla, valor, abajo, sube }: PropsStat) {
 }
 export function Placa({ hoja }: { hoja: Hoja }) {
   const vacia = !Object.keys(hoja.stats).length
-  const libres = hoja.ajustes.fitsLibres?.length ?? 0
+  const libres = todosLosLibres(hoja)
   const puntos = vacia ? 0 : puntosDeStat(hoja.nivel) - puntosRepartidos(hoja.stats)
   return (
     <section className="placa f-superficie" aria-label="Estadísticas">
@@ -47,7 +48,7 @@ export function Placa({ hoja }: { hoja: Hoja }) {
         <Fila g={8} style={{ marginLeft: 'auto' }}>
           <Rombo lado={20} color="var(--fondo-liso)" borde="var(--laton)" />
           <span>
-            Fits libres <b>{libres}</b>
+            Puntos de fit <b>{libres}</b>
           </span>
         </Fila>
         <span>

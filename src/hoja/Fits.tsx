@@ -1,3 +1,4 @@
+import { etiquetaDeFit, fitsLibres, todosLosLibres } from '../lib/hoja/fits.ts'
 import { porFamilia } from '../lib/hoja/familias.ts'
 import { useOrigenes } from '../lib/hoja/pedir.ts'
 import { NOMBRES, type Hoja, type Sigla } from '../lib/hoja/tipos.ts'
@@ -27,7 +28,7 @@ function Uno({ f, cambia }: { f: FitDeHoja } & AlEditar) {
     <FilaDeFit
       nombre={f.fit.nombre}
       efecto={f.efecto ?? f.fit.efecto}
-      etiqueta={f.requisito}
+      etiqueta={etiquetaDeFit(f)}
       peso={f.fit.tipo === 'natural' ? (f.fit.peso ?? '[n]') : undefined}
       a={`/mecanicas/fits?q=${encodeURIComponent(f.fit.nombre)}`}
       alPulsar={cambia && (() => cambia(f))}
@@ -39,7 +40,7 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
   const deStat = hoja.fits.filter((f) => f.fit.tipo === 'estadistica')
   const naturales = hoja.fits.filter((f) => f.fit.tipo === 'natural')
   const puntos = naturales.reduce((suma, f) => suma + (f.fit.peso ?? 0), 0)
-  const libres = hoja.ajustes.fitsLibres ?? []
+  const libres = todosLosLibres(hoja) * 100
   const familias = porFamilia(hoja, origenes, hoja.fits, (f) => f.fit.origen_id)
   return (
     <Columna g={40}>
@@ -48,7 +49,7 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
         titulo="Fits de estadística"
         nota="Según tus puntos de nivel"
         recuento={
-          cuantos(deStat.length) + (libres.length ? `, ${libres.length} libres` : '')
+          cuantos(deStat.length) + (libres ? `, ${numero(libres)} puntos libres` : '')
         }
       >
         <div className="dos-columnas" style={{ paddingTop: 16 }}>
@@ -56,9 +57,8 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
             <Columna key={siglas[0]} g={32}>
               {siglas.map((s) => {
                 const suyos = deStat.filter((f) => f.fit.stat === s).sort(deMenosAMas)
-                const libresAqui = libres.filter((x) => x === s)
-                const puntos = numero(hoja.stats[s]?.nivel ?? 0)
-                if (!suyos.length && !libresAqui.length) return null
+                const quedan = fitsLibres(hoja, s) * 100
+                if (!suyos.length && quedan <= 0) return null
                 return (
                   <section key={s}>
                     <Fila g={8} alinea="baseline" style={{ paddingBottom: 8 }}>
@@ -68,13 +68,17 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
                     {suyos.map((f) => (
                       <Uno key={f.fit.id} f={f} cambia={cambia} />
                     ))}
-                    {libresAqui.map((_, i) => (
+                    {quedan > 0 && (
                       <FitLibre
-                        key={i}
-                        texto={`Tienes los ${puntos} puntos de ${s}.`}
+                        texto={`Tienes ${quedan} puntos libres en ${s}.`}
                         elige={elige && (() => elige(s))}
                       />
-                    ))}
+                    )}
+                    {quedan < 0 && (
+                      <p className="error">
+                        Faltan {-quedan} puntos en {s} para estos fits.
+                      </p>
+                    )}
                   </section>
                 )
               })}
