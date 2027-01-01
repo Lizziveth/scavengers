@@ -12,6 +12,8 @@ import { Busqueda } from '../../piezas/Busqueda.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { Badge } from '../../piezas/Etiqueta.tsx'
 import { Peso } from '../../piezas/FilaDeFit.tsx'
+import { Accion } from '../../piezas/Enlace.tsx'
+import { FitPropio } from './FitPropio.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 type PropsFila = { f: Fit; falta?: string; elegido?: boolean; elige?: () => void }
 function Elegible({ f, falta, elegido, elige }: PropsFila) {
@@ -43,6 +45,7 @@ export function ElegirFit({ hoja, stat, cierra }: Props) {
   const guardar = useGuardarHoja(hoja)
   const [elegido, setElegido] = useState<Fit | null>(null)
   const [buscado, setBuscado] = useState('')
+  const [creando, setCreando] = useState(false)
   const tiene = new Set(hoja.fits.map((f) => f.fit.id))
   const busca = sinTildes(buscado.trim())
   const quedan = (stat ? fits : porEvolucion(fits))
@@ -65,6 +68,7 @@ export function ElegirFit({ hoja, stat, cierra }: Props) {
     }
     cierra()
   }
+  if (creando) return <FitPropio hoja={hoja} nombre={buscado.trim()} cierra={cierra} />
   return (
     <Ventana
       titulo={stat ? 'Elegir fit de estadística' : 'Añadir fit natural'}
@@ -117,10 +121,10 @@ export function ElegirFit({ hoja, stat, cierra }: Props) {
         )}
       </div>
       {!stat && (
-        <p className="t-dato suave">
-          ¿No está en la lista? Un GM lo crea en el Panel GM, en Fits, con el tipo
-          Natural.
-        </p>
+        <Fila g={16}>
+          <span className="t-dato suave">¿No está en la lista?</span>
+          <Accion onClick={() => setCreando(true)}>+ Crear uno propio</Accion>
+        </Fila>
       )}
       <PieDeVentana>
         <Boton onClick={cierra}>Cancelar</Boton>

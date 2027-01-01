@@ -3,6 +3,7 @@ import type { Hoja } from '../../lib/hoja/tipos.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Columna } from '../../piezas/Caja.tsx'
 import { CampoLargo, CampoTexto } from '../../piezas/Campo.tsx'
+import { FitPropio } from './FitPropio.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 type Props = { hoja: Hoja; suyo: Hoja['fits'][number]; cierra: () => void }
 export function CambiarFit({ hoja, suyo, cierra }: Props) {
@@ -16,6 +17,9 @@ export function CambiarFit({ hoja, suyo, cierra }: Props) {
       efecto: efecto && efecto !== fit.efecto ? efecto : null,
     }
     if (await cambiaFit(fit, cambios)) cierra()
+  }
+  if (fit.tipo === 'natural' && fit.creada_en === hoja.id) {
+    return <FitPropio hoja={hoja} fit={fit} cierra={cierra} />
   }
   return (
     <Ventana titulo={fit.nombre} cierra={cierra}>

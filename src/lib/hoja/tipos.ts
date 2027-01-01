@@ -88,6 +88,8 @@ export type Fit = {
   peso: number | null
   /** Lo que pide, o de cuál es la evolución */
   requisito: string | null
+  /** La hoja en la que lo creó un jugador */
+  creada_en?: number | null
   efecto: string
   origen_id: number | null
   bonos: Efecto[]
