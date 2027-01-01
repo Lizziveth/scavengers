@@ -95,7 +95,12 @@ function Evoluciones({ clase, arbol, piden }: PropsEvoluciones) {
           )}
         </Fila>
         {arbol.filas > 0 ? (
-          <Arbol arbol={arbol} elegida={elegida} piden={piden} />
+          <Arbol
+            arbol={arbol}
+            elegida={elegida}
+            piden={piden}
+            suyos={clase.expandida}
+          />
         ) : (
           <Vacio>Todavía no se ha escrito el árbol de {clase.nombre}.</Vacio>
         )}

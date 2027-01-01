@@ -59,8 +59,14 @@ function UnNodo({ nodo: n, encendido, elegida }: PropsNodo) {
     </li>
   )
 }
-type Props = { arbol: Datos; elegida?: Rama; piden: Record<string, string[]> }
-export function Arbol({ arbol, elegida, piden }: Props) {
+type Props = {
+  arbol: Datos
+  elegida?: Rama
+  piden: Record<string, string[]>
+  /** Las de los jugadores tienen sus propios niveles: se ven en cada una */
+  suyos?: boolean
+}
+export function Arbol({ arbol, elegida, piden, suyos }: Props) {
   const camino = caminoDe(elegida, arbol)
   const encendidos = arbol.nodos.flatMap((n) =>
     n.bifurca && camino.has(n.rama.id)
@@ -85,12 +91,14 @@ export function Arbol({ arbol, elegida, piden }: Props) {
     />
   )
   return (
-    <div className="arbol">
+    <div className={suyos ? 'arbol con-niveles' : 'arbol'}>
       <div className="columnas-del-arbol">
         {NIVELES.map((nivel, i) => (
           <div key={nivel} style={{ width: parte(X[i + 1] - X[i]) }}>
-            <span className="t-subtitulo laton">Nivel {nivel}</span>
-            <span className="t-dato suave">{piden[nivel]?.join(', ')}</span>
+            <span className="t-subtitulo laton">
+              {suyos ? `${i + 1}.ª evolución` : `Nivel ${nivel}`}
+            </span>
+            {!suyos && <span className="t-dato suave">{piden[nivel]?.join(', ')}</span>}
           </div>
         ))}
       </div>

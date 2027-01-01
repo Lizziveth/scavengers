@@ -19,12 +19,14 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
   const [nombre, setNombre] = useState('')
   const [clase, setClase] = useState('')
   const [raza, setRaza] = useState('')
+  const [contra, setContra] = useState('')
   const [imagen, setImagen] = useState<string | null>(null)
   const deTipo = (tipo: string) =>
     origenes
       // Sin las evoluciones: esas vienen de otra
       .filter((o) => o.tipo === tipo && !o.padre_id)
       .map((o) => [String(o.id), o.nombre] as const)
+  const esAnti = origenes.find((o) => String(o.id) === clase)?.slug === 'anti-class'
   const [error, crea, creando] = useActionState(async () => {
     const limpio = nombre.trim()
     if (!limpio) return 'Falta el nombre'
@@ -38,6 +40,9 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
     if (r.error || !r.data) return 'No se ha podido crear. Vuelve a intentarlo'
     for (const nuevo of [clase, raza].filter(Boolean)) {
       await supabase.rpc('anadir_origen', { hoja: r.data.id, nuevo: Number(nuevo) })
+    }
+    if (esAnti) {
+      await supabase.rpc('contrarresta', { hoja: r.data.id, clase: Number(contra) })
     }
     mutate('personajes')
     navega(`/personajes/${r.data.slug}`)
@@ -59,6 +64,7 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
                 value={nombre}
                 placeholder="Nombre del personaje"
                 error={error}
+                required
                 onChange={(e) => setNombre(e.target.value)}
               />
               <Selector
@@ -70,6 +76,16 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
               />
             </Columna>
           </Fila>
+          {esAnti && (
+            <Selector
+              etiqueta="Clase que contrarresta"
+              required
+              vacio="Elige una clase"
+              opciones={deTipo('clase').filter(([id]) => id !== clase)}
+              value={contra}
+              onChange={(e) => setContra(e.target.value)}
+            />
+          )}
           <Selector
             etiqueta="Raza"
             vacio="Elige una raza"

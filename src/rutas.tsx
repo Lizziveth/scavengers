@@ -24,6 +24,7 @@ const hoja = [
 ]
 const historia = [
   { index: true, ...de(() => import('./paginas/historia/Resumen.tsx')) },
+  { path: 'tiempo', ...de(() => import('./paginas/historia/Tiempo.tsx')) },
   { path: 'sesiones', ...de(() => import('./paginas/historia/Sesiones.tsx')) },
   { path: 'sesiones/:numero', ...de(() => import('./paginas/historia/Sesion.tsx')) },
   { path: 'mundo', ...de(() => import('./paginas/historia/Mundo.tsx')) },

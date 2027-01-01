@@ -51,10 +51,12 @@ export function haceArbol(base: Rama, todas: Rama[]): Arbol {
   const hijasDe = (r: Rama) =>
     suyas.filter((h) => h.padre_id === r.id && h.nivel > r.nivel && h.nivel < GODLIKE)
   const godlike = suyas.find((r) => r.padre_id === base.id && r.nivel >= GODLIKE)
-  function coloca(rama: Rama): Nodo {
+  // Cada una va al menos una columna después de su madre: 90 tras 70, y no encima
+  function coloca(rama: Rama, desde = 0): Nodo {
+    const columna = Math.min(NIVELES.length - 1, Math.max(desde, columnaDe(rama.nivel)))
     const nodo: Nodo = {
       rama,
-      columna: columnaDe(rama.nivel),
+      columna,
       fila: 0,
       desde: null,
       hasta: godlike ? NIVELES.length : null,
@@ -62,13 +64,13 @@ export function haceArbol(base: Rama, todas: Rama[]): Arbol {
       hijas: [],
     }
     nodos.push(nodo)
-    nodo.hijas = hijasDe(rama).map(coloca)
+    nodo.hijas = hijasDe(rama).map((h) => coloca(h, columna + 1))
     // Va a media altura entre su primera hija y la última. Sin hijas, fila nueva
     const [primera, ultima] = [nodo.hijas[0], nodo.hijas.at(-1)]
     nodo.fila = primera && ultima ? (primera.fila + ultima.fila) / 2 : filas++
     return nodo
   }
-  hijasDe(base).forEach(coloca)
+  hijasDe(base).forEach((h) => coloca(h))
   for (const madre of nodos) {
     // A una hija también se puede llegar desde otra madre
     const otras = nodos.filter((n) => n.rama.otro_padre_id === madre.rama.id)

@@ -105,6 +105,12 @@ a.nodo:hover > svg {
 .nodo > .su-nivel {
   display: none;
 }
+.con-niveles .nodo > .su-nivel {
+  display: inline;
+  margin-left: -12px;
+  color: var(--texto-suave);
+  font: var(--t-dato);
+}
 .columna-godlike {
   display: flex;
   position: absolute;

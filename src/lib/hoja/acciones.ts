@@ -140,6 +140,12 @@ export function useAcciones(hoja: Hoja) {
         supabase.rpc('anadir_origen', { hoja: hoja.id, nuevo: o.id }),
         `${o.nombre} añadido a la hoja`,
       ),
+    /** Solo para Anti-clase: entran las habilidades de otra, como contras */
+    contrarresta: (o: Origen) =>
+      haz(
+        supabase.rpc('contrarresta', { hoja: hoja.id, clase: o.id }),
+        `Anti ${o.nombre} añadida a la hoja`,
+      ),
     cambiaOrigen: (s: Suyo, cambios: { nivel: number; experiencia: number }) =>
       haz(
         supabase

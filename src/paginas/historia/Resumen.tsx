@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EditarHitos } from '../../historia/EditarHitos.tsx'
+import { EditarPortada } from '../../historia/EditarPortada.tsx'
 import { FilaDeSesion } from '../../historia/FilaDeSesion.tsx'
 import { useMundo, usePortada, useSesiones } from '../../lib/historia/pedir.ts'
 import { porClase } from '../../lib/historia/porClase.ts'
@@ -15,14 +15,16 @@ import { Accion, EnlaceRosa } from '../../piezas/Enlace.tsx'
 import { Cargando, NoCarga, Vacio } from '../../piezas/EstadoDeLista.tsx'
 import { Rombo } from '../../piezas/Rombo.tsx'
 import './Resumen.css'
-/** Los años en latón y, al final, hoy: la última sesión */
+/** Lo último que ha pasado y, al final, hoy: la última sesión */
 function LineaDeTiempo({ hitos, ultima }: { hitos: DelMundo[]; ultima?: Sesion }) {
   return (
     // Se desliza de lado: con tabindex, también con las flechas del teclado
     <ol className="hitos" tabIndex={0} aria-label="Línea de tiempo">
       {hitos.map((h) => (
         <li key={h.id}>
-          <span className="t-numero laton">{h.cuando ?? '[año]'}</span>
+          <span className="t-subtitulo laton">
+            {h.cuando ?? h.subtitulo ?? '[grupo]'}
+          </span>
           <div className="raya">
             <Rombo />
             <i />
@@ -31,7 +33,7 @@ function LineaDeTiempo({ hitos, ultima }: { hitos: DelMundo[]; ultima?: Sesion }
         </li>
       ))}
       <li className="hoy">
-        <span className="t-numero">Hoy</span>
+        <span className="t-subtitulo">Hoy</span>
         <div className="raya">
           <Rombo color="var(--runa)" />
           <i />
@@ -87,7 +89,7 @@ export default function Resumen() {
   return (
     <>
       <title>Historia, Scavengers</title>
-      <Escenario alto={584} />
+      <Escenario alto={640} />
       <header className="portada-de-historia">
         <div className="margen">
           <h1 className="t-titulo">{titulo}</h1>
@@ -96,11 +98,12 @@ export default function Resumen() {
         <Columna g={24} style={{ paddingTop: 16 }}>
           <Fila g={16} className="margen">
             <h2 className="t-subtitulo">Línea de tiempo</h2>
+            <EnlaceRosa to="/historia/tiempo">Ver entera</EnlaceRosa>
             {esGM && portada && (
               <Accion onClick={() => setEdita(true)}>Editar portada</Accion>
             )}
           </Fila>
-          <LineaDeTiempo hitos={hitos} ultima={sesiones?.[0]} />
+          <LineaDeTiempo hitos={hitos.slice(-6)} ultima={sesiones?.[0]} />
         </Columna>
       </header>
       <div className="margen cuerpo-del-resumen">
@@ -121,7 +124,7 @@ export default function Resumen() {
         <EnCifras />
       </div>
       {edita && portada && (
-        <EditarHitos portada={portada} hitos={hitos} cierra={() => setEdita(false)} />
+        <EditarPortada portada={portada} cierra={() => setEdita(false)} />
       )}
     </>
   )

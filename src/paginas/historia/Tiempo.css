@@ -1,0 +1,58 @@
+.momentos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.momentos > li {
+  display: grid;
+  position: relative;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 32px;
+  padding-bottom: 48px;
+}
+.momentos > li > svg {
+  z-index: 1;
+  margin: 4px auto 0;
+}
+/* La línea que une un momento con el siguiente */
+.momentos > li:not(:last-child)::before {
+  position: absolute;
+  top: 12px;
+  bottom: -8px;
+  left: 7.5px;
+  width: 1px;
+  background: var(--laton-60);
+  content: '';
+}
+.a-la-vez {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(232px, 1fr));
+  gap: 24px 40px;
+}
+.suceso {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 560px;
+}
+.suceso > .de-quien {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 24px;
+}
+.suceso > h2 {
+  text-wrap: pretty;
+}
+.suceso > ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.suceso > ul > li::marker {
+  color: var(--laton);
+}
+@media (width < 768px) {
+  .momentos > li {
+    gap: 16px;
+  }
+}

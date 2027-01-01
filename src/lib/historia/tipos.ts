@@ -28,7 +28,7 @@ export type DelMundo = {
   nombre: string
   subtitulo: string | null
   resumen: string | null
-  /** De un hito: el año o la época */
+  /** De un hito: el año o la época. Su grupo va en subtitulo, y quiénes en resumen */
   cuando: string | null
   contenido: string
   imagen: string | null

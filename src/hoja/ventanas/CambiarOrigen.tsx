@@ -1,15 +1,22 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
+import { camino } from '../../lib/hoja/familias.ts'
+import { useOrigenes } from '../../lib/hoja/pedir.ts'
 import type { Hoja } from '../../lib/hoja/tipos.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Fila } from '../../piezas/Caja.tsx'
 import { Confirmar } from '../../piezas/Confirmar.tsx'
 import { CampoNumero } from '../../piezas/Numero.tsx'
+import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 type Props = { hoja: Hoja; suyo: Hoja['origenes'][number]; cierra: () => void }
 export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
   const { origen } = suyo
-  const { cambiaOrigen, quitaOrigen } = useAcciones(hoja)
+  const { cambiaOrigen, quitaOrigen, contrarresta } = useAcciones(hoja)
+  const { data: todos = [] } = useOrigenes()
+  const [contra, setContra] = useState('')
+  const esAnti = camino(origen, todos).some((o) => o.slug === 'anti-class')
+  const clases = todos.filter((o) => o.tipo === 'clase' && o.slug !== 'anti-class')
   const [nivel, setNivel] = useState(suyo.nivel)
   const [experiencia, setExperiencia] = useState(suyo.experiencia)
   const [quitando, setQuitando] = useState(false)
@@ -34,6 +41,28 @@ export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
             valor={experiencia}
             cambia={setExperiencia}
           />
+        </Fila>
+      )}
+      {esAnti && (
+        <Fila g={16} alinea="flex-end">
+          <Selector
+            etiqueta="Contrarrestar otra clase"
+            vacio="Elige una clase"
+            opciones={clases
+              .toSorted((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+              .map((o) => [String(o.id), o.nombre] as const)}
+            value={contra}
+            onChange={(e) => setContra(e.target.value)}
+          />
+          <Boton
+            disabled={!contra}
+            onClick={async () => {
+              const elegida = clases.find((o) => String(o.id) === contra)
+              if (elegida && (await contrarresta(elegida))) cierra()
+            }}
+          >
+            Añadir sus contras
+          </Boton>
         </Fila>
       )}
       <PieDeVentana>
