@@ -19,7 +19,7 @@ import { useEstrecha } from '../lib/ancho.ts'
 import { useCalculadora } from '../lib/calculadora/useCalculadora.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
 import { agrupar } from '../lib/hoja/habilidades.ts'
-import { useHabilidades, useOrigenes } from '../lib/hoja/pedir.ts'
+import { useOrigenes, useSusHabilidades } from '../lib/hoja/pedir.ts'
 import { Columna } from '../piezas/Caja.tsx'
 import { EnlaceRosa } from '../piezas/Enlace.tsx'
 import { Cargando, NoCarga, Vacio } from '../piezas/EstadoDeLista.tsx'
@@ -38,7 +38,7 @@ export default function Calculadora() {
   const estrecha = useEstrecha()
   const modo = notas.get('modo') === 'defensa' ? 'defensa' : 'ataque'
   const { data: origenes = [] } = useOrigenes()
-  const { data: habilidades = [], mutate } = useHabilidades(hoja.id)
+  const { data: habilidades = [], mutate } = useSusHabilidades(hoja)
   const [abierta, setAbierta] = useState<Abierta | null>(null)
   const cierra = () => setAbierta(null)
   /** Crear y editar, solo quien puede guardar */

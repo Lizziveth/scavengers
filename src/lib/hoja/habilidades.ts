@@ -41,6 +41,8 @@ export type Habilidad = Comun & {
   donde: FilaDeHoja['donde']
   /** Solo sale si la tirada es crítica */
   soloCritico: boolean
+  /** De cuál de los elementos del elementalista viene: Fuego */
+  delElemento?: string
   /** Le falta la fórmula */
   pendiente: boolean
   /** La creó el jugador */
@@ -94,9 +96,15 @@ export function agrupar(
   const porId = new Map(todos.map((o) => [o.id, o]))
   return porFamilia(hoja, todos, lista, (h) => h.origen_id).map((f) => {
     const conCamino = camino(f.origen, todos).length > 1
+    // Con elementos, las que no son de ninguno van con el nombre de la clase
+    const conElementos = f.lista.some((h) => h.delElemento)
     const nombre = (h: Habilidad) => {
       const o = porId.get(h.origen_id ?? 0)
-      return h.grupo ?? (conCamino && o ? (o.nombre_en ?? o.nombre) : '')
+      return (
+        h.grupo ??
+        h.delElemento ??
+        ((conCamino || conElementos) && o ? (o.nombre_en ?? o.nombre) : '')
+      )
     }
     const grupos = [...new Set(f.lista.map(nombre))]
       .filter(Boolean)

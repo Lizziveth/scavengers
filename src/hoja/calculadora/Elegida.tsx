@@ -14,6 +14,7 @@ import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { Chip } from '../../piezas/Etiqueta.tsx'
 import { CampoNumero } from '../../piezas/Numero.tsx'
 import { Paso, RomboDeResultado } from './Pasos.tsx'
+import { PorElemento } from './PorElemento.tsx'
 /** Baja hasta la tabla y deja el cursor en su buscador */
 function vaALaTabla() {
   const tabla = document.getElementById('habilidades')
@@ -109,6 +110,13 @@ export function Elegida({ c, x }: { c: Calculadora; x: Una }) {
               </Boton>
             )}
           </Fila>
+        )}
+        {!cura && (
+          <PorElemento
+            por={c.porElemento(x)}
+            cambia={(por) => c.ajusta({ ventaja: { de: h.nombre, por } })}
+            textos={['Normal', 'Ventaja, ×2', 'Desventaja, ½']}
+          />
         )}
         <ol className="pasos" aria-label="La cuenta, paso a paso">
           {pasos.map((p, i) => (

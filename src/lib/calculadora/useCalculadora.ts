@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router'
 import { camino } from '../hoja/familias.ts'
 import { agrupar, type Habilidad } from '../hoja/habilidades.ts'
-import { useHabilidades, useOrigenes } from '../hoja/pedir.ts'
+import { useHabilidades, useOrigenes, useSusHabilidades } from '../hoja/pedir.ts'
 import type { Hoja, Origen } from '../hoja/tipos.ts'
 import { useQuien } from '../quien.ts'
 import { crece, enCombate } from './combate.ts'
@@ -53,7 +53,8 @@ function repartir(hoja: Hoja, origenes: Origen[], lista: Habilidad[]): Fila[] {
 }
 export function useCalculadora(hoja: Hoja) {
   const { data: crudos = NINGUNO, error: errorMods } = useModificadores(hoja.id)
-  const { data: todas, error: errorHabilidades } = useHabilidades(hoja.id)
+  const { data: guardadas } = useHabilidades(hoja.id)
+  const { data: todas, error: errorHabilidades } = useSusHabilidades(hoja)
   const { data: origenes = VACIO } = useOrigenes()
   const [notas, setNotas] = useSearchParams()
   const puede = useQuien().puedeEditar(hoja.dueno)
@@ -61,16 +62,19 @@ export function useCalculadora(hoja: Hoja) {
   const ronda = hoja.ajustes.ronda ?? 1
   const mods = useMemo(
     () =>
-      crudos.map((m) => {
-        const suya = todas?.find((h) => h.fila.habilidad_id === m.habilidad_id)
+      crudos.flatMap((m) => {
         if (!m.habilidad_id) return m
+        const esta = (h: Habilidad) => h.fila.habilidad_id === m.habilidad_id
+        const suya = todas?.find(esta)
+        // La de un elemento que no tiene no cuenta, aunque esté guardada
+        if (todas && !suya && guardadas?.some(esta)) return []
         const conSuNivel = segunEvolucion(m, hoja, origenes, suya?.origen_id)
         // Lo que crece con las rondas o las cargas lleva contador
         return m.efectos.some(crece)
           ? { ...conSuNivel, control: 'contador' as const }
           : conSuNivel
       }),
-    [crudos, hoja, origenes, todas],
+    [crudos, hoja, origenes, todas, guardadas],
   )
   const filas = useMemo(() => {
     const suyas = (todas ?? []).filter((h) => h.donde !== 'hoja' && h.formula)
@@ -83,6 +87,11 @@ export function useCalculadora(hoja: Hoja) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [hoja, mods, ronda, tramos],
   )
+  /** El ×2 o el ½ por elemento es de la habilidad en la que se marcó */
+  const porElemento = (x: Fila) => {
+    const { ventaja } = hoja.ajustes
+    return ventaja?.de === x.habilidad.nombre ? ventaja.por : 1
+  }
   const datosDe = (x: Fila) => hoja.ajustes.tiradas?.[x.habilidad.nombre]
   const elegida =
     filas.find((x) => x.habilidad.id === Number(notas.get('hab'))) ??
@@ -102,7 +111,9 @@ export function useCalculadora(hoja: Hoja) {
     pasaRonda: (nueva: number) =>
       cambios.pasaRonda(nueva, alPasar(hoja, mods, ronda, nueva)),
     /** La cuenta de una habilidad, con sus últimos dados */
-    cuenta: (x: Fila, enOtra = combate) => contar(x, enOtra, datosDe(x)),
+    cuenta: (x: Fila, enOtra = combate) =>
+      contar(x, enOtra, datosDe(x), porElemento(x)),
+    porElemento,
     elige(x: Fila) {
       setNotas(
         (antes) => {

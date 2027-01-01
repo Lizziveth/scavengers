@@ -3,7 +3,7 @@ import { danoDe, ELEMENTOS, nombreDeElemento } from '../lib/elementos.ts'
 import { Elemento } from '../piezas/Elemento.tsx'
 import { DICE } from './danos.ts'
 import './TablaDeElementos.css'
-const CLASE = { '2': 'doble', '½': 'mitad', '-': 'nada', '·': 'igual' }
+const CLASE = { '2': 'doble', '½': 'mitad', '·': 'igual' }
 type Par = [ataca: string, recibe: string]
 type Props = { elegido: string; elige: (elemento: string) => void }
 /** Los 22 contra los 22. La fila ataca y la columna recibe */

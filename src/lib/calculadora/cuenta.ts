@@ -11,7 +11,7 @@ export type PasoDeCuenta = {
   /** De dónde sale: Fuerza energética, Reacción natural */
   detalle: string
   /** +60 % o +1.135 */
-  cambio: { n: number; unidad?: '%' } | null
+  cambio: { n: number; unidad?: '%' | '×' } | null
   /** Cómo queda después de este paso */
   queda: number
 }
@@ -50,6 +50,8 @@ export function contar(
   x: EnSuSitio,
   c: Combate,
   escritos: Record<string, number> = {},
+  /** Por el elemento del enemigo: 2, 1 o 0,5 */
+  porElemento = 1,
 ): Cuenta | Fallida {
   const h = x.habilidad
   const prueba = probar(h.formula ?? '')
@@ -128,10 +130,20 @@ export function contar(
       })
     }
   }
+  // Lo último de todo: el enemigo recibe el doble o la mitad del golpe entero
+  if (porElemento !== 1) {
+    queda *= porElemento
+    pasos.push({
+      titulo: 'Elemento',
+      detalle: porElemento > 1 ? 'Ventaja' : 'Desventaja',
+      cambio: { n: porElemento, unidad: '×' },
+      queda,
+    })
+  }
   return {
     ...cuenta,
     normal: h.soloCritico ? null : queda,
-    critico: critico === null ? null : critico + alFinal,
+    critico: critico === null ? null : (critico + alFinal) * porElemento,
     aparte: fuera,
   }
 }

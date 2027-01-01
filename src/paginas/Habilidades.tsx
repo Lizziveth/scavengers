@@ -7,7 +7,7 @@ import { useEdicion, useEstrecha } from '../lib/ancho.ts'
 import { coincide } from '../lib/buscar.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
 import { agrupar, type Habilidad } from '../lib/hoja/habilidades.ts'
-import { useHabilidades, useOrigenes } from '../lib/hoja/pedir.ts'
+import { useOrigenes, useSusHabilidades } from '../lib/hoja/pedir.ts'
 import { Busqueda } from '../piezas/Busqueda.tsx'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 import { Accion } from '../piezas/Enlace.tsx'
@@ -36,7 +36,7 @@ export default function Habilidades() {
   const hoja = useHojaActual()
   const puede = useEdicion(hoja.dueno)
   const { data: origenes = [] } = useOrigenes()
-  const { data: todas, error, mutate } = useHabilidades(hoja.id)
+  const { data: todas, error, mutate } = useSusHabilidades(hoja)
   const [notas, setNotas] = useSearchParams()
   const [abierta, setAbierta] = useState<number | null>(null)
   const [editando, setEditando] = useState<Habilidad | 'nueva' | null>(null)

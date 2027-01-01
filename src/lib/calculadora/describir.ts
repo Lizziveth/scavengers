@@ -75,8 +75,11 @@ export function textoDe(m: Modificador, activos: Activo[], valores: Valores) {
   return `${primero.efecto.nombre}: ${hace} en rondas ${turno}`
 }
 /** +15 %, −25 % o +1.135 */
-export const textoDeCambio = (c: { n: number; unidad?: '%' } | null) =>
-  c ? conSigno(c.n) + (c.unidad ? ' %' : '') : ''
+export function textoDeCambio(c: { n: number; unidad?: '%' | '×' } | null) {
+  if (!c) return ''
+  if (c.unidad === '×') return c.n < 1 ? '½' : `×${c.n}`
+  return conSigno(c.n) + (c.unidad ? ' %' : '')
+}
 /** En qué filtro sale: Daño, Defensa, o Stats y tiradas */
 export function claseDe(m: Modificador) {
   const que = m.efectos.map((e) => e.que)

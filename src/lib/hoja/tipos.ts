@@ -108,6 +108,8 @@ export type Golpe = {
   alcance: 'cuerpo' | 'distancia'
   elementos: string[]
   forma: string
+  /** Por su elemento contra el tuyo: 2 o 0,5 */
+  por?: number
 }
 /** Carta de rayo, 5: suma un 5 % del máximo. En negativo, lo resta */
 export type Atajo = [nombre: string, porciento: number]
@@ -124,6 +126,8 @@ export type Ajustes = {
   /** Los elementos a los que es afín y el que tiene más alto */
   afines?: string[]
   elementoAlto?: string
+  /** El elemento de esa habilidad le gana al del enemigo, o pierde: 2 o 0,5 */
+  ventaja?: { de: string; por: number }
   gruposDeCalculadora?: string[]
   habilidadElegida?: string
   /** El último dado de cada habilidad: { "Mina": { "3D20": 14 } } */

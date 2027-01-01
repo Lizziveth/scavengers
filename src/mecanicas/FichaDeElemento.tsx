@@ -20,7 +20,7 @@ type Props = {
   descripcion?: string
 }
 const SENTIDOS = { ataca: 'Cuando ataca', recibe: 'Cuando recibe' }
-const CLASE = { '2': 'doble', '½': 'mitad', '-': 'nada' }
+const CLASE = { '2': 'doble', '½': 'mitad' }
 /** A quién le hace más y menos daño, y con quién se fusiona */
 export function FichaDeElemento(p: Props) {
   const { elegido, elige, ataca, cambia, descripcion } = p
@@ -45,7 +45,7 @@ export function FichaDeElemento(p: Props) {
         elegido={ataca ? 'ataca' : 'recibe'}
         elige={(cual) => cambia(cual === 'ataca')}
       />
-      {(['2', '½', '-'] as const).map((d) => {
+      {(['2', '½'] as const).map((d) => {
         const suyos = con(d)
         if (!suyos.length) return null
         return (

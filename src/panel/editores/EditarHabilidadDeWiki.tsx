@@ -4,6 +4,7 @@ import { aEfecto, aFormulario } from '../../lib/calculadora/formulario.ts'
 import { ETIQUETAS } from '../../lib/calculadora/tipos.ts'
 import { useAvisar } from '../../lib/avisos.ts'
 import { leeDe } from '../../lib/campos.ts'
+import { NOMBRES_DE_ELEMENTOS } from '../../lib/hoja/elementalista.ts'
 import { probar } from '../../lib/formulas/probar.ts'
 import { useClasesYRazas } from '../../lib/mecanicas/pedir.ts'
 import type { HabilidadDeWiki } from '../../lib/mecanicas/tipos.ts'
@@ -107,10 +108,16 @@ export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
         />
         <CampoTexto etiqueta="Coste" name="coste" defaultValue={cosa?.coste ?? ''} />
         <CampoTexto
-          etiqueta="Elemento"
+          etiqueta="Elemento. Un elementalista solo la ve si lo tiene"
           name="elemento"
+          list="elementos"
           defaultValue={cosa?.elemento ?? ''}
         />
+        <datalist id="elementos">
+          {NOMBRES_DE_ELEMENTOS.map((e) => (
+            <option key={e} value={e} />
+          ))}
+        </datalist>
       </div>
       <CampoLargo
         etiqueta="Qué hace"

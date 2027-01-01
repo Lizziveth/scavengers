@@ -3,7 +3,8 @@ import { Link } from 'react-router'
 import { caminosDeClase } from '../lib/hoja/evolucion.ts'
 import { camino, nombresDelCamino } from '../lib/hoja/familias.ts'
 import { paraSubir } from '../lib/hoja/niveles.ts'
-import { useOrigenes } from '../lib/hoja/pedir.ts'
+import { esElementalista } from '../lib/hoja/elementalista.ts'
+import { useOrigenes, useSusHabilidades } from '../lib/hoja/pedir.ts'
 import type { Hoja, Origen } from '../lib/hoja/tipos.ts'
 import { numero } from '../lib/numeros.ts'
 import { Pista } from '../piezas/Barra.tsx'
@@ -25,7 +26,11 @@ const GRUPOS = [
 function Tarjeta({ suyo, hoja, cambia }: { suyo: Suyo; hoja: Hoja } & Props) {
   const { data: todos = [] } = useOrigenes()
   const { origen, nivel, experiencia } = suyo
-  const cuantas = hoja.habilidades.filter((h) => h.origen_id === origen.id).length
+  const porElementos = esElementalista(camino(origen, todos))
+  const { data: suyas } = useSusHabilidades(hoja, porElementos)
+  const cuantas = (porElementos ? (suyas ?? []) : hoja.habilidades).filter(
+    (h) => h.origen_id === origen.id,
+  ).length
   const hace = paraSubir(nivel)
   const poder = origen.tipo === 'poder'
   const caminos = caminosDeClase(hoja, todos)

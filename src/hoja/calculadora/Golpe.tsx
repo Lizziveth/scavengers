@@ -13,6 +13,7 @@ import { Columna } from '../../piezas/Caja.tsx'
 import { CampoNumero } from '../../piezas/Numero.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { Paso, RomboDeResultado } from './Pasos.tsx'
+import { PorElemento } from './PorElemento.tsx'
 type Props = { c: Calculadora; golpe: Datos; recibido: Recibido }
 export function Golpe({ c, golpe, recibido }: Props) {
   const cambia = (cambios: Partial<Datos>) =>
@@ -82,6 +83,11 @@ export function Golpe({ c, golpe, recibido }: Props) {
               onChange={(e) => cambia({ forma: e.target.value })}
             />
           </div>
+          <PorElemento
+            por={golpe.por ?? 1}
+            cambia={(por) => cambia({ por })}
+            textos={['Normal', 'Te hace el doble, ×2', 'Te hace la mitad, ½']}
+          />
         </Columna>
         <ol className="pasos" aria-label="La cuenta, paso a paso">
           {pasos.map((p, i) => (

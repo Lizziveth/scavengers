@@ -39,32 +39,32 @@ export const ELEMENTOS = Object.keys(NOMBRES)
 /** Estos se consiguen jugando */
 export const OTROS = ELEMENTOS.filter((e) => !NATURALES.includes(e))
 /** Cada fila ataca y cada columna recibe, en el orden de arriba.
- * 2: el doble. ½: la mitad. ·: lo normal. -: no le afecta */
+ * 2: el doble. ½: la mitad. ·: lo normal */
 const TABLA: Record<string, string> = {
-  fuego: '-½·½·2½··½·····-···½·½',
-  agua: '2-·2·½···½·····½···½·½',
-  viento: '··-½½2···½·····½···½·½',
-  tierra: '2½2-2½½½2½·····½···½·½',
-  rayo: '·22--·½··½·····½···½·½',
-  planta: '½2½2·-·½½½½½···½···½·½',
-  luz: '······-2·······-2··½2½',
-  oscuridad: '·······-··22·22½½··½½½',
+  fuego: '·½·½·2½··½·········½·½',
+  agua: '2··2·½···½·····½···½·½',
+  viento: '···½½2···½·····½···½·½',
+  tierra: '2½2·2½½½2½·····½···½·½',
+  rayo: '·22···½··½·····½···½·½',
+  planta: '½2½2···½½½½½···½···½·½',
+  luz: '·······2········2··½2½',
+  oscuridad: '··········22·22½½··½½½',
   veneno: '·2·2·2···½·····½½··½½½',
-  estelar: '······½½2-222222½··½½½',
-  gravedad: '··2··2222½-2···½½··½½½',
-  tiempo: '···2·2··½½2-·½½½½··½½½',
-  neutro: '·········½·········½-½',
+  estelar: '······½½2·222222½··½½½',
+  gravedad: '··2··2222½·2···½½··½½½',
+  tiempo: '···2·2··½½2··½½½½··½½½',
+  neutro: '·········½·········½·½',
   espiritual: '·········½···22·½··½½½',
   psiquico: '·········½···22·½··½2½',
-  radiante: '·········½·····-2··½2½',
-  necrotico: '···2·22··½·····-2··½½2',
+  radiante: '·········½······2··½2½',
+  necrotico: '···2·22··½······2··½½2',
   stasis: '··················2½½½',
   wakfu: '·········½·······2·½½½',
   arcoiris: '222222222222·222222222',
   sombra: '·········½·········½·2',
-  sagrada: '·········½·····½···½2-',
+  sagrada: '·········½·····½···½2·',
 }
-export type Dano = '2' | '½' | '·' | '-'
+export type Dano = '2' | '½' | '·'
 export const danoDe = (ataca: string, recibe: string) =>
   (TABLA[ataca]?.[ELEMENTOS.indexOf(recibe)] ?? '·') as Dano
 export type Fusion = { clave: string; nombre: string; de: [string, string] }
@@ -118,6 +118,7 @@ export const FUSIONABLES = ELEMENTOS.filter((e) =>
   FUSIONES.some((f) => f.de.includes(e)),
 )
 export const CON_DIBUJO = new Set([...ELEMENTOS, ...FUSIONES.map((f) => f.clave)])
+export const esFusion = (clave: string) => FUSIONES.some((f) => f.clave === clave)
 export const nombreDeElemento = (clave: string) =>
   NOMBRES[clave] ??
   FUSIONES.find((f) => f.clave === clave)?.nombre ??

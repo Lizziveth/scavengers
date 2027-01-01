@@ -1,6 +1,8 @@
+import { useMemo } from 'react'
 import useSWR from 'swr'
 import { supabase } from '../supabase.ts'
 import { pedirConjuntos } from './conjuntos.ts'
+import { deSusElementos } from './elementalista.ts'
 import { unir, type FilaDeHoja } from './habilidades.ts'
 import type { Fit, Hoja, Objeto, Origen, Tipo } from './tipos.ts'
 const ORIGEN = `id, slug, tipo, nombre, nombre_en, padre_id, nivel,
@@ -33,16 +35,23 @@ async function pedirHoja([, slug]: [string, string]) {
 export function useHoja(slug: string) {
   return useSWR(['hoja', slug] as [string, string], pedirHoja)
 }
+type DeClase = {
+  id: number
+  nombre: string
+  tipo: Tipo
+  elemento: string | null
+  etiquetas: string[]
+}
 /** Las habilidades de unas clases. Con la lista vacía no pregunta nada */
 export function useHabilidadesDe(origenes: number[]) {
   const clave = origenes.length ? ['habilidades-de', ...origenes] : null
   return useSWR(clave, async () => {
     const { data, error } = await supabase
       .from('habilidades')
-      .select('id, nombre, tipo')
+      .select('id, nombre, tipo, elemento, etiquetas')
       .in('origen_id', origenes)
       .order('id')
-      .returns<{ id: number; nombre: string; tipo: Tipo }[]>()
+      .returns<DeClase[]>()
     if (error) throw error
     return data
   })
@@ -50,8 +59,8 @@ export function useHabilidadesDe(origenes: number[]) {
 const DE_MECANICAS = `id, creada_en, nombre, nombre_en, tipo, efecto, coste, elemento,
 formula, formula_estado, critico, datos, etiquetas`
 /** Todas las de una hoja, con lo de Mecánicas y lo cambiado ya unido */
-export function useHabilidades(personaje: number) {
-  return useSWR(['habilidades', personaje], async () => {
+export function useHabilidades(personaje: number | null) {
+  return useSWR(personaje === null ? null : ['habilidades', personaje], async () => {
     const { data, error } = await supabase
       .from('personaje_habilidades')
       .select(`*, base:habilidades(${DE_MECANICAS})`)
@@ -62,6 +71,17 @@ export function useHabilidades(personaje: number) {
     if (error) throw error
     return data.map(unir)
   })
+}
+/** Las que se ven en la hoja: de las de elementalista, solo las de sus elementos.
+ * Las otras siguen guardadas, y salen al ganar su elemento */
+export function useSusHabilidades(hoja: Hoja, haceFalta = true) {
+  const pedidas = useHabilidades(haceFalta ? hoja.id : null)
+  const { data: origenes } = useOrigenes()
+  const data = useMemo(
+    () => pedidas.data && origenes && deSusElementos(hoja, origenes, pedidas.data),
+    [hoja, origenes, pedidas.data],
+  )
+  return { ...pedidas, data }
 }
 export type DeCatalogo = Pick<Objeto, 'id' | 'nombre' | 'puesto' | 'bonos'> & {
   slug: string

@@ -97,11 +97,16 @@ export function recibir(g: Golpe, fuentes: Fuente[], combate: Combate): Recibido
     queda *= 1 - n / 100
     pasos.push({ titulo, detalle, n, queda })
   }
+  // Lo primero: el golpe llega doblado o partido
+  const { por = 1 } = g
+  if (por !== 1) {
+    anade('Elemento', por > 1 ? 'El doble' : 'La mitad', 100 - por * 100)
+  }
   const minimo = activos.find(
     (a) => a.efecto.que === 'umbral' && a.efecto.de === g.clase,
   )
   const umbral = minimo ? cuanto(minimo.efecto.cantidad, valores) : 0
-  if (minimo && g.cuanto > 0 && g.cuanto <= umbral) {
+  if (minimo && queda > 0 && queda <= umbral) {
     anade(minimo.nombre, `No pasa de ${numero(umbral)}`, 100)
     return { pasos, queda, usadas }
   }

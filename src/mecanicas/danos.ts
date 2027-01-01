@@ -14,11 +14,5 @@ export const DICE: Record<Dano, Dicho> = {
     ataca: 'Hace la mitad de daño a',
     recibe: 'Recibe la mitad de daño de',
   },
-  '-': {
-    signo: '—',
-    corto: 'sin efecto',
-    ataca: 'No le hace daño a',
-    recibe: 'No le hace daño',
-  },
   '·': { signo: '×1', corto: 'normal', ataca: '', recibe: '' },
 }

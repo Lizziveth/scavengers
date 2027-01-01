@@ -1,11 +1,15 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
+import { NATURALES } from '../../lib/elementos.ts'
+import { esElementalista, leToca } from '../../lib/hoja/elementalista.ts'
+import { comoAjustes, elementosDe } from '../../lib/hoja/elementos.ts'
 import { caminosDeClase, evoluciona, primeraClase } from '../../lib/hoja/evolucion.ts'
 import { camino } from '../../lib/hoja/familias.ts'
 import { useHabilidadesDe, useOrigenes } from '../../lib/hoja/pedir.ts'
 import type { Hoja, Origen } from '../../lib/hoja/tipos.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Columna } from '../../piezas/Caja.tsx'
+import { EligeElementos } from '../../piezas/Elemento.tsx'
 import { Chip } from '../../piezas/Etiqueta.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
@@ -28,9 +32,16 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
     (o) => o.tipo === tipo && !tiene.has(o.id) && o.slug !== 'sin-clase',
   )
   const elegido = elegibles.find((o) => o.slug === slug)
-  const { data: habilidades } = useHabilidadesDe(
-    elegido ? camino(elegido, todos).map((o) => o.id) : [],
-  )
+  const suCamino = elegido ? camino(elegido, todos) : []
+  const { data: deLaClase } = useHabilidadesDe(suCamino.map((o) => o.id))
+  // A un elementalista solo le llegan las de sus elementos
+  const porElementos = esElementalista(suCamino)
+  const [inicial, setInicial] = useState<string[]>([])
+  const suyos = elementosDe(hoja)
+  const pideElemento = porElementos && !suyos.length
+  const habilidades = porElementos
+    ? deLaClase?.filter((h) => leToca(h, pideElemento ? inicial : suyos))
+    : deLaClase
   const [etiqueta, vacio] = TEXTOS[tipo]
   // Solo la clase principal da la base, la Vida, el SP y los bonos
   const pasos = elegido?.tipo === 'clase' ? camino(elegido, todos) : []
@@ -47,7 +58,13 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
   async function anade() {
     if (!elegido) return
     setGuardando(true)
-    if (await anadeOrigen(elegido, numeros())) cierra()
+    const suyo = numeros()
+    const conElemento = suyo &&
+      pideElemento && {
+        ...suyo,
+        ajustes: { ...suyo.ajustes, ...comoAjustes(inicial) },
+      }
+    if (await anadeOrigen(elegido, conElemento || suyo)) cierra()
     setGuardando(false)
   }
   return (
@@ -59,6 +76,15 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
         onChange={(e) => setSlug(e.target.value)}
         opciones={elegibles.map((o) => [o.slug, o.nombre] as const)}
       />
+      {pideElemento && (
+        <EligeElementos
+          titulo="Elemento inicial"
+          lista={NATURALES}
+          elegidos={inicial}
+          cambia={setInicial}
+          soloUno
+        />
+      )}
       {pasos.length > 0 && !cuenta && (
         <p className="t-dato suave">
           No suma Vida, SP ni bonos. Solo los da la clase principal: {principal.nombre}.
@@ -92,7 +118,7 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
         <Boton onClick={cierra}>Cancelar</Boton>
         <Boton
           tipo="primario"
-          disabled={!elegido}
+          disabled={!elegido || (pideElemento && !inicial.length)}
           onClick={anade}
           cargando={guardando && 'Añadiendo…'}
         >

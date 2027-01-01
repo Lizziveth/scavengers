@@ -18,7 +18,7 @@ const en = (i: number, radio: number): CSSProperties => {
   const { x, y } = sitio(i, radio)
   return { left: `${x}%`, top: `${y}%` }
 }
-const CLASE: Record<Dano, string> = { '2': 'doble', '½': 'mitad', '·': '', '-': 'nada' }
+const CLASE: Record<Dano, string> = { '2': 'doble', '½': 'mitad', '·': '' }
 /** El elegido en medio y los demás alrededor: se adelantan los que cambian algo */
 export function Rueda({ elegido, elige, ataca }: Props) {
   const danos = ELEMENTOS.map((e) => (ataca ? danoDe(elegido, e) : danoDe(e, elegido)))

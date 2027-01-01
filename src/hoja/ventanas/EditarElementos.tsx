@@ -1,7 +1,10 @@
 import { useState } from 'react'
-import { NATURALES, nombreDeElemento, OTROS } from '../../lib/elementos.ts'
-import { comoAjustes, elementosDe, fusionesCon } from '../../lib/hoja/elementos.ts'
+import { nombreDeElemento } from '../../lib/elementos.ts'
+import { elegibles } from '../../lib/hoja/elementalista.ts'
+import { comoAjustes, elementosDe } from '../../lib/hoja/elementos.ts'
+import { useOrigenes } from '../../lib/hoja/pedir.ts'
 import type { Ajustes, Hoja } from '../../lib/hoja/tipos.ts'
+import { useQuien } from '../../lib/quien.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Columna } from '../../piezas/Caja.tsx'
 import { EligeElementos } from '../../piezas/Elemento.tsx'
@@ -14,13 +17,18 @@ type Props = {
 }
 export function EditarElementos({ hoja, guarda, cierra }: Props) {
   const [suyos, setSuyos] = useState(() => elementosDe(hoja))
-  const fusiones = fusionesCon(suyos)
+  const { esGM } = useQuien()
+  const { data: todos = [] } = useOrigenes()
+  const { limitado, naturales, otros, fusiones } = elegibles(hoja, todos, suyos, esGM)
+  const soloGM = limitado && esGM ? '. En un elementalista, solo los ve el GM' : ''
   const p = { elegidos: suyos, cambia: setSuyos }
   return (
     <Ventana titulo="Elementos" cierra={cierra} ancho={864} className="de-elementos">
       <Columna g={16}>
-        <EligeElementos titulo="Naturales" lista={NATURALES} {...p} />
-        <EligeElementos titulo="Otros" lista={OTROS} {...p} />
+        <EligeElementos titulo="Naturales" lista={naturales} {...p} />
+        {otros.length > 0 && (
+          <EligeElementos titulo={`Otros${soloGM}`} lista={otros} {...p} />
+        )}
         {fusiones.length > 0 && (
           <EligeElementos titulo="Fusiones de los que tiene" lista={fusiones} {...p} />
         )}

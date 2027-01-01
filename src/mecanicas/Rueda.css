@@ -60,10 +60,10 @@
     scale 160ms,
     opacity 160ms;
 }
-.rueda > button:is(.doble, .mitad, .nada) {
+.rueda > button:is(.doble, .mitad) {
   color: var(--texto);
 }
-.rueda > button:is(.doble, .mitad, .nada, :hover) > .elemento {
+.rueda > button:is(.doble, .mitad, :hover) > .elemento {
   opacity: 1;
 }
 .rueda > button.doble > .elemento {
@@ -101,9 +101,6 @@
   background: var(--fondo-liso);
   border-color: var(--laton);
   color: var(--texto);
-}
-.cuanto-dano.nada {
-  color: var(--texto-suave);
 }
 @container (width < 560px) {
   .rueda > button > span {
