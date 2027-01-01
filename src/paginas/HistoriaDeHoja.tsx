@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router'
 import { Apartado } from '../hoja/Apartado.tsx'
 import { CabeceraCompacta } from '../hoja/CabeceraCompacta.tsx'
-import { Hechos } from '../hoja/Hechos.tsx'
+import { HechoAbierto, Hechos } from '../hoja/Hechos.tsx'
 import { EditarTexto } from '../hoja/ventanas/EditarTexto.tsx'
 import { useEdicion } from '../lib/ancho.ts'
 import { useHojaActual } from '../lib/hoja/actual.ts'
@@ -85,6 +85,10 @@ export default function HistoriaDeHoja() {
     capitulos.find((c) => c.id === pedido) ??
     capitulos.find((c) => c.contenido) ??
     capitulos[0]
+  /** Un hecho con descripción, en lugar del capítulo */
+  const hecho = hechos.find(
+    (h) => h.datos.descripcion && h.id === Number(notas.get('hecho')),
+  )
   const nuevo = editando?.clase === 'hecho' ? hechos[0] : capitulos.at(-1)
   const orden = (nuevo?.orden ?? 0) + (editando?.clase === 'hecho' ? -1 : 1)
   const anade = (clase: Clase) => (puede ? () => setEditando({ clase }) : undefined)
@@ -105,7 +109,7 @@ export default function HistoriaDeHoja() {
                       key={c.id}
                       a={`?capitulo=${c.id}`}
                       texto={c.titulo}
-                      activo={c === cual}
+                      activo={c === cual && !hecho}
                     />
                   ))}
                   {!capitulos.length && <p className="suave">[capítulos]</p>}
@@ -114,6 +118,7 @@ export default function HistoriaDeHoja() {
               <Apartado titulo="Hechos del rol" g={16} anade={anade('hecho')}>
                 <Hechos
                   lista={hechos}
+                  abierto={hecho}
                   edita={
                     puede
                       ? (texto) => setEditando({ clase: 'hecho', texto })
@@ -122,7 +127,16 @@ export default function HistoriaDeHoja() {
                 />
               </Apartado>
             </Columna>
-            {cual ? (
+            {hecho ? (
+              <HechoAbierto
+                h={hecho}
+                edita={
+                  puede
+                    ? () => setEditando({ clase: 'hecho', texto: hecho })
+                    : undefined
+                }
+              />
+            ) : cual ? (
               <Capitulo
                 hoja={hoja}
                 capitulos={capitulos}

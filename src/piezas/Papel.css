@@ -1,0 +1,35 @@
+/* La hoja en blanco de las notas y de los hechos */
+.papel {
+  display: block;
+  width: 100%;
+  min-height: 600px;
+  /* El texto no pasa de 640 */
+  padding: 48px max(64px, calc(100% - 704px)) 48px 64px;
+  background: var(--fondo-liso);
+  border: 0;
+  border-bottom: 1px solid var(--laton);
+  border-radius: 2px;
+  box-shadow: var(--hundido);
+  color: var(--texto);
+  field-sizing: content;
+  resize: vertical;
+}
+.papel::placeholder {
+  color: var(--texto-suave);
+  opacity: 1;
+}
+/* En una ventana hay menos sitio */
+.ventana .papel {
+  min-height: 320px;
+  padding: 24px 32px;
+}
+@media (width < 1024px) {
+  .papel {
+    min-height: 400px;
+    padding: 24px;
+  }
+  .ventana .papel {
+    min-height: 240px;
+    padding: 16px;
+  }
+}

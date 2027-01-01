@@ -30,3 +30,27 @@
 .hechos > li > :last-child > span {
   display: block;
 }
+.hechos a {
+  color: var(--runa);
+  font-weight: 700;
+  text-decoration: none;
+}
+.hechos a:hover,
+.hechos a[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hecho-abierto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.hecho-abierto h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.hecho-abierto > .papel {
+  margin-top: 16px;
+}

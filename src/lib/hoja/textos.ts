@@ -17,6 +17,8 @@ export type TextoDeHoja = {
     /** De un objetivo */
     clase?: string
     estado?: Estado | ''
+    /** De un hecho: lo que se cuenta aparte. Puede no estar */
+    descripcion?: string
     /** De una relación */
     que?: Relacion
   }

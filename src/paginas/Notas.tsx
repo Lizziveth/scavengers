@@ -15,6 +15,7 @@ import { Accion } from '../piezas/Enlace.tsx'
 import { Cargando, NoCarga } from '../piezas/EstadoDeLista.tsx'
 import { EnlaceLateral } from '../piezas/Habilidad.tsx'
 import { Prosa } from '../piezas/Prosa.tsx'
+import '../piezas/Papel.css'
 import './Notas.css'
 const DICE: Record<EstadoDeGuardado, string> = {
   '': 'Se guarda sola',

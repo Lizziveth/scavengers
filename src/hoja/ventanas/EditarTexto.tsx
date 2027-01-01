@@ -14,6 +14,7 @@ import { CampoLargo, CampoTexto } from '../../piezas/Campo.tsx'
 import { Confirmar } from '../../piezas/Confirmar.tsx'
 import { Filtro } from '../../piezas/Filtro.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
+import '../../piezas/Papel.css'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 type Campos = {
   /** Lo que se lee arriba al crear uno nuevo */
@@ -24,7 +25,7 @@ type Campos = {
 }
 const CAMPOS: Record<Clase, Campos> = {
   capitulo: { nuevo: 'Nuevo capítulo', titulo: 'Título', contenido: 'Texto' },
-  hecho: { nuevo: 'Nuevo hecho', titulo: 'Qué pasó', contenido: 'Cuándo' },
+  hecho: { nuevo: 'Nuevo hecho', titulo: 'Qué sucedió', contenido: 'Cuándo' },
   objetivo: { nuevo: 'Nuevo objetivo', titulo: 'Qué hay que hacer' },
   combate: { nuevo: 'Nuevo combate', titulo: 'Contra quién', contenido: 'Resultado' },
   aliado: { nuevo: 'Nuevo aliado', titulo: 'Nombre', contenido: 'Quién es' },
@@ -48,10 +49,14 @@ export function EditarTexto({ hoja, clase, texto, orden, cierra }: Props) {
   const [borrando, setBorrando] = useState(false)
   const campos = CAMPOS[clase]
   const largo = clase === 'capitulo'
+  const esHecho = clase === 'hecho'
   async function guarda(formulario: FormData) {
     const lee = (campo: string) => String(formulario.get(campo) ?? '').trim()
     const bien = await guardaTexto(texto?.id ?? null, {
-      ...comoSeGuarda(clase, datos),
+      ...comoSeGuarda(clase, {
+        ...datos,
+        ...(esHecho && { descripcion: lee('descripcion') || undefined }),
+      }),
       titulo: lee('titulo'),
       contenido: lee('contenido'),
       orden: texto?.orden ?? orden,
@@ -73,7 +78,7 @@ export function EditarTexto({ hoja, clase, texto, orden, cierra }: Props) {
     <Ventana
       titulo={texto ? texto.titulo : campos.nuevo}
       cierra={cierra}
-      ancho={largo ? 720 : undefined}
+      ancho={largo ? 720 : esHecho ? 880 : undefined}
     >
       <form action={guarda}>
         <Columna g={16}>
@@ -88,6 +93,14 @@ export function EditarTexto({ hoja, clase, texto, orden, cierra }: Props) {
               etiqueta={campos.contenido}
               name="contenido"
               defaultValue={texto?.contenido}
+            />
+          )}
+          {esHecho && (
+            <CampoLargo
+              etiqueta="Descripción, si quieres contarlo"
+              name="descripcion"
+              className="papel t-lore"
+              defaultValue={texto?.datos.descripcion}
             />
           )}
           {clase === 'objetivo' && (
