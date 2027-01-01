@@ -29,6 +29,8 @@ type Props = {
   nombre: string
   efecto: string
   etiqueta?: string | null
+  /** Un set sin completar: todavía no cuenta */
+  apagada?: boolean
   peso?: ReactNode
   /** Adónde lleva el nombre, o qué hace al pulsarlo */
   a?: string
@@ -40,7 +42,7 @@ function alLlegar(fila: HTMLElement | null) {
   fila?.scrollIntoView({ block: 'center' })
 }
 export function FilaDeFit(p: Props) {
-  const { nombre, efecto, etiqueta, peso, a, alPulsar, marcado } = p
+  const { nombre, efecto, etiqueta, apagada, peso, a, alPulsar, marcado } = p
   return (
     <div
       className={marcado ? 'fila-fit marcado' : 'fila-fit'}
@@ -63,7 +65,9 @@ export function FilaDeFit(p: Props) {
         {!a && !alPulsar && <span className="t-boton">{nombre}</span>}
         <p className="suave">{efecto}</p>
       </div>
-      {etiqueta && <Badge>{etiqueta}</Badge>}
+      {etiqueta && (
+        <Badge tono={apagada === false ? 'laton' : 'neutro'}>{etiqueta}</Badge>
+      )}
     </div>
   )
 }

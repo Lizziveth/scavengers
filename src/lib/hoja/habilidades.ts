@@ -14,6 +14,7 @@ type Comun = {
 /** Una fila de personaje_habilidades, con la de Mecánicas dentro */
 export type FilaDeHoja = {
   id: number
+  personaje_id: number
   origen_id: number | null
   grupo: string | null
   orden: number
@@ -23,6 +24,8 @@ export type FilaDeHoja = {
     | (Comun & {
         id: number
         nombre_en: string | null
+        /** La hoja en la que se creó, si no la hizo el GM */
+        creada_en: number | null
         coste: string | null
         elemento: string | null
         formula_estado: 'lista' | 'pendiente' | 'no_lleva'
@@ -45,6 +48,8 @@ export type Habilidad = Comun & {
   cambiada: boolean
   fila: FilaDeHoja
 }
+/** Lo que se puede cambiar en una hoja. Vacío: igual que en la wiki */
+const PARTES = ['nombre', 'tipo', 'efecto', 'formula', 'critico', 'etiquetas'] as const
 export function unir(fila: FilaDeHoja): Habilidad {
   const { base } = fila
   const tipo = fila.tipo ?? base?.tipo ?? 'utilidad'
@@ -67,8 +72,8 @@ export function unir(fila: FilaDeHoja): Habilidad {
     donde: fila.donde,
     soloCritico: datos.some(([nombre]) => nombre === 'Crítico'),
     pendiente: !formula && pide,
-    propia: !base,
-    cambiada: !!base && !!(fila.nombre ?? fila.efecto ?? fila.formula ?? fila.tipo),
+    propia: !base || base.creada_en === fila.personaje_id,
+    cambiada: !!base && (fila.datos.length > 0 || PARTES.some((p) => fila[p] !== null)),
     fila,
   }
 }

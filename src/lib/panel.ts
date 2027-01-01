@@ -26,6 +26,7 @@ export const NUEVAS = [
   ['habilidad', 'Habilidad', 'Habilidades'],
   ['fit', 'Fit', 'Fits'],
   ['objeto', 'Objeto', 'Objetos'],
+  ['conjunto', 'Set', 'Sets'],
   ['estado', 'Estado alterado', 'Estados alterados'],
   ['regla', 'Regla', 'Reglas'],
   ['termino', 'Término del glosario', 'Glosario'],

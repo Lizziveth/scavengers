@@ -13,7 +13,6 @@ import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { CampoLargo, CampoTexto } from '../../piezas/Campo.tsx'
 import { Confirmar } from '../../piezas/Confirmar.tsx'
 import { Filtro } from '../../piezas/Filtro.tsx'
-import { Interruptor } from '../../piezas/Interruptor.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 type Campos = {
@@ -46,7 +45,6 @@ type Props = {
 export function EditarTexto({ hoja, clase, texto, orden, cierra }: Props) {
   const { guardaTexto, borraTexto } = useAcciones(hoja)
   const [datos, setDatos] = useState(texto?.datos ?? {})
-  const [privada, setPrivada] = useState(texto?.privada ?? false)
   const [borrando, setBorrando] = useState(false)
   const campos = CAMPOS[clase]
   const largo = clase === 'capitulo'
@@ -57,7 +55,6 @@ export function EditarTexto({ hoja, clase, texto, orden, cierra }: Props) {
       titulo: lee('titulo'),
       contenido: lee('contenido'),
       orden: texto?.orden ?? orden,
-      privada,
     })
     if (bien) cierra()
   }
@@ -129,14 +126,6 @@ export function EditarTexto({ hoja, clase, texto, orden, cierra }: Props) {
                 defaultValue={texto?.contenido}
               />
               <Objetos hoja={hoja} datos={datos} cambia={setDatos} />
-              <Fila g={16}>
-                <Interruptor
-                  nombre="Solo para ti y el GM"
-                  encendido={privada}
-                  cambia={setPrivada}
-                />
-                Solo para ti y el GM
-              </Fila>
             </>
           )}
           <PieDeVentana>

@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { Outlet, useParams } from 'react-router'
 import { useHoja } from '../lib/hoja/pedir.ts'
+import { recuerda } from '../lib/recientes.ts'
 import { Pestanas } from '../marco/Pestanas.tsx'
 import NoExiste from '../paginas/NoExiste.tsx'
 import { Cargando, NoCarga } from '../piezas/EstadoDeLista.tsx'
@@ -16,6 +18,10 @@ const PESTANAS = [
 export default function MarcoDeHoja() {
   const { slug = '' } = useParams()
   const { data: hoja, error, isLoading, mutate } = useHoja(slug)
+  const existe = !!hoja
+  useEffect(() => {
+    if (existe) recuerda(slug)
+  }, [existe, slug])
   if (!isLoading && !error && !hoja) return <NoExiste />
   return (
     <>

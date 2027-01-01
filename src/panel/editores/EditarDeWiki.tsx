@@ -1,3 +1,4 @@
+import type { Conjunto } from '../../lib/hoja/conjuntos.ts'
 import { tabla as desde, usePide } from '../../lib/mecanicas/pedir.ts'
 import type {
   FitDeWiki,
@@ -6,6 +7,7 @@ import type {
   OrigenEntero,
   Pagina,
 } from '../../lib/mecanicas/tipos.ts'
+import { EditarConjuntoDeWiki } from './EditarConjuntoDeWiki.tsx'
 import { EditarFitDeWiki } from './EditarFitDeWiki.tsx'
 import { EditarHabilidadDeWiki } from './EditarHabilidadDeWiki.tsx'
 import { EditarObjetoDeWiki } from './EditarObjetoDeWiki.tsx'
@@ -41,6 +43,9 @@ export function EditarDeWiki({ cual, cierra }: Props) {
     case 'objeto':
     case 'objetos':
       return <EditarObjetoDeWiki cosa={cosa as ObjetoDeWiki} cierra={cierra} />
+    case 'conjunto':
+    case 'conjuntos':
+      return <EditarConjuntoDeWiki cosa={cosa as Conjunto} cierra={cierra} />
     case 'fit':
     case 'fits':
       return <EditarFitDeWiki cosa={cosa as FitDeWiki} cierra={cierra} />

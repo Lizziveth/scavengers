@@ -6,6 +6,8 @@ export type TablaDeWiki =
   | 'habilidades'
   | 'fits'
   | 'objetos'
+  | 'conjuntos'
+  | 'tipos'
   | 'paginas'
   | 'sesiones'
   | 'mundo'

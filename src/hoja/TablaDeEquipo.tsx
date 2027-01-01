@@ -1,3 +1,4 @@
+import { susConjuntos } from '../lib/hoja/conjuntos.ts'
 import { BONOS, nombreDe, PUESTOS } from '../lib/hoja/equipo.ts'
 import type { Hoja, Objeto } from '../lib/hoja/tipos.ts'
 import { numero } from '../lib/numeros.ts'
@@ -15,7 +16,7 @@ function Celda({
   return <td className={texto.startsWith('−') ? 'resta' : ''}>{texto}</td>
 }
 /** La suma de una columna. Si solo hay porcentajes, los enseña */
-function suma(piezas: Objeto[], clave: string) {
+function suma(piezas: Pick<Objeto, 'bonos'>[], clave: string) {
   const valores = piezas.map((o) => o.bonos[clave])
   const numeros = valores.filter((v) => typeof v === 'number')
   const textos = valores.filter((v) => typeof v === 'string')
@@ -26,6 +27,7 @@ export function TablaDeEquipo({ hoja, edita }: Props) {
   const piezas = PUESTOS.flatMap(
     (p) => hoja.objetos.find((o) => o.equipado && o.puesto === p) ?? [],
   )
+  const sets = susConjuntos(hoja).filter((c) => c.completo)
   const sp = hoja.recursos.sp?.nombre ?? 'SP'
   return (
     <div className="desplaza" role="region" aria-label="Lo que suma" tabIndex={0}>
@@ -57,12 +59,20 @@ export function TablaDeEquipo({ hoja, edita }: Props) {
               ))}
             </tr>
           ))}
+          {sets.map((c) => (
+            <tr key={c.nombre}>
+              <th scope="row">{c.nombre}</th>
+              {BONOS.map((b) => (
+                <Celda key={b} valor={c.bonos[b]} />
+              ))}
+            </tr>
+          ))}
         </tbody>
         <tfoot>
           <tr>
             <th scope="row">Total del equipo</th>
             {BONOS.map((b) => (
-              <Celda key={b} valor={suma(piezas, b)} fuerte />
+              <Celda key={b} valor={suma([...piezas, ...sets], b)} fuerte />
             ))}
           </tr>
         </tfoot>

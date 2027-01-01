@@ -8,7 +8,7 @@ import { Boton } from '../../piezas/Boton.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { CampoLargo, CampoTexto } from '../../piezas/Campo.tsx'
 import { Dato } from '../../piezas/Dato.tsx'
-import { Accion } from '../../piezas/Enlace.tsx'
+import { Accion, EnlaceRosa } from '../../piezas/Enlace.tsx'
 import { Badge, Chip } from '../../piezas/Etiqueta.tsx'
 import { Interruptor } from '../../piezas/Interruptor.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
@@ -57,6 +57,12 @@ export function EditarHabilidad(p: Props) {
       critico: propio(d.critico, base?.critico),
     }
     if (await guardaHabilidad(h ?? null, datos, nombre)) cierra()
+  }
+  /** Vacío quiere decir "como en la wiki" */
+  async function vuelve() {
+    const vacio = { nombre: null, tipo: null, efecto: null, formula: null }
+    const todo = { ...vacio, critico: null, etiquetas: null, datos: [] }
+    if (h && (await guardaHabilidad(h, todo, base?.nombre ?? ''))) cierra()
   }
   function anadeDato() {
     const limpio = dato?.trim().replace(/\s+/g, '_')
@@ -175,6 +181,19 @@ export function EditarHabilidad(p: Props) {
           {d.critico && <Badge tono="laton">Crítico</Badge>}
         </Fila>
       </Columna>
+      {base && h.cambiada && (
+        <Fila g={16} style={{ flexWrap: 'wrap' }}>
+          <span className="t-dato suave">Modificada en esta hoja.</span>
+          <EnlaceRosa
+            to={`/mecanicas/habilidades?q=${encodeURIComponent(base.nombre)}`}
+          >
+            Ver la original
+          </EnlaceRosa>
+          <Accion onClick={vuelve}>Volver a la original</Accion>
+        </Fila>
+      )}
+      {!h && <p className="t-dato suave">Al guardarla sale también en la wiki.</p>}
+
       <PieDeVentana>
         {h && (
           <Boton onClick={async () => (await quitaHabilidad(h)) && cierra()}>

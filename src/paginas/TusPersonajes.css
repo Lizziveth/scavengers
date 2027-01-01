@@ -1,0 +1,65 @@
+.tus-personajes {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 16px;
+}
+.cambia-de-personaje {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.remaches {
+  display: flex;
+  gap: 8px;
+  color: var(--texto-suave);
+  font: var(--t-dato);
+}
+.flecha {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+/* El dibujo mide 8 por 12: aquí va más grande */
+.flecha > svg {
+  width: 12px;
+  height: 18px;
+}
+.flecha path {
+  transition: stroke 160ms;
+}
+.flecha:hover path {
+  stroke: var(--runa);
+}
+.flecha:first-child > svg {
+  transform: scaleX(-1);
+}
+/* En escritorio, una flecha a cada lado, a la altura del retrato */
+@media (width >= 1024px) {
+  .flecha {
+    position: absolute;
+    top: 94px;
+    left: -54px;
+  }
+  .flecha:last-child {
+    right: -54px;
+    left: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quien-sale {
+    animation: aparece 180ms;
+  }
+  @keyframes aparece {
+    from {
+      opacity: 0;
+    }
+  }
+}

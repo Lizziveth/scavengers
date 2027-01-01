@@ -13,6 +13,7 @@ import {
   type Paso,
   type Que,
 } from '../../lib/calculadora/tipos.ts'
+import { useTipos } from '../../lib/calculadora/nuevosTipos.ts'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { CampoTexto } from '../../piezas/Campo.tsx'
 import { Accion } from '../../piezas/Enlace.tsx'
@@ -25,6 +26,7 @@ type Props = {
 }
 /** Lo que cambia un fit en la calculadora de quien lo tiene */
 export function Efectos({ efectos, cambia, falta }: Props) {
+  useTipos()
   const pon = (cual: number, cambios: Partial<Formulario>) =>
     cambia(
       efectos.map((f, i) => {

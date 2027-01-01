@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
-import { nombreDe } from '../lib/hoja/equipo.ts'
+import { modificado, nombreDe } from '../lib/hoja/equipo.ts'
 import type { Objeto } from '../lib/hoja/tipos.ts'
 import { aSlug } from '../lib/slug.ts'
 import { Fila } from '../piezas/Caja.tsx'
+import { Modificada } from '../piezas/Modificada.tsx'
 import './Equipo.css'
 export function Silueta({ puesto }: { puesto: string }) {
   return (
@@ -49,7 +50,9 @@ export function Puesto({ puesto, objeto, alPulsar }: Props) {
         )}
       </span>
       <span>
-        <b className="t-boton">{nombreDe(objeto)}</b>
+        <b className="t-boton">
+          {nombreDe(objeto)} {modificado(objeto) && <Modificada />}
+        </b>
         <span className="t-dato suave">{objeto.objeto?.conjunto ?? puesto}</span>
       </span>
       {objeto.cartas.length > 0 && (

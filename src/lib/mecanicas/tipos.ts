@@ -42,6 +42,7 @@ export type HabilidadDeWiki = {
   critico: boolean
   datos: DatoSuelto[]
   etiquetas: string[]
+  creada_en: number | null
   oculta: boolean
 }
 export type Categoria = 'buff' | 'debuff' | 'control' | 'turno' | 'terreno'
@@ -81,6 +82,7 @@ export type ObjetoDeWiki = {
   sobresale: boolean
   orden: number
   bonos: Bonos
+  creada_en: number | null
   oculta: boolean
 }
 /** Una línea de la vista indice: lo que enseñan el buscador y las vistas previas */

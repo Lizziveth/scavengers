@@ -6,6 +6,7 @@ import { Columna, Fila } from './Caja.tsx'
 import { Dato } from './Dato.tsx'
 import { Accion } from './Enlace.tsx'
 import { Badge, Chip } from './Etiqueta.tsx'
+import { Modificada } from './Modificada.tsx'
 import { Gema, Rombo } from './Rombo.tsx'
 import './Habilidad.css'
 type UnTipo = [clave: string, texto: string, gema: TipoDeHabilidad]
@@ -71,6 +72,8 @@ type PropsFila = {
   formula?: string | null
   pendiente?: boolean
   propia?: boolean
+  /** No es igual que en la wiki */
+  cambiada?: boolean
   datos?: DatoSuelto[]
   /** A la derecha del todo: de qué clase es, en el índice de Mecánicas */
   derecha?: ReactNode
@@ -93,7 +96,9 @@ export function FilaDeHabilidad(p: PropsFila) {
       <span className="tipo">
         <Chip tipo={p.tipo} />
       </span>
-      <span className="nombre">{p.nombre}</span>
+      <span className="nombre">
+        {p.nombre} {p.cambiada && <Modificada />}
+      </span>
       <span className="efecto">{p.efecto || '[qué hace]'}</span>
       {p.formula && <Badge>{p.formula}</Badge>}
       {p.pendiente && <Badge>Sin fórmula</Badge>}
@@ -122,6 +127,7 @@ export function HabilidadAbierta(p: PropsAbierta) {
         <h3 className="t-subtitulo" style={{ flex: 1 }}>
           {p.nombre}
         </h3>
+        {p.cambiada && <Badge tono="laton">Modificada en esta hoja</Badge>}
         {p.edita && <Accion onClick={p.edita}>Editar</Accion>}
         <Accion onClick={p.cierra} autoFocus>
           Cerrar

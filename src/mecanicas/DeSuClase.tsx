@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
+import type { DatoSuelto } from '../lib/hoja/habilidades.ts'
+import { useCreadaEn } from '../lib/hoja/lista.ts'
 import { useDePocoEnPoco } from '../lib/notas.ts'
 import { useFitsDeWiki, useHabilidadesDeWiki } from '../lib/mecanicas/pedir.ts'
 import type { HabilidadDeWiki, OrigenEntero } from '../lib/mecanicas/tipos.ts'
@@ -15,12 +17,19 @@ type PropsFila = { habilidad: HabilidadDeWiki; origen?: OrigenEntero }
 /** Una habilidad de la wiki. Al pulsarla se abre ahí mismo */
 export function HabilidadDeLista({ habilidad: h, origen }: PropsFila) {
   const [abierta, setAbierta] = useState(false)
-  const gasta = h.coste && !h.datos.some(([nombre]) => nombre === 'Gasta')
+  const autor = useCreadaEn(h.creada_en)
+  const sueltos: DatoSuelto[] = [...h.datos]
+  if (h.coste && !h.datos.some(([nombre]) => nombre === 'Gasta')) {
+    sueltos.push(['Gasta', h.coste])
+  }
+  if (autor) sueltos.push(['De la hoja de', autor])
   const datos = {
     ...h,
     efecto: sinMarcas(h.efecto),
     pendiente: h.formula_estado === 'pendiente',
-    datos: gasta ? [...h.datos, ['Gasta', h.coste] as [string, string]] : h.datos,
+    datos: sueltos,
+    /* En la wiki, `cambiada` es la fecha del último cambio */
+    cambiada: false,
   }
   const enlace = origen && (
     <Link className="de-quien" to={rutaDeOrigen(origen)}>

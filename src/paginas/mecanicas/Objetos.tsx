@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import { Ranura } from '../../hoja/Puesto.tsx'
+import { useConjuntos } from '../../lib/hoja/conjuntos.ts'
 import { bonosDe, nombreEntero } from '../../lib/mecanicas/objeto.ts'
 import { useObjetosDeWiki } from '../../lib/mecanicas/pedir.ts'
 import type { ObjetoDeWiki } from '../../lib/mecanicas/tipos.ts'
@@ -8,6 +9,7 @@ import { sinMarcas } from '../../lib/texto.ts'
 import { TituloDePagina } from '../../marco/TituloDePagina.tsx'
 import { Cabecera } from '../../mecanicas/Cabecera.tsx'
 import { HuecoDeObjeto } from '../../mecanicas/HuecoDeObjeto.tsx'
+import { SuConjunto } from '../../mecanicas/SuConjunto.tsx'
 import { Fila } from '../../piezas/Caja.tsx'
 import { CargarMas } from '../../piezas/CargarMas.tsx'
 import { Cargando, NoCarga, Vacio } from '../../piezas/EstadoDeLista.tsx'
@@ -43,13 +45,17 @@ export default function Objetos() {
   const { data: todos, error, mutate } = useObjetosDeWiki()
   const [tipo, eligeTipo] = useNota('tipo')
   const [bono, eligeBono] = useNota('bono')
+  const [set, eligeSet] = useNota('set')
+  const { data: sets = [] } = useConjuntos()
   const puestos = [...new Set(todos?.flatMap((o) => o.puesto ?? []))].sort()
   const siglas = [...new Set(todos?.flatMap((o) => bonosDe(o).map(([b]) => b)))]
   const lista = (todos ?? []).filter(
     (o) =>
-      (!tipo || o.puesto === tipo) && (!bono || bonosDe(o).some(([b]) => b === bono)),
+      (!tipo || o.puesto === tipo) &&
+      (!set || o.conjunto === set) &&
+      (!bono || bonosDe(o).some(([b]) => b === bono)),
   )
-  const { vistas, mas } = useDePocoEnPoco(lista, 20, `${tipo} ${bono}`)
+  const { vistas, mas } = useDePocoEnPoco(lista, 20, `${tipo} ${bono} ${set}`)
   return (
     <>
       <Cabecera alto={336}>
@@ -69,15 +75,27 @@ export default function Objetos() {
               value={bono}
               onChange={(e) => eligeBono(e.target.value)}
             />
+            <Selector
+              etiqueta="Set"
+              vacio="Todos los sets"
+              opciones={sets.map((c) => c.nombre)}
+              value={set}
+              onChange={(e) => eligeSet(e.target.value)}
+            />
           </Fila>
         </TituloDePagina>
       </Cabecera>
       <div className="margen">
         {error && <NoCarga que="los objetos" reintenta={() => mutate()} />}
         {!todos && !error && <Cargando filas={6} />}
-        {todos && !lista.length && (
+        {set && (
+          <div style={{ padding: '40px 0 72px' }}>
+            <SuConjunto nombre={set} />
+          </div>
+        )}
+        {todos && !lista.length && !set && (
           <div style={{ paddingTop: 40 }}>
-            <Vacio>Ningún objeto cumple las dos cosas.</Vacio>
+            <Vacio>Ningún objeto cumple todo eso.</Vacio>
           </div>
         )}
         <div className="objetos-de-wiki">

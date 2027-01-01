@@ -1,62 +1,20 @@
 import { useState } from 'react'
 import { Anteriores } from '../cronica/Anteriores.tsx'
 import { EntradaGrande } from '../cronica/EntradaGrande.tsx'
-import { Retrato } from '../hoja/Retrato.tsx'
 import { publicadas, useCronica } from '../lib/cronica/pedir.ts'
 import { usePortada } from '../lib/historia/pedir.ts'
-import { usePersonajes, type EnLista } from '../lib/hoja/lista.ts'
-import { maximo } from '../lib/hoja/stats.ts'
-import type { Hoja } from '../lib/hoja/tipos.ts'
+import { usePersonajes } from '../lib/hoja/lista.ts'
 import { usePaginas } from '../lib/mecanicas/pedir.ts'
 import { useQuien } from '../lib/quien.ts'
 import { Acceso } from '../marco/Acceso.tsx'
 import { Escenario } from '../marco/TituloDePagina.tsx'
-import { Barra } from '../piezas/Barra.tsx'
 import { Boton } from '../piezas/Boton.tsx'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 import { EnlaceBoton, EnlaceRosa } from '../piezas/Enlace.tsx'
 import { Cargando, NoCarga, Vacio } from '../piezas/EstadoDeLista.tsx'
 import { Texto } from '../piezas/Texto.tsx'
+import { TusPersonajes } from './TusPersonajes.tsx'
 import './Inicio.css'
-
-function TuPersonaje({ personaje: p }: { personaje: EnLista }) {
-  const { vida, sp } = p.recursos
-  // La lista trae lo justo para calcular la Vida, equipo incluido
-  const hoja = p as unknown as Hoja
-  return (
-    <Columna g={16}>
-      <h2 className="t-subtitulo">Tu personaje</h2>
-      <Fila g={24} alinea="flex-end">
-        <Retrato imagen={p.imagen} nombre="" ancho={112} alto={152} />
-        <Columna g={8} llena>
-          <Columna>
-            <b className="t-boton">{p.nombre}</b>
-            <span className="t-dato suave">
-              {p.titulo ?? '[título]'}, nivel {p.nivel}
-            </span>
-          </Columna>
-          <Barra
-            tamano="mini"
-            tipo="vida"
-            nombre="Vida"
-            ahora={vida?.ahora ?? 0}
-            max={maximo(hoja, 'vida')}
-          />
-          <Barra
-            tamano="mini"
-            tipo="sp"
-            nombre={sp?.nombre ?? 'SP'}
-            ahora={sp?.ahora ?? 0}
-            max={maximo(hoja, 'sp')}
-          />
-        </Columna>
-      </Fila>
-      <EnlaceBoton to={`/personajes/${p.slug}`} tipo="primario" ancho>
-        Abrir tu hoja
-      </EnlaceBoton>
-    </Columna>
-  )
-}
 /** Quien no ha entrado, o todavía no tiene personaje */
 function SinPersonaje() {
   const { perfil, estado } = useQuien()
@@ -91,7 +49,9 @@ export default function Inicio() {
   const { data: personajes = [] } = usePersonajes()
   const { data, error, mutate } = useCronica()
   const leyenda = portadas.find((p) => p.slug === 'portada-inicio')?.resumen
-  const suyo = personajes.find((p) => perfil && p.dueno === perfil.id && !p.es_npc)
+  const suyos = personajes.filter(
+    (p) => perfil && p.dueno === perfil.id && !p.es_npc && !p.ajustes.retirado,
+  )
   const [ultima, ...anteriores] = publicadas(data)
   return (
     <>
@@ -104,7 +64,7 @@ export default function Inicio() {
           {dibujos[0] && <img src={dibujos[0]} alt="" fetchPriority="high" />}
           <div className="entradilla">
             <p className="t-lore">{texto}</p>
-            {suyo ? <TuPersonaje personaje={suyo} /> : <SinPersonaje />}
+            {suyos.length ? <TusPersonajes personajes={suyos} /> : <SinPersonaje />}
           </div>
         </div>
       </section>

@@ -1,3 +1,4 @@
+import { listaDeBonos } from '../mecanicas/bonos.ts'
 import { conSigno } from '../numeros.ts'
 import type { Hoja, Objeto } from './tipos.ts'
 export const PUESTOS = [
@@ -42,6 +43,17 @@ export const paraPuesto = (objetos: Objeto[], puesto: string) =>
 export const nombreDe = (o: Objeto) =>
   o.mejora ? `${o.nombre} +${o.mejora}` : o.nombre
 export const efectoDe = (o: Objeto) => o.efecto ?? o.objeto?.efecto ?? ''
+/** ¿Ha cambiado algo respecto al objeto de la wiki? La mejora no cuenta */
+export function modificado(o: Objeto) {
+  if (!o.objeto) return false
+  const { nombre, efecto, bonos } = o.objeto
+  const texto = (b: Objeto['bonos']) => JSON.stringify(listaDeBonos(b))
+  return (
+    o.nombre !== nombre ||
+    (o.efecto !== null && o.efecto !== (efecto ?? '')) ||
+    texto(o.bonos) !== texto(bonos)
+  )
+}
 /** Dónde va una carta, en una palabra: Casco, Aguja, Cinturón */
 export function nombreCorto(o: Objeto) {
   if (o.puesto === SIN_COLOCAR) return '[pieza]'

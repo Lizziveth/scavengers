@@ -1,5 +1,6 @@
 import type { Efecto, Escudo } from '../calculadora/tipos.ts'
 import type { TipoDeHabilidad } from '../tipos.ts'
+import type { Conjunto } from './conjuntos.ts'
 export const NOMBRES = {
   STR: 'Fuerza',
   AGI: 'Agilidad',
@@ -47,8 +48,11 @@ export type Objeto = {
   imagen: string | null
   objeto: {
     slug: string
+    nombre: string
+    puesto: string | null
     conjunto: string | null
     efecto: string | null
+    bonos: Bonos
     imagen: string | null
   } | null
 }
@@ -158,6 +162,8 @@ export type Hoja = {
   }
   ajustes: Ajustes
   objetos: Objeto[]
+  /** Todos los sets de Mecánicas */
+  conjuntos: Conjunto[]
   origenes: { nivel: number; experiencia: number; origen: Origen }[]
   fits: { requisito: string | null; efecto: string | null; fit: Fit }[]
   habilidades: { origen_id: number | null }[]

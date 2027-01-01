@@ -1,5 +1,6 @@
 import useSWR from 'swr'
 import { supabase } from '../supabase.ts'
+import { pedirConjuntos } from './conjuntos.ts'
 import type { Hoja, Objeto, Origen } from './tipos.ts'
 export type EnLista = Pick<
   Hoja,
@@ -15,18 +16,23 @@ export type EnLista = Pick<
   | 'stats'
   | 'recursos'
   | 'ajustes'
+  | 'conjuntos'
 > & {
+  /** Su último cambio */
+  actualizado: string
   perfil: { nombre: string } | null
   origenes: { origen: Pick<Origen, 'nombre' | 'tipo'> }[]
   objetos: Objeto[]
 }
 const CAMPOS = `id, dueno, slug, nombre, titulo, nivel, es_npc, imagen, oculta, stats,
-recursos, ajustes, perfil:perfiles(nombre),
+recursos, ajustes, actualizado, perfil:perfiles(nombre),
 origenes:personaje_origenes(origen:origenes(nombre, tipo)),
-objetos:personaje_objetos(equipado, puesto, bonos)`
+objetos:personaje_objetos(equipado, puesto, bonos, cartas,
+objeto:objetos(slug, conjunto))`
 /** Todos los personajes, en el orden de la galería. Los nuevos van al final */
 export function usePersonajes() {
   return useSWR('personajes', async () => {
+    const sets = pedirConjuntos()
     const { data, error } = await supabase
       .from('personajes')
       .select(CAMPOS)
@@ -34,9 +40,18 @@ export function usePersonajes() {
       .order('origen_id', { referencedTable: 'origenes' })
       .returns<EnLista[]>()
     if (error) throw error
-    return data.sort((a, b) => (a.ajustes.orden ?? 999) - (b.ajustes.orden ?? 999))
+    const conjuntos = await sets
+    return data
+      .map((p) => ({ ...p, conjuntos }))
+      .sort((a, b) => (a.ajustes.orden ?? 999) - (b.ajustes.orden ?? 999))
   })
 }
+/** El nombre de la hoja en la que se creó algo de la wiki */
+export function useCreadaEn(hoja: number | null) {
+  const { data } = usePersonajes()
+  return data?.find((p) => p.id === hoja)?.nombre
+}
+
 /** Archer, Hunter, Quincy. Sin nada elegido: [clase], [raza] */
 export function clasesDe(p: EnLista) {
   const suyas = p.origenes.filter((o) => o.origen.tipo !== 'poder')

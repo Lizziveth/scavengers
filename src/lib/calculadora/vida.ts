@@ -3,7 +3,7 @@ import { maximo } from '../hoja/stats.ts'
 import { cuanto, type Combate } from './combate.ts'
 import { ESCUDOS, type Escudo } from './tipos.ts'
 export type Recursos = Hoja['recursos']
-type ConRecursos = Pick<Hoja, 'recursos' | 'objetos'>
+type ConRecursos = Pick<Hoja, 'recursos' | 'objetos' | 'conjuntos'>
 export type Barra = 'vida' | 'sp'
 export const CUALES = Object.keys(ESCUDOS) as Escudo[]
 /** Lo que queda de cada escudo: lo que dan los modificadores más lo puesto a mano */

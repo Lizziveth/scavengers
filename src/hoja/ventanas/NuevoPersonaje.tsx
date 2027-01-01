@@ -22,7 +22,8 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
   const [imagen, setImagen] = useState<string | null>(null)
   const deTipo = (tipo: string) =>
     origenes
-      .filter((o) => o.tipo === tipo)
+      // Sin las evoluciones: esas vienen de otra
+      .filter((o) => o.tipo === tipo && !o.padre_id)
       .map((o) => [String(o.id), o.nombre] as const)
   const [error, crea, creando] = useActionState(async () => {
     const limpio = nombre.trim()

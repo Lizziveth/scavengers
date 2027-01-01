@@ -1,17 +1,20 @@
 import useSWR from 'swr'
 import { supabase } from '../supabase.ts'
+import { pedirConjuntos } from './conjuntos.ts'
 import { unir, type FilaDeHoja } from './habilidades.ts'
 import type { Fit, Hoja, Objeto, Origen, Tipo } from './tipos.ts'
 const ORIGEN = 'id, slug, tipo, nombre, nombre_en, padre_id'
 const FIT = 'id, nombre, tipo, stat, peso, efecto, origen_id, bonos'
 /** La hoja y todo lo que cuelga de ella, en una sola pregunta */
 const HOJA = `*,
-objetos:personaje_objetos(*, objeto:objetos(slug, conjunto, efecto, imagen)),
+objetos:personaje_objetos(*, objeto:objetos(slug, nombre, puesto, conjunto,
+efecto, bonos, imagen)),
 companeros:personaje_textos(id, titulo, contenido, orden, datos),
 origenes:personaje_origenes(nivel, experiencia, origen:origenes(${ORIGEN})),
 fits:personaje_fits(requisito, efecto, fit:fits(${FIT})),
 habilidades:personaje_habilidades(origen_id)`
 async function pedirHoja([, slug]: [string, string]) {
+  const sets = pedirConjuntos()
   const { data, error } = await supabase
     .from('personajes')
     .select(HOJA)
@@ -24,7 +27,7 @@ async function pedirHoja([, slug]: [string, string]) {
     .order('fit_id', { referencedTable: 'fits' })
     .maybeSingle<Hoja>()
   if (error) throw error
-  return data
+  return data && { ...data, conjuntos: await sets }
 }
 export function useHoja(slug: string) {
   return useSWR(['hoja', slug] as [string, string], pedirHoja)
@@ -43,7 +46,7 @@ export function useHabilidadesDe(origenes: number[]) {
     return data
   })
 }
-const DE_MECANICAS = `id, nombre, nombre_en, tipo, efecto, coste, elemento,
+const DE_MECANICAS = `id, creada_en, nombre, nombre_en, tipo, efecto, coste, elemento,
 formula, formula_estado, critico, datos, etiquetas`
 /** Todas las de una hoja, con lo de Mecánicas y lo cambiado ya unido */
 export function useHabilidades(personaje: number) {

@@ -143,8 +143,8 @@ export default function Notas() {
             <div className="papel">
               <p className="t-lore suave">
                 {puedeEditar(hoja.dueno)
-                  ? 'Todavía no hay notas. Solo las veréis tú y el GM.'
-                  : 'Las notas solo las ve quien lleva la hoja.'}
+                  ? 'Todavía no hay notas. Las que escribas las puede leer cualquiera.'
+                  : 'Todavía no hay notas.'}
               </p>
             </div>
           )}

@@ -15,7 +15,6 @@
 }
 .relato-de-raza > h1 {
   margin: 8px 0 32px -8px;
-  white-space: nowrap;
 }
 /* Con imagen: ocupa la mitad izquierda y se funde con el fondo */
 .a-sangre > .margen {
@@ -29,6 +28,7 @@
 }
 .a-sangre .relato-de-raza > h1 {
   margin: 8px 11px 48px 0;
+  white-space: nowrap;
   text-shadow: 0 2px 12px var(--velo-pantalla);
   /* Crece hacia la izquierda, encima de la imagen */
   align-self: flex-end;

@@ -22,7 +22,9 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
   const tiene = new Set(
     hoja.origenes.flatMap(({ origen }) => camino(origen, todos).map((o) => o.id)),
   )
-  const elegibles = todos.filter((o) => o.tipo === tipo && !tiene.has(o.id))
+  const elegibles = todos.filter(
+    (o) => o.tipo === tipo && !tiene.has(o.id) && o.slug !== 'sin-clase',
+  )
   const elegido = elegibles.find((o) => o.slug === slug)
   const { data: habilidades } = useHabilidadesDe(
     elegido ? camino(elegido, todos).map((o) => o.id) : [],

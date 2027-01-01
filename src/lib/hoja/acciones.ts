@@ -123,7 +123,7 @@ export function useAcciones(hoja: Hoja) {
     creaNota: async (datos: DatosDeTexto) => {
       const { data, error } = await supabase
         .from('personaje_textos')
-        .insert({ ...datos, ...id, tipo: 'nota', privada: true })
+        .insert({ ...datos, ...id, tipo: 'nota', privada: false })
         .select('id')
         .single()
       await mutate(['textos', hoja.id])

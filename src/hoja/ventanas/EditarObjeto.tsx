@@ -4,6 +4,7 @@ import {
   BONOS,
   efectoDe,
   equipadoEn,
+  modificado,
   nombreDe,
   PUESTOS,
 } from '../../lib/hoja/equipo.ts'
@@ -72,6 +73,12 @@ export function EditarObjeto({ hoja, objeto, puesto, cierra }: Props) {
   const sp = hoja.recursos.sp?.nombre ?? 'SP'
   /** Uno nuevo se equipa solo si su puesto está libre */
   const cabe = !!d.puesto && !equipadoEn(hoja.objetos, d.puesto)
+  function vuelve() {
+    if (!objeto?.objeto) return
+    const { nombre, efecto, bonos } = objeto.objeto
+    setTexto(nombreDe({ ...objeto, nombre }))
+    cambia({ efecto, bonos })
+  }
   const cosa = d.puesto?.toLowerCase().replace(/ \d$/, '') ?? 'objeto'
   async function guarda() {
     const { nombre, mejora } = separa(texto)
@@ -265,7 +272,15 @@ export function EditarObjeto({ hoja, objeto, puesto, cierra }: Props) {
         </>
       )}
       {objeto && d.puesto && <EfectoDeObjeto hoja={hoja} objeto={objeto} />}
-
+      {objeto && modificado(objeto) && (
+        <Fila g={16}>
+          <span className="t-dato suave">Modificado en esta hoja.</span>
+          <Accion onClick={vuelve}>Volver al original</Accion>
+        </Fila>
+      )}
+      {!objeto && !d.objeto_id && (
+        <p className="t-dato suave">Al guardarlo sale también en la wiki.</p>
+      )}
       {!objeto && d.puesto && (
         <p className="t-dato suave">
           {cabe

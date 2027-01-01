@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { Retrato } from '../../hoja/Retrato.tsx'
+import { useCreadaEn } from '../../lib/hoja/lista.ts'
 import { letraDelNombre } from '../../lib/mecanicas/nombre.ts'
 import { bonosDe } from '../../lib/mecanicas/objeto.ts'
 import { useObjetosDeWiki, useQuienLoLleva } from '../../lib/mecanicas/pedir.ts'
@@ -7,6 +8,7 @@ import { usePonImagen } from '../../lib/mecanicas/ponImagen.ts'
 import type { ObjetoDeWiki as Objeto } from '../../lib/mecanicas/tipos.ts'
 import { Escenario } from '../../marco/TituloDePagina.tsx'
 import { HuecoDeObjeto } from '../../mecanicas/HuecoDeObjeto.tsx'
+import { SuConjunto } from '../../mecanicas/SuConjunto.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { Dato } from '../../piezas/Dato.tsx'
 import { Vuelta } from '../../piezas/Enlace.tsx'
@@ -76,6 +78,7 @@ function QuienLoLleva({ objeto }: { objeto: number }) {
 }
 function Ficha({ objeto: o }: { objeto: Objeto }) {
   const bonos = bonosDe(o).map(([sigla, n]) => `${sigla} ${n}`)
+  const autor = useCreadaEn(o.creada_en)
   return (
     <aside className="ficha-de-raza de-objeto f-superficie">
       <h2 className="t-subtitulo">Ficha</h2>
@@ -91,6 +94,7 @@ function Ficha({ objeto: o }: { objeto: Objeto }) {
           </Dato>
         )}
         <Dato nombre="Ranuras de carta">{o.ranuras || '[n.º]'}</Dato>
+        {autor && <Dato nombre="De la hoja de">{autor}</Dato>}
       </Columna>
     </aside>
   )
@@ -123,6 +127,7 @@ export default function ObjetoDeWiki() {
               <Prosa>{o.efecto || `[efecto de ${o.nombre}]`}</Prosa>
             </div>
           </Columna>
+          {o.conjunto && <SuConjunto nombre={o.conjunto} />}
           <Columna g={8}>
             <h2 className="t-titulo-medio">Historia</h2>
             <div style={{ maxWidth: 600 }}>

@@ -13,7 +13,6 @@ import { Columna } from '../../piezas/Caja.tsx'
 import { CampoNumero } from '../../piezas/Numero.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { Paso, RomboDeResultado } from './Pasos.tsx'
-const TIPOS = Object.entries({ ...ELEMENTOS, ...OTROS_TIPOS })
 type Props = { c: Calculadora; golpe: Datos; recibido: Recibido }
 export function Golpe({ c, golpe, recibido }: Props) {
   const cambia = (cambios: Partial<Datos>) =>
@@ -22,7 +21,7 @@ export function Golpe({ c, golpe, recibido }: Props) {
     <Selector
       etiqueta={nombre}
       vacio="Ninguno"
-      opciones={TIPOS}
+      opciones={Object.entries({ ...ELEMENTOS, ...OTROS_TIPOS })}
       value={golpe.elementos[i] ?? ''}
       onChange={(e) =>
         cambia({

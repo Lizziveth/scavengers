@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTipos } from '../../lib/calculadora/nuevosTipos.ts'
 import { ETIQUETAS } from '../../lib/calculadora/tipos.ts'
 import { leeDe } from '../../lib/campos.ts'
 import { probar } from '../../lib/formulas/probar.ts'
@@ -15,6 +16,7 @@ import { Selector } from '../../piezas/Selector.tsx'
 import { VentanaDeWiki } from '../../piezas/VentanaDeWiki.tsx'
 type Props = { cosa?: HabilidadDeWiki; cierra: () => void }
 export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
+  useTipos()
   const { guarda, borra } = useWiki('habilidades')
   const { data: origenes = [] } = useClasesYRazas()
   const [tipo, setTipo] = useState<TipoDeHabilidad>(cosa?.tipo ?? 'dano')

@@ -1,6 +1,7 @@
 import { calcular } from '../formulas/calcular.ts'
 import { leer } from '../formulas/leer.ts'
 import type { Nodo, Valores } from '../formulas/piezas.ts'
+import { susConjuntos } from '../hoja/conjuntos.ts'
 import { valoresDe } from '../hoja/valores.ts'
 import { SIGLAS, type Hoja, type Sigla } from '../hoja/tipos.ts'
 import type { Efecto, Modificador, Que } from './tipos.ts'
@@ -74,7 +75,12 @@ export function encendidos(hoja: Hoja, mods: Modificador[], ronda: number): Acti
         veces: 1,
       })),
     )
-  return [...deModificadores, ...deFits, ...deCartas]
+  const deSets = susConjuntos(hoja)
+    .filter((c) => c.completo)
+    .flatMap(({ nombre, efectos }) =>
+      efectos.map((efecto) => ({ nombre, efecto, veces: 1 })),
+    )
+  return [...deModificadores, ...deFits, ...deCartas, ...deSets]
 }
 export function enCombate(hoja: Hoja, mods: Modificador[], ronda: number): Combate {
   const activos = encendidos(hoja, mods, ronda)

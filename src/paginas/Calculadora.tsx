@@ -13,6 +13,7 @@ import { EditarDefensa } from '../hoja/ventanas/EditarDefensa.tsx'
 import { EditarModificador } from '../hoja/ventanas/EditarModificador.tsx'
 import { EquipoPuesto } from '../hoja/ventanas/EquipoPuesto.tsx'
 import { Modificadores } from '../hoja/ventanas/Modificadores.tsx'
+import { useTipos } from '../lib/calculadora/nuevosTipos.ts'
 import type { Modificador } from '../lib/calculadora/tipos.ts'
 import { useEstrecha } from '../lib/ancho.ts'
 import { useCalculadora } from '../lib/calculadora/useCalculadora.ts'
@@ -30,6 +31,7 @@ type Abierta =
   | { que: 'modificador'; m?: Modificador }
 
 export default function Calculadora() {
+  useTipos()
   const hoja = useHojaActual()
   const c = useCalculadora(hoja)
   const [notas] = useSearchParams()

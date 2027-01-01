@@ -1,5 +1,7 @@
+import { susConjuntos } from '../lib/hoja/conjuntos.ts'
 import { cartasDe, nombreCorto, ranuras } from '../lib/hoja/equipo.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'
+import { bonosDe } from '../lib/mecanicas/objeto.ts'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 import { Accion } from '../piezas/Enlace.tsx'
 import { FilaDeFit } from '../piezas/FilaDeFit.tsx'
@@ -13,8 +15,9 @@ type Props = {
 export function Cartas({ hoja, carta, conjunto }: Props) {
   const cartas = cartasDe(hoja)
   const conjuntos = hoja.ajustes.conjuntos ?? []
+  const sets = susConjuntos(hoja)
   const mitad = Math.ceil(cartas.length / 2)
-  const vacio = !cartas.length && !conjuntos.length
+  const vacio = !cartas.length && !conjuntos.length && !sets.length
   return (
     <Columna g={vacio ? 32 : 48}>
       <Columna g={16} className={cartas.length ? '' : 'apartado-vacio'}>
@@ -51,7 +54,7 @@ export function Cartas({ hoja, carta, conjunto }: Props) {
           </div>
         )}
       </Columna>
-      <Columna className={conjuntos.length ? '' : 'apartado-vacio'}>
+      <Columna className={conjuntos.length + sets.length ? '' : 'apartado-vacio'}>
         <Fila reparte="space-between">
           <h2 className="t-subtitulo">Efectos de conjunto</h2>
           {conjunto && (
@@ -60,6 +63,23 @@ export function Cartas({ hoja, carta, conjunto }: Props) {
             </Accion>
           )}
         </Fila>
+        {sets.map((c) => (
+          <FilaDeFit
+            key={c.id}
+            nombre={c.nombre}
+            efecto={[
+              bonosDe(c)
+                .map((b) => b.join(' '))
+                .join(', '),
+              c.efecto,
+            ]
+              .filter(Boolean)
+              .join('. ')}
+            etiqueta={c.completo ? 'Completo' : `${c.tiene} de ${c.total} piezas`}
+            apagada={!c.completo}
+            a={`/mecanicas/objetos?set=${encodeURIComponent(c.nombre)}`}
+          />
+        ))}
         {conjuntos.map((c, i) => (
           <FilaDeFit
             key={c.nombre}

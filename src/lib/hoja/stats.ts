@@ -1,4 +1,6 @@
+import { deConjuntos } from './conjuntos.ts'
 import { SIGLAS, type Hoja, type Objeto, type Partes, type Sigla } from './tipos.ts'
+type ConStats = Pick<Hoja, 'stats' | 'objetos' | 'conjuntos'>
 const VACIA: Partes = { base: 0, nivel: 0, evo: 0, bonos: 0 }
 /** En estas, 1 punto de estadística cuesta 10 */
 const DE_DIEZ: Sigla[] = ['LCK', 'CHR', 'SAB']
@@ -14,7 +16,7 @@ export function delEquipo(objetos: Objeto[], clave: string) {
   )
 }
 /** Cada número de la tabla de Básico, en edición */
-export function partesDe(h: Pick<Hoja, 'stats' | 'objetos'>, s: Sigla) {
+export function partesDe(h: ConStats, s: Sigla) {
   const p = { ...VACIA, ...h.stats[s] }
   const cuentan = h.objetos.filter((o) => !o.bonos.noSuma)
   const esArma = (o: Objeto) => ARMAS.includes(o.puesto ?? '')
@@ -22,17 +24,15 @@ export function partesDe(h: Pick<Hoja, 'stats' | 'objetos'>, s: Sigla) {
     ...p,
     de20: p.de20 ?? 0,
     factor: p.factor ?? 1,
-    equipo: delEquipo(
-      cuentan.filter((o) => !esArma(o)),
-      s,
-    ),
+    equipo:
+      delEquipo(
+        cuentan.filter((o) => !esArma(o)),
+        s,
+      ) + deConjuntos(h, s),
     armas: delEquipo(cuentan.filter(esArma), s),
   }
 }
-export function total(
-  h: Pick<Hoja, 'stats' | 'objetos' | 'ajustes'>,
-  s: Sigla,
-): number {
+export function total(h: ConStats & Pick<Hoja, 'ajustes'>, s: Sigla): number {
   if (h.ajustes.ataque === 'sigue') {
     if (s === 'ATK') return total(h, 'STR')
     if (s === 'MATK') return total(h, 'INT')
@@ -42,14 +42,17 @@ export function total(
   const todo = p.base + nivel + p.evo + p.bonos + p.equipo + p.armas + p.de20 / 20
   return todo * p.factor
 }
+/** Lo que dan las piezas puestas y los sets completos */
+const deLoPuesto = (h: Pick<Hoja, 'objetos' | 'conjuntos'>, clave: string) =>
+  delEquipo(h.objetos, clave) + deConjuntos(h, clave)
 /** DEF, MDEF, ASPD… Lo que tiene la hoja más lo que da el equipo */
-export function secundarias({ ajustes, objetos }: Hoja) {
+export function secundarias(h: Hoja) {
   return {
-    DEF: delEquipo(objetos, 'DEF'),
-    MDEF: delEquipo(objetos, 'MDEF'),
-    ASPD: (ajustes.aspd ?? 0) + delEquipo(objetos, 'ASPD'),
-    Movimiento: (ajustes.movimiento ?? 0) + delEquipo(objetos, 'MOV'),
-    Crítico: ajustes.critico ?? 0,
+    DEF: deLoPuesto(h, 'DEF'),
+    MDEF: deLoPuesto(h, 'MDEF'),
+    ASPD: (h.ajustes.aspd ?? 0) + deLoPuesto(h, 'ASPD'),
+    Movimiento: (h.ajustes.movimiento ?? 0) + deLoPuesto(h, 'MOV'),
+    Crítico: h.ajustes.critico ?? 0,
   }
 }
 /** Cuántos puntos cuesta subir 1 */
@@ -64,17 +67,16 @@ export function puntosDeNivel(stats: Hoja['stats'], s: Sigla) {
 export function fitsGanados(antes: Hoja['stats'], despues: Hoja['stats']) {
   const centenas = (stats: Hoja['stats'], s: Sigla) =>
     Math.floor(puntosDeNivel(stats, s) / 100)
-
   return SIGLAS.flatMap((s) =>
     Array<Sigla>(Math.max(0, centenas(despues, s) - centenas(antes, s))).fill(s),
   )
 }
-
 /** Vida o SP cuando están llenos */
-export function maximo(h: Pick<Hoja, 'recursos' | 'objetos'>, que: 'vida' | 'sp') {
+type ConVida = Pick<Hoja, 'recursos' | 'objetos' | 'conjuntos'>
+export function maximo(h: ConVida, que: 'vida' | 'sp') {
   const r = h.recursos[que]
   if (!r) return 0
-  const equipo = delEquipo(h.objetos, que === 'vida' ? 'HP' : 'SP')
+  const equipo = deLoPuesto(h, que === 'vida' ? 'HP' : 'SP')
   return r.base + r.nivel + r.evo + r.extra + equipo
 }
 export function puntosRepartidos(stats: Hoja['stats']) {

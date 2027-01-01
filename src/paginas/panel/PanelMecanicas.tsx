@@ -8,6 +8,7 @@ import { TituloDePagina } from '../../marco/TituloDePagina.tsx'
 import { Cabecera } from '../../mecanicas/Cabecera.tsx'
 import { EditarDeWiki } from '../../panel/editores/EditarDeWiki.tsx'
 import { FilaDePagina } from '../../panel/FilaDePagina.tsx'
+import { TiposDelPanel } from '../../panel/TiposDelPanel.tsx'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Busqueda } from '../../piezas/Busqueda.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
@@ -146,6 +147,7 @@ export default function PanelMecanicas() {
             mas={mas}
           />
         </Columna>
+        <TiposDelPanel />
       </Columna>
       {eligiendo && <QueAnades elige={abre} cierra={() => setEligiendo(false)} />}
       {editando && <EditarDeWiki key={editando} cual={editando} cierra={cierra} />}
