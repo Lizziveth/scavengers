@@ -14,6 +14,7 @@ import {
   sumarExperiencia,
 } from '../../lib/hoja/niveles.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
+import { tramosDe } from '../../lib/hoja/constitucion.ts'
 import type { Hoja, Origen, Recurso } from '../../lib/hoja/tipos.ts'
 import { numero } from '../../lib/numeros.ts'
 import { supabase } from '../../lib/supabase.ts'
@@ -118,6 +119,8 @@ export function SubirDeNivel({ hoja, cierra }: { hoja: Hoja; cierra: () => void 
     const nueva = {
       ...conBonos,
       nivel: llega.nivel,
+      // Los puntos de CNS que ya tenía se quedan en el tramo en que los puso
+      ajustes: { ...conBonos.ajustes, constitucion: tramosDe(hoja) },
       recursos: {
         ...conBonos.recursos,
         xp: llega.xp,

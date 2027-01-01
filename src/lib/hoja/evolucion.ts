@@ -28,6 +28,8 @@ function suma(hoja: DeClase, bonos: Bonos, signo: 1 | -1): DeClase {
       ahora: Math.max(0, r.ahora + evo + base),
     }
   }
+  // Cada punto de Inteligencia es 1 de SP
+  const deINT = n('INT') * (hoja.stats.INT?.factor ?? 1)
   const stats = { ...hoja.stats }
   for (const s of SIGLAS) {
     if (!n(s)) continue
@@ -35,7 +37,12 @@ function suma(hoja: DeClase, bonos: Bonos, signo: 1 | -1): DeClase {
     stats[s] = { ...p, evo: p.evo + n(s) }
   }
   const { vida, sp } = hoja.recursos
-  const recursos = { ...hoja.recursos, vida: con(vida, 'HP'), sp: con(sp, 'SP') }
+  const suyo = con(sp, 'SP')
+  const recursos = {
+    ...hoja.recursos,
+    vida: con(vida, 'HP'),
+    sp: { ...suyo, ahora: Math.max(0, suyo.ahora + deINT) },
+  }
   return { ...hoja, stats, recursos }
 }
 

@@ -89,7 +89,9 @@ export function TablaDeStats({ hoja, bases, cambia }: Props) {
           )
         })}
         <p className="t-dato suave">
-          ATK y MATK no suben con puntos de nivel. {nota}
+          En LCK, CHR y SAB, subir 1 cuesta 10 puntos. En las demás, desde los 700
+          cuesta 20, y se ponen en De 20. ATK y MATK no suben con puntos de nivel.{' '}
+          {nota}
           {fit && (
             <>
               {': '}

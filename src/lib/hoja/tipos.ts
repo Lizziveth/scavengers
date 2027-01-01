@@ -1,5 +1,6 @@
 import type { Efecto, Escudo } from '../calculadora/tipos.ts'
 import type { TipoDeHabilidad } from '../tipos.ts'
+import type { Tramos } from './constitucion.ts'
 import type { Conjunto } from './conjuntos.ts'
 export const NOMBRES = {
   STR: 'Fuerza',
@@ -129,6 +130,10 @@ export type Ajustes = {
   /** El último dado de cada habilidad: { "Mina": { "3D20": 14 } } */
   tiradas?: Record<string, Record<string, number>>
   fitsLibres?: Sigla[]
+  /** En qué niveles se puso cada punto de CNS. De eso depende la Vida que da */
+  constitucion?: Tramos
+  /** La Vida de la CNS está escrita en extra, y no se calcula */
+  constitucionAMano?: boolean
   /** La única clase que da la base, la Vida y el SP de cada nivel y los bonos */
   principal?: string
   /** Lo que ha sumado solo cada clase, para poder restarlo */

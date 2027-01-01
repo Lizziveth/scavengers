@@ -3,13 +3,20 @@ import { useNavigate } from 'react-router'
 import { useAvisar } from '../lib/avisos.ts'
 import { conBorrador, junta, type Borrador } from '../lib/hoja/borrador.ts'
 import { useGuardarHoja } from '../lib/hoja/guardar.ts'
-import { fitsGanados } from '../lib/hoja/stats.ts'
+import {
+  puntosDeCNS,
+  reparte,
+  tramosDe,
+  type Tramos,
+} from '../lib/hoja/constitucion.ts'
+import { conDeStats, fitsGanados } from '../lib/hoja/stats.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'
 import { borrarImagen } from '../lib/imagen.ts'
 import { Columna } from '../piezas/Caja.tsx'
 import { SinGuardar } from '../piezas/SinGuardar.tsx'
 import { AjustesDeHoja } from './AjustesDeHoja.tsx'
 import { CabeceraEditable } from './CabeceraEditable.tsx'
+import { Constitucion } from './Constitucion.tsx'
 import { Fits } from './Fits.tsx'
 import { IdentidadEditable } from './IdentidadEditable.tsx'
 import { Origenes } from './Origenes.tsx'
@@ -25,9 +32,21 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
   const avisar = useAvisar()
   const navega = useNavigate()
   const h = conBorrador(hoja, borrador)
+  /** Los tramos de CNS antes de tocar la tabla */
+  const [tramos, setTramos] = useState(() => tramosDe(hoja))
   const cambia = (cambios: Borrador) => {
     pendiente.current = true
     setBorrador((antes) => junta(hoja, antes, cambios))
+  }
+  function cambiaStats(stats: Hoja['stats']) {
+    const puntos = puntosDeCNS({ stats })
+    const cambiaCNS = puntos !== puntosDeCNS(h)
+    const constitucion = reparte(tramos, puntos, hoja.nivel)
+    cambia({ stats, ...(cambiaCNS && { ajustes: { constitucion } }) })
+  }
+  function coloca(constitucion: Tramos) {
+    setTramos(constitucion)
+    cambia({ ajustes: { constitucion } })
   }
   async function guarda() {
     if (!h.nombre.trim()) return
@@ -37,8 +56,8 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
     const bien = await guardar({
       ...borrador,
       stats: h.stats,
-      recursos: h.recursos,
-      ajustes: { ...h.ajustes, fitsLibres },
+      recursos: conDeStats(hoja, h),
+      ajustes: { ...h.ajustes, fitsLibres, constitucion: tramosDe(h) },
     })
     setGuardando(false)
     if (!bien) return
@@ -59,7 +78,7 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
         guardando={guardando}
       />
       <div className="margen">
-        <TablaDeStats hoja={h} bases={bases} cambia={(stats) => cambia({ stats })} />
+        <TablaDeStats hoja={h} bases={bases} cambia={cambiaStats} />
         <div className="cuerpo-basico">
           <Columna g={8}>
             <Fits
@@ -67,6 +86,7 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
               elige={(stat) => abre({ que: 'fit', stat })}
               cambia={(suyo) => abre({ que: 'cambia-fit', suyo })}
             />
+            <Constitucion hoja={h} cambia={cambia} coloca={coloca} />
             <AjustesDeHoja
               hoja={h}
               cambia={cambia}

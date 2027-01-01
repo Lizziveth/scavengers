@@ -1,6 +1,15 @@
 import { deConjuntos } from './conjuntos.ts'
-import { SIGLAS, type Hoja, type Objeto, type Partes, type Sigla } from './tipos.ts'
+import { vidaDeCNS } from './constitucion.ts'
+import {
+  SIGLAS,
+  type Hoja,
+  type Objeto,
+  type Partes,
+  type Recurso,
+  type Sigla,
+} from './tipos.ts'
 type ConStats = Pick<Hoja, 'stats' | 'objetos' | 'conjuntos'>
+const SIN_NADA: Recurso = { ahora: 0, base: 0, nivel: 0, evo: 0, extra: 0 }
 const VACIA: Partes = { base: 0, nivel: 0, evo: 0, bonos: 0 }
 /** En estas, 1 punto de estadística cuesta 10 */
 const DE_DIEZ: Sigla[] = ['LCK', 'CHR', 'SAB']
@@ -72,12 +81,26 @@ export function fitsGanados(antes: Hoja['stats'], despues: Hoja['stats']) {
   )
 }
 /** Vida o SP cuando están llenos */
-type ConVida = Pick<Hoja, 'recursos' | 'objetos' | 'conjuntos'>
+export type ConVida = ConStats & Pick<Hoja, 'recursos' | 'ajustes' | 'nivel'>
+/** La Constitución da Vida, y cada punto de Inteligencia, 1 de SP */
+export const deStats = (h: ConVida, que: 'vida' | 'sp') =>
+  que === 'vida' ? vidaDeCNS(h).total : total(h, 'INT')
 export function maximo(h: ConVida, que: 'vida' | 'sp') {
-  const r = h.recursos[que]
-  if (!r) return 0
+  const r = h.recursos[que] ?? SIN_NADA
   const equipo = deLoPuesto(h, que === 'vida' ? 'HP' : 'SP')
-  return r.base + r.nivel + r.evo + r.extra + equipo
+  return r.base + r.nivel + r.evo + r.extra + equipo + deStats(h, que)
+}
+/** Lo que sube o baja el máximo por las estadísticas, también en lo que queda */
+export function conDeStats(antes: Hoja, ahora: Hoja): Hoja['recursos'] {
+  const recursos = { ...ahora.recursos }
+  for (const que of ['vida', 'sp'] as const) {
+    const sube = deStats(ahora, que) - deStats(antes, que)
+    if (!sube) continue
+    const r = recursos[que] ?? SIN_NADA
+    const queda = Math.min(maximo(ahora, que), r.ahora + sube)
+    recursos[que] = { ...r, ahora: Math.max(0, queda) }
+  }
+  return recursos
 }
 export function puntosRepartidos(stats: Hoja['stats']) {
   return suma(Object.values(stats).map((p) => p.nivel + (p.de20 ?? 0)))
