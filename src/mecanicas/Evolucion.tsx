@@ -47,9 +47,9 @@ function camino({ clase, clases, ramas }: Props) {
   const final = clases.find((c) => c.id === godlike?.id)
   return { base, pasos: final && final !== clase ? [...pasos, final] : pasos }
 }
-function Peldano({ paso, actual }: { paso: OrigenEntero; actual: boolean }) {
+type PropsPeldano = { paso: OrigenEntero; actual: boolean; n: number }
+function Peldano({ paso, actual, n }: PropsPeldano) {
   const ponImagen = usePonImagen('origenes')
-  const n = escalon(paso.nivel)
   const nivel = n === 5 ? 'Godlike' : paso.nivel ? `Nivel ${paso.nivel}` : 'Base'
   return (
     <li
@@ -70,6 +70,15 @@ function Peldano({ paso, actual }: { paso: OrigenEntero; actual: boolean }) {
       </Link>
     </li>
   )
+}
+/** En qué escalón va cada uno. Nunca dos en el mismo: 90 tras 70 sube uno más */
+function escalones(pasos: OrigenEntero[]) {
+  let ultimo = -1
+  return pasos.map((p, i) => {
+    const suyo = p.expandida && p.nivel < GODLIKE ? i : escalon(p.nivel)
+    ultimo = suyo === 5 ? 5 : Math.min(4, Math.max(suyo, ultimo + 1))
+    return ultimo
+  })
 }
 function Requisitos({ clase, piden }: Pick<Props, 'clase' | 'piden'>) {
   const comunes = piden[clase.nivel] ?? []
@@ -134,6 +143,7 @@ function AlEvolucionar({ ficha }: { ficha: FichaDeOrigen }) {
 export function Evolucion(p: Props) {
   const { clase: c, piden } = p
   const { base, pasos } = camino(p)
+  const suben = escalones(pasos)
   const ultima = c.nivel >= GODLIKE
   return (
     <>
@@ -161,8 +171,8 @@ export function Evolucion(p: Props) {
           </Fila>
         </Columna>
         <ol className="camino">
-          {pasos.map((paso) => (
-            <Peldano key={paso.id} paso={paso} actual={paso.id === c.id} />
+          {pasos.map((paso, i) => (
+            <Peldano key={paso.id} paso={paso} actual={paso.id === c.id} n={suben[i]} />
           ))}
         </ol>
       </div>

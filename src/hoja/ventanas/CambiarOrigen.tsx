@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
 import { camino } from '../../lib/hoja/familias.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
-import type { Hoja } from '../../lib/hoja/tipos.ts'
+import { GODLIKE } from '../../lib/mecanicas/arbol.ts'
+import type { Hoja, Origen } from '../../lib/hoja/tipos.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Fila } from '../../piezas/Caja.tsx'
 import { Confirmar } from '../../piezas/Confirmar.tsx'
@@ -15,8 +16,18 @@ export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
   const { cambiaOrigen, quitaOrigen, contrarresta } = useAcciones(hoja)
   const { data: todos = [] } = useOrigenes()
   const [contra, setContra] = useState('')
-  const esAnti = camino(origen, todos).some((o) => o.slug === 'anti-class')
-  const clases = todos.filter((o) => o.tipo === 'clase' && o.slug !== 'anti-class')
+  const esDeAnti = (o: Origen) =>
+    camino(o, todos).some((paso) => paso.slug === 'anti-class')
+  const esAnti = esDeAnti(origen)
+  // Anti-clase llega a las clases base. Con cada evolución, a una más
+  const llega = camino(origen, todos).length
+  const clases = todos.filter(
+    (o) =>
+      o.tipo === 'clase' &&
+      o.nivel < GODLIKE &&
+      !esDeAnti(o) &&
+      camino(o, todos).length <= llega,
+  )
   const [nivel, setNivel] = useState(suyo.nivel)
   const [experiencia, setExperiencia] = useState(suyo.experiencia)
   const [quitando, setQuitando] = useState(false)

@@ -42,7 +42,7 @@ const columnaDe = (nivel: number) =>
     0,
     NIVELES.findLastIndex((n) => nivel >= n),
   )
-export function haceArbol(base: Rama, todas: Rama[]): Arbol {
+export function haceArbol(base: Rama & { expandida?: boolean }, todas: Rama[]): Arbol {
   const nodos: Nodo[] = []
   const troncos: Tronco[] = []
   let filas = 0
@@ -53,7 +53,9 @@ export function haceArbol(base: Rama, todas: Rama[]): Arbol {
   const godlike = suyas.find((r) => r.padre_id === base.id && r.nivel >= GODLIKE)
   // Cada una va al menos una columna después de su madre: 90 tras 70, y no encima
   function coloca(rama: Rama, desde = 0): Nodo {
-    const columna = Math.min(NIVELES.length - 1, Math.max(desde, columnaDe(rama.nivel)))
+    // Las de los jugadores tienen sus propios niveles: cuenta qué evolución es
+    const suya = base.expandida ? 0 : columnaDe(rama.nivel)
+    const columna = Math.min(NIVELES.length - 1, Math.max(desde, suya))
     const nodo: Nodo = {
       rama,
       columna,

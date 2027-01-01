@@ -68,6 +68,8 @@ type Props = {
 }
 export function Arbol({ arbol, elegida, piden, suyos }: Props) {
   const camino = caminoDe(elegida, arbol)
+  const ultima = Math.max(...arbol.nodos.map((n) => n.columna))
+  const columnas = suyos ? NIVELES.slice(0, ultima + 1) : NIVELES
   const encendidos = arbol.nodos.flatMap((n) =>
     n.bifurca && camino.has(n.rama.id)
       ? n.hijas
@@ -93,7 +95,7 @@ export function Arbol({ arbol, elegida, piden, suyos }: Props) {
   return (
     <div className={suyos ? 'arbol con-niveles' : 'arbol'}>
       <div className="columnas-del-arbol">
-        {NIVELES.map((nivel, i) => (
+        {columnas.map((nivel, i) => (
           <div key={nivel} style={{ width: parte(X[i + 1] - X[i]) }}>
             <span className="t-subtitulo laton">
               {suyos ? `${i + 1}.ª evolución` : `Nivel ${nivel}`}

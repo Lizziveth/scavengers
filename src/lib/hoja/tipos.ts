@@ -73,6 +73,8 @@ export type Origen = {
   nombre: string
   nombre_en: string | null
   padre_id: number | null
+  /** En el que se consigue. Las base, 0 */
+  nivel: number
 }
 export type Fit = {
   id: number
