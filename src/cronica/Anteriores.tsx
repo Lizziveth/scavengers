@@ -20,15 +20,13 @@ export function Anteriores({ entradas }: { entradas: Entrada[] }) {
           <li key={e.id}>
             <Rombo />
             <Columna g={4} alinea="flex-start" llena>
-              <span className="t-dato suave">
-                {e.version}, {fechaEnTitulo(e.fecha)}
-              </span>
+              <span className="t-dato suave">{fechaEnTitulo(e.fecha)}</span>
               <h3 className="t-subtitulo">{e.titulo}</h3>
               <span className="t-dato suave">{e.categoria ?? '[categoría]'}</span>
               <Link
                 className="accion"
-                to={`/cronica/${encodeURIComponent(e.version)}`}
-                aria-label={`Leer cambios completos de ${e.version}`}
+                to={`/cronica/${e.id}`}
+                aria-label={`Leer cambios completos de ${e.titulo}`}
               >
                 Leer cambios completos
               </Link>

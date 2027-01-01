@@ -11,14 +11,10 @@
   flex: none;
   width: 560px;
 }
-.version-fecha-y-categoria > :first-child {
-  flex: none;
-  width: 112px;
-}
-.version-fecha-y-categoria > :nth-child(2) {
+.fecha-y-categoria > :first-child {
   flex: 1;
 }
-.version-fecha-y-categoria > :last-child {
+.fecha-y-categoria > :last-child {
   flex: none;
   width: 184px;
 }
@@ -52,10 +48,10 @@
   }
 }
 @media (width < 768px) {
-  .version-fecha-y-categoria {
+  .fecha-y-categoria {
     flex-wrap: wrap;
   }
-  .version-fecha-y-categoria > :last-child {
+  .fecha-y-categoria > :last-child {
     width: 100%;
   }
 }

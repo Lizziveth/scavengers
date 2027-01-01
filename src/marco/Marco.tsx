@@ -18,7 +18,10 @@ export function Marco() {
         <Pie />
       </div>
       <Franja />
-      <ScrollRestoration />
+      {/* Una dirección escrita a mano empieza siempre arriba */}
+      <ScrollRestoration
+        getKey={({ key, pathname }) => (key === 'default' ? pathname : key)}
+      />
     </ProveedorDeAvisos>
   )
 }

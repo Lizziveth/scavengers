@@ -8,13 +8,13 @@
   z-index: -1;
   inset: calc(-1 * var(--alto-menu)) 0 0;
 }
-/* La versión se apoya en el borde de abajo y se sale un poco */
+/* La fecha se apoya en el borde de abajo y se sale un poco */
 .cabecera-de-entrada > .version {
   position: absolute;
-  top: 184px;
+  top: 216px;
   margin-left: -4px;
   font:
-    900 178px / 200px 'Cinzel Decorative',
+    900 112px / 128px 'Cinzel Decorative',
     serif;
   white-space: nowrap;
 }
@@ -66,8 +66,8 @@
     width: auto;
   }
   .cabecera-de-entrada > .version {
-    font-size: 128px;
-    line-height: 136px;
+    font-size: 96px;
+    line-height: 104px;
   }
   .cuerpo-de-entrada {
     gap: 56px;

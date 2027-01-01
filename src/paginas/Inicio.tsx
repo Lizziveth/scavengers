@@ -84,7 +84,7 @@ export default function Inicio() {
         {ultima && (
           <div className="entradas">
             <EntradaGrande entrada={ultima}>
-              <EnlaceRosa to={`/cronica/${encodeURIComponent(ultima.version)}`}>
+              <EnlaceRosa to={`/cronica/${ultima.id}`}>
                 Leer cambios completos
               </EnlaceRosa>
             </EntradaGrande>

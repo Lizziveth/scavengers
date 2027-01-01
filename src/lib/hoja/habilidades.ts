@@ -100,6 +100,8 @@ export function agrupar(
     const grupos = [...new Set(f.lista.map(nombre))]
       .filter(Boolean)
       .map((g) => ({ nombre: g, lista: f.lista.filter((h) => nombre(h) === g) }))
-    return { ...f, grupos }
+    // Un solo grupo que se llama como la clase no se repite debajo
+    const sobra = grupos.length === 1 && grupos[0].nombre === f.rotulo
+    return { ...f, grupos: sobra ? [] : grupos }
   })
 }

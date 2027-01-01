@@ -74,6 +74,10 @@
   .cabecera-grande .textos {
     width: calc(100% - 344px);
   }
+  /* Que el retrato no tape la pestaña Notas */
+  .cabecera-grande .en-arco {
+    top: 16px;
+  }
   .cabecera-grande .en-arco .retrato {
     width: 296px !important;
     height: auto !important;

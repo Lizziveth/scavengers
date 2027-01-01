@@ -41,7 +41,7 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
     pendiente.current = false
     const extra = ganados.length ? `. Fits libres nuevos: ${ganados.join(', ')}` : ''
     avisar({ tipo: 'bien', texto: `Hoja guardada${extra}` })
-    navega('.')
+    navega(`/personajes/${hoja.slug}`)
   }
   return (
     <>

@@ -18,20 +18,18 @@ import './EditarEntrada.css'
 const CATEGORIAS = ['Mecánicas', 'Objetos', 'Personajes', 'Historia', 'Web']
 const LINEA = { tipo: '+', texto: '' } as const
 const SECCION: Seccion = { nombre: '', cambios: [LINEA] }
-function empieza(e: Entrada | undefined, version: string) {
+function empieza(e?: Entrada) {
   const secciones = aSecciones(e?.cambios ?? [])
   return {
-    version: e?.version ?? version,
     titulo: e?.titulo ?? '',
     categoria: e?.categoria ?? '',
     fecha: e ? (e.fecha ?? '') : hoy(),
     secciones: secciones.length ? secciones : [SECCION],
   }
 }
-type Props = { entrada?: Entrada; siguiente: string }
-export function EditarEntrada({ entrada: e, siguiente }: Props) {
+export function EditarEntrada({ entrada: e }: { entrada?: Entrada }) {
   const { guarda } = useWiki('cronica')
-  const [d, setD] = useState(() => empieza(e, siguiente))
+  const [d, setD] = useState(() => empieza(e))
   const guardado = useRef(JSON.stringify(d))
   const [falta, setFalta] = useState(false)
   const [guardando, setGuardando] = useState(false)
@@ -42,33 +40,32 @@ export function EditarEntrada({ entrada: e, siguiente }: Props) {
       secciones: d.secciones.map((s, i) => (i === cual ? { ...s, ...cambios } : s)),
     })
   const datos = {
-    version: d.version.trim(),
     titulo: d.titulo.trim(),
     categoria: d.categoria || null,
     fecha: d.fecha || null,
     cambios: aCambios(d.secciones),
   }
   async function alGuardar(publicada: string | null, aviso: string) {
-    if (!datos.version || !datos.titulo) return setFalta(true)
+    if (!datos.titulo) return setFalta(true)
     setGuardando(true)
     const suya = { ...datos, publicada }
-    const fila = await guarda<Entrada>(e?.id ?? null, suya, datos.version, aviso)
+    const fila = await guarda<Entrada>(e?.id ?? null, suya, datos.titulo, aviso)
     setGuardando(false)
     if (!fila) return
     guardado.current = JSON.stringify(d)
     ir(`/panel?entrada=${fila.id}`, { replace: true, preventScrollReset: true })
   }
-  const borrador = () => alGuardar(null, `Borrador guardado: ${datos.version}`)
+  const borrador = () => alGuardar(null, `Borrador guardado: ${datos.titulo}`)
   const publica = () =>
     alGuardar(
       e?.publicada ?? new Date().toISOString(),
-      `${e?.publicada ? 'Guardado' : 'Publicado'}: ${datos.version}`,
+      `${e?.publicada ? 'Guardado' : 'Publicado'}: ${datos.titulo}`,
     )
   return (
     <>
       <SinGuardar hay={() => JSON.stringify(d) !== guardado.current} />
       <Cabecera alto={280}>
-        <TituloDePagina titulo={e ? `Editar ${e.version}` : 'Nueva entrada'}>
+        <TituloDePagina titulo={e ? 'Editar entrada' : 'Nueva entrada'}>
           <Fila g={16} className="guardar-entrada">
             {e && (
               <span className="t-dato suave">
@@ -87,13 +84,7 @@ export function EditarEntrada({ entrada: e, siguiente }: Props) {
       </Cabecera>
       <div className="margen escribir-entrada">
         <Columna g={24} className="formulario">
-          <Fila g={16} alinea="flex-start" className="version-fecha-y-categoria">
-            <CampoTexto
-              etiqueta="Versión"
-              value={d.version}
-              error={falta && !datos.version ? 'Falta' : undefined}
-              onChange={(ev) => cambia({ version: ev.target.value })}
-            />
+          <Fila g={16} alinea="flex-start" className="fecha-y-categoria">
             <CampoTexto
               etiqueta="Fecha"
               type="date"

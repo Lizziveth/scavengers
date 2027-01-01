@@ -47,7 +47,9 @@ export function TusModificadores({ c, modo, crea, abre, verTodos }: Props) {
       {lista('Fijados', fijados)}
       {mods.length > 0 ? (
         <Accion style={{ alignSelf: 'flex-start' }} onClick={verTodos}>
-          Ver los {mods.length} modificadores
+          {mods.length === 1
+            ? 'Ver el modificador'
+            : `Ver los ${mods.length} modificadores`}
         </Accion>
       ) : (
         <p className="suave">

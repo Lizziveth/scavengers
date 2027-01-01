@@ -13,6 +13,9 @@ export const fechaLarga = (dia: string | null) =>
 /** La de la Crónica: 13 de diciembre, 2026 */
 export const fechaEnTitulo = (dia: string | null) =>
   fechaLarga(dia).replace(/ de (\d{4})$/, ', $1')
+/** La que se lee en grande: 12 mar */
+export const diaYMes = (dia: string | null) =>
+  dia ? DIA.format(new Date(`${dia}T12:00`)) : '[fecha]'
 
 /** La de las listas: 12 mar 2026 */
 export const fechaCorta = (dia: string | null) =>

@@ -3,7 +3,7 @@ import { BloqueDeCambio, Signo } from '../cronica/Cambio.tsx'
 import { publicadas, useCronica } from '../lib/cronica/pedir.ts'
 import { aSecciones, cuantos } from '../lib/cronica/secciones.ts'
 import { CAMBIOS, type Entrada, type TipoDeCambio } from '../lib/cronica/tipos.ts'
-import { fechaEnTitulo } from '../lib/fecha.ts'
+import { diaYMes, fechaEnTitulo } from '../lib/fecha.ts'
 import { useQuien } from '../lib/quien.ts'
 import { Escenario } from '../marco/TituloDePagina.tsx'
 import { Columna, Fila } from '../piezas/Caja.tsx'
@@ -31,10 +31,10 @@ function Recuento({ entrada }: { entrada: Entrada }) {
   )
 }
 export default function EntradaDeCronica() {
-  const { version } = useParams()
+  const { id } = useParams()
   const { esGM } = useQuien()
   const { data, error, mutate } = useCronica()
-  const e = data?.find((x) => x.version === version)
+  const e = data?.find((x) => String(x.id) === id)
   if (data && !e) return <NoExiste />
   if (!e) {
     return (
@@ -52,12 +52,12 @@ export default function EntradaDeCronica() {
   const anterior = todas[todas.findIndex((x) => x.id === e.id) + 1]
   return (
     <>
-      <title>{`${e.version}, Crónica, Scavengers`}</title>
+      <title>{`${e.titulo}, Crónica, Scavengers`}</title>
       <header className="margen cabecera-de-entrada">
         <div className="fondo-escenario f-escenario" />
         <Vuelta a="/">Crónica</Vuelta>
         <p className="version" aria-hidden="true">
-          {e.version}
+          {diaYMes(e.fecha)}
         </p>
         <Columna g={16} alinea="flex-start" className="titulo-de-entrada">
           <h1 className="t-titulo">{e.titulo}</h1>
@@ -92,13 +92,11 @@ export default function EntradaDeCronica() {
             >
               <Columna>
                 <span className="t-dato suave">
-                  Entrada anterior, {anterior.version}
+                  Entrada anterior, {fechaEnTitulo(anterior.fecha)}
                 </span>
                 <b className="t-subtitulo">{anterior.titulo}</b>
               </Columna>
-              <EnlaceRosa to={`/cronica/${encodeURIComponent(anterior.version)}`}>
-                Leer {anterior.version}
-              </EnlaceRosa>
+              <EnlaceRosa to={`/cronica/${anterior.id}`}>Leer la anterior</EnlaceRosa>
             </Fila>
           )}
         </Columna>

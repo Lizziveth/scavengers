@@ -8,6 +8,7 @@ import { TituloDePagina } from '../../marco/TituloDePagina.tsx'
 import { Cabecera } from '../../mecanicas/Cabecera.tsx'
 import { EditarDeWiki } from '../../panel/editores/EditarDeWiki.tsx'
 import { FilaDePagina } from '../../panel/FilaDePagina.tsx'
+import { PegarDeExcel } from '../../panel/PegarDeExcel.tsx'
 import { TiposDelPanel } from '../../panel/TiposDelPanel.tsx'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Busqueda } from '../../piezas/Busqueda.tsx'
@@ -75,6 +76,7 @@ export default function PanelMecanicas() {
   const [editando, edita] = useNota('editar')
   const [buscado, busca] = useBuscado()
   const [eligiendo, setEligiendo] = useState(false)
+  const [pegando, setPegando] = useState(false)
   const { state } = useLocation()
   const ir = useNavigate()
   const palabras = sinTildes(buscado)
@@ -96,7 +98,12 @@ export default function PanelMecanicas() {
     <>
       <Cabecera alto={280}>
         <TituloDePagina titulo="Mecánicas">
-          <Fila g={16} alinea="flex-end" className="filtros-del-panel con-categoria">
+          <Fila
+            g={16}
+            alinea="flex-end"
+            className="filtros-del-panel con-categoria"
+            style={{ flexWrap: 'wrap' }}
+          >
             <Selector
               etiqueta="Categoría"
               vacio="Todas"
@@ -104,6 +111,7 @@ export default function PanelMecanicas() {
               value={categoria}
               onChange={(e) => eligeCategoria(e.target.value)}
             />
+            <Boton onClick={() => setPegando(true)}>Pegar desde Excel</Boton>
             <Boton
               tipo="primario"
               onClick={() => (suya ? abre(`nueva-${suya[0]}`) : setEligiendo(true))}
@@ -150,6 +158,7 @@ export default function PanelMecanicas() {
         <TiposDelPanel />
       </Columna>
       {eligiendo && <QueAnades elige={abre} cierra={() => setEligiendo(false)} />}
+      {pegando && <PegarDeExcel cierra={() => setPegando(false)} />}
       {editando && <EditarDeWiki key={editando} cual={editando} cierra={cierra} />}
     </>
   )

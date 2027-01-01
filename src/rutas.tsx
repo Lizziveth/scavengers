@@ -57,7 +57,7 @@ const panel = [
 ]
 const paginas = [
   { index: true, element: <Inicio /> },
-  { path: 'cronica/:version', ...de(() => import('./paginas/EntradaDeCronica.tsx')) },
+  { path: 'cronica/:id', ...de(() => import('./paginas/EntradaDeCronica.tsx')) },
   { path: 'personajes', ...de(() => import('./paginas/Personajes.tsx')) },
   {
     path: 'personajes/:slug',
