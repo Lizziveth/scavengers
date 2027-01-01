@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useTipos } from '../../lib/calculadora/nuevosTipos.ts'
+import { aEfecto, aFormulario } from '../../lib/calculadora/formulario.ts'
 import { ETIQUETAS } from '../../lib/calculadora/tipos.ts'
+import { useAvisar } from '../../lib/avisos.ts'
 import { leeDe } from '../../lib/campos.ts'
 import { probar } from '../../lib/formulas/probar.ts'
 import { useClasesYRazas } from '../../lib/mecanicas/pedir.ts'
@@ -14,6 +16,7 @@ import { Filtro } from '../../piezas/Filtro.tsx'
 import { Interruptor } from '../../piezas/Interruptor.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { VentanaDeWiki } from '../../piezas/VentanaDeWiki.tsx'
+import { Efectos } from './Efectos.tsx'
 type Props = { cosa?: HabilidadDeWiki; cierra: () => void }
 export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
   useTipos()
@@ -24,12 +27,21 @@ export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
   const [critico, setCritico] = useState(cosa?.critico ?? false)
   const [pendiente, setPendiente] = useState(cosa?.formula_estado === 'pendiente')
   const [etiquetas, setEtiquetas] = useState(cosa?.etiquetas ?? [])
+  const avisar = useAvisar()
+  const [formas, setFormas] = useState(() => cosa?.efectos?.map(aFormulario) ?? [])
+  const [tocados, setTocados] = useState(false)
+  const [falta, setFalta] = useState(false)
   const [oculta, setOculta] = useState(cosa?.oculta ?? false)
   const prueba = formula.trim() ? probar(formula) : null
   async function alGuardar(campos: FormData) {
     if (prueba && !prueba.bien) return
     const { texto, oNada, numero } = leeDe(campos)
     const nombre = texto('nombre')
+    const efectos = formas.map((f) => aEfecto(f, nombre))
+    if (efectos.includes(null)) {
+      avisar({ tipo: 'mal', texto: 'Hay un efecto sin terminar' })
+      return setFalta(true)
+    }
     const sin = pendiente ? 'pendiente' : 'no_lleva'
     const datos = {
       nombre,
@@ -45,6 +57,8 @@ export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
       datos: aParejas(texto('datos')),
       etiquetas,
       oculta,
+      // Sin tocar, se queda tal como estaba
+      ...(tocados && { efectos }),
     }
     if (await guarda(cosa?.id ?? null, datos, nombre)) cierra()
   }
@@ -156,6 +170,16 @@ export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
           })}
         </Fila>
       </Columna>
+      <h3 className="t-boton">Lo que hace al encenderla en Modificadores</h3>
+      <Efectos
+        evoluciona
+        efectos={formas}
+        falta={falta}
+        cambia={(nuevas) => {
+          setTocados(true)
+          setFormas(nuevas)
+        }}
+      />
     </VentanaDeWiki>
   )
 }

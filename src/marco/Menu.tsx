@@ -18,7 +18,7 @@ const ENLACES = [
   ['/mecanicas', 'Mecánicas'],
 ]
 export function Menu() {
-  const { perfil } = useQuien()
+  const { perfil, estado } = useQuien()
   const { pathname } = useLocation()
   const [abierta, setAbierta] = useState(false)
   const [desplegado, setDesplegado] = useState(false)
@@ -65,8 +65,15 @@ export function Menu() {
       <Fila g={16}>
         <Buscador />
         <ColorDeLaPagina />
-        <Boton bajo aria-haspopup="dialog" onClick={() => setAbierta(true)}>
-          {pathname.startsWith('/panel') ? 'Panel GM' : 'Acceso'}
+        <Boton
+          bajo
+          aria-haspopup="dialog"
+          title={perfil ? `Tu cuenta, ${perfil.nombre}` : undefined}
+          onClick={() => setAbierta(true)}
+        >
+          <span className="quien-entro">
+            {perfil?.nombre || (estado === 'cargando' ? '…' : 'Acceso')}
+          </span>
         </Boton>
       </Fila>
       {abierta && !perfil && <Acceso cierra={cierra} />}

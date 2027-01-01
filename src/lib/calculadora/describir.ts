@@ -15,6 +15,8 @@ const NOMBRES: Record<string, string> = {
   retirada: 'a la retirada de dado',
   HPMAX: 'de Vida máxima',
   SPMAX: 'de SP máximo',
+  vida_ronda: 'de Vida por ronda',
+  sp_ronda: 'de SP por ronda',
   MOV: 'de movimiento',
   escudo: 'de escudo',
   reduccion: 'de daño recibido',
@@ -84,5 +86,6 @@ export function claseDe(m: Modificador) {
       ),
     ),
     stats: que.some((q) => stats.includes(q)),
+    rondas: que.some((q) => q === 'vida_ronda' || q === 'sp_ronda'),
   }
 }

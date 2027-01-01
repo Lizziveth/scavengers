@@ -23,9 +23,16 @@ type Props = {
   cambia: (efectos: Formulario[]) => void
   /** Ya se ha intentado guardar: se marca lo que falta */
   falta: boolean
+  /** Las habilidades pueden cambiar con la primera evolución de su clase */
+  evoluciona?: boolean
 }
+const CUANDO = [
+  ['', 'Siempre'],
+  ['base', 'Antes de la primera evolución'],
+  ['evolucion', 'Desde la primera evolución'],
+] as const
 /** Lo que cambia un fit en la calculadora de quien lo tiene */
-export function Efectos({ efectos, cambia, falta }: Props) {
+export function Efectos({ efectos, cambia, falta, evoluciona }: Props) {
   useTipos()
   const pon = (cual: number, cambios: Partial<Formulario>) =>
     cambia(
@@ -101,6 +108,14 @@ export function Efectos({ efectos, cambia, falta }: Props) {
                 opciones={Object.entries(DANOS)}
                 value={f.de}
                 onChange={(e) => pon(i, { de: e.target.value })}
+              />
+            )}
+            {evoluciona && (
+              <Selector
+                etiqueta="Cuándo"
+                opciones={CUANDO}
+                value={f.cuando}
+                onChange={(e) => pon(i, { cuando: e.target.value })}
               />
             )}
             <Accion

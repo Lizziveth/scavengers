@@ -1,3 +1,4 @@
+import type { Efecto } from '../calculadora/tipos.ts'
 import type { DatoSuelto } from '../hoja/habilidades.ts'
 import type { Bonos, Fit, Origen } from '../hoja/tipos.ts'
 import type { TipoDeHabilidad } from '../tipos.ts'
@@ -42,6 +43,8 @@ export type HabilidadDeWiki = {
   critico: boolean
   datos: DatoSuelto[]
   etiquetas: string[]
+  /** Lo que hace en la calculadora al encenderla en Modificadores */
+  efectos?: Efecto[]
   creada_en: number | null
   oculta: boolean
 }

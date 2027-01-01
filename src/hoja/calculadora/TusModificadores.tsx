@@ -17,12 +17,16 @@ export function TusModificadores({ c, modo, crea, abre, verTodos }: Props) {
   const defiende = (m: Modificador) => claseDe(m).defensa
   /** Los que tocan ataque y defensa cuentan en los dos cuando están encendidos */
   const suyo = (m: Modificador) => {
-    const { dano, stats } = claseDe(m)
+    const { dano, stats, rondas } = claseDe(m)
+    if (rondas) return true
     return modo === 'defensa' ? defiende(m) : dano || stats || !defiende(m)
   }
   const encendidos = mods.filter((m) => activo(m) && disponible(m, hoja) && suyo(m))
   const fijados = mods.filter(
-    (m) => m.fijado && !encendidos.includes(m) && defiende(m) === (modo === 'defensa'),
+    (m) =>
+      m.fijado &&
+      !encendidos.includes(m) &&
+      (claseDe(m).rondas || defiende(m) === (modo === 'defensa')),
   )
   const lista = (titulo: string, suyos: Modificador[]) =>
     suyos.length > 0 && (

@@ -25,7 +25,8 @@ export function FilaDeModificador({ c, m, abre, entero }: Props) {
       texto={falta ? `${texto}. Necesita ${objeto?.nombre ?? 'su objeto'}` : texto}
       encendida={activo(m) && !falta}
       propia={m.propio}
-      abre={abre}
+      // Lo que hace una habilidad se cambia en Mecánicas
+      abre={m.habilidad_id ? undefined : abre}
       cambia={(encendido) => cambia(m, { encendido })}
       apagado={falta}
     >

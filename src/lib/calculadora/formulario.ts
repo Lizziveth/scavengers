@@ -31,6 +31,8 @@ export const QUE_CAMBIA: [Que, string][] = [
   ...SIGLAS.map((s) => [s, `${s}, ${NOMBRES[s].toLowerCase()}`] as [Que, string]),
   ['ASPD', 'ASPD'],
   ['MOV', 'Movimiento'],
+  ['vida_ronda', 'Vida que recupero cada ronda'],
+  ['sp_ronda', 'SP que recupero cada ronda'],
   ['HPMAX', 'Vida máxima'],
   ['SPMAX', 'SP máximo'],
   ['DEF', 'DEF'],

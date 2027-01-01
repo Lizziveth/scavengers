@@ -25,6 +25,9 @@ export type Que =
   | 'dano_critico'
   | 'tirada'
   | 'retirada'
+  // Lo que se recupera solo al pasar de ronda
+  | 'vida_ronda'
+  | 'sp_ronda'
   // Los usa Defensa
   | 'reduccion'
   | 'escudo'
@@ -46,7 +49,8 @@ export type Efecto = {
   unidad?: '%'
   paso?: Paso
   ambito?: Ambito
-  /** impar, par o el nombre de una opción */
+  /** impar, par, el nombre de una opción, o base y evolucion: antes y después de la
+   * primera evolución de la clase */
   cuando?: string
   nombre?: string
   /** De qué protege: fisica, magica… */
@@ -68,6 +72,8 @@ export type Modificador = {
   fijado: boolean
   orden: number
   objeto_id: number | null
+  /** La habilidad de Mecánicas de la que sale */
+  habilidad_id?: number | null
   efectos: Efecto[]
 }
 /** Los tres que se gastan antes que la Vida, en este orden */

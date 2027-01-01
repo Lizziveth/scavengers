@@ -52,6 +52,18 @@
 .abre-menu {
   display: none;
 }
+/* Un nombre muy largo se corta en vez de empujar el buscador */
+.quien-entro {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (width < 768px) {
+  .quien-entro {
+    max-width: 88px;
+  }
+}
 @media (width < 1280px) {
   .menu {
     gap: 40px;

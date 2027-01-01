@@ -14,6 +14,7 @@ type Comun = {
 /** Una fila de personaje_habilidades, con la de Mecánicas dentro */
 export type FilaDeHoja = {
   id: number
+  habilidad_id: number | null
   personaje_id: number
   origen_id: number | null
   grupo: string | null

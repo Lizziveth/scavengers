@@ -57,10 +57,33 @@ export function useCambios(hoja: Hoja, mods: Modificador[]) {
       pon(mods.map((x) => (x.id === m.id ? { ...x, ...todos } : x)))
       return guarda(() => supabase.from('modificadores').update(todos).eq('id', m.id))
     },
-    pasaRonda(nueva: number) {
+    /** gana: la Vida y el SP que se recuperan solos con las rondas */
+    async pasaRonda(
+      nueva: number,
+      gana?: { recursos: Hoja['recursos']; texto: string } | null,
+    ) {
+      const ajustes = { ...hoja.ajustes, ronda: nueva }
+      const salva = (recursos: Hoja['recursos']) =>
+        guarda(() => supabase.from('personajes').update({ recursos }).eq('id', hoja.id))
       pon(trasLaRonda(mods, nueva - (hoja.ajustes.ronda ?? 1)))
-      ponHoja({ ronda: nueva })
-      return guarda(() => supabase.rpc('pasar_ronda', { hoja: hoja.id, nueva }))
+      const recursos = gana?.recursos ?? hoja.recursos
+      mutate(deHoja, { ...hoja, ajustes, recursos }, { revalidate: false })
+      const bien = await guarda(() =>
+        supabase.rpc('pasar_ronda', { hoja: hoja.id, nueva }),
+      )
+      if (!bien || !gana || !(await salva(recursos))) return
+      avisar({
+        tipo: 'bien',
+        clave: 'gasto',
+        texto: `Ronda ${nueva}. ${gana.texto}`,
+        accion: 'Deshacer',
+        alPulsar: () => {
+          mutate(deHoja, (h?: Hoja) => h && { ...h, recursos: hoja.recursos }, {
+            revalidate: false,
+          })
+          salva(hoja.recursos)
+        },
+      })
     },
     ajusta(cambios: Partial<Ajustes>) {
       const ajustes = ponHoja(cambios)

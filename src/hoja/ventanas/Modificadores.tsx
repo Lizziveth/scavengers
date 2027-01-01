@@ -16,6 +16,7 @@ const FILTROS = {
   dano: 'Daño',
   defensa: 'Defensa',
   stats: 'Stats y tiradas',
+  rondas: 'Por ronda',
   propios: 'Propios',
 }
 type Filtro = keyof typeof FILTROS

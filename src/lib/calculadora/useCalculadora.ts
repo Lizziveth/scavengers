@@ -8,6 +8,7 @@ import { useQuien } from '../quien.ts'
 import { enCombate } from './combate.ts'
 import { contar, type Cuenta } from './cuenta.ts'
 import { etiquetasDe, type EnSuSitio } from './etiquetas.ts'
+import { alPasar, segunEvolucion } from './rondas.ts'
 import { useCambios, useModificadores } from './pedir.ts'
 import type { Modificador } from './tipos.ts'
 export type Fila = EnSuSitio & {
@@ -45,13 +46,21 @@ function repartir(hoja: Hoja, origenes: Origen[], lista: Habilidad[]): Fila[] {
   return [...conSitio, ...propias].sort((a, b) => sitio(a) - sitio(b))
 }
 export function useCalculadora(hoja: Hoja) {
-  const { data: mods = NINGUNO, error: errorMods } = useModificadores(hoja.id)
+  const { data: crudos = NINGUNO, error: errorMods } = useModificadores(hoja.id)
   const { data: todas, error: errorHabilidades } = useHabilidades(hoja.id)
   const { data: origenes = VACIO } = useOrigenes()
   const [notas, setNotas] = useSearchParams()
   const puede = useQuien().puedeEditar(hoja.dueno)
-  const cambios = useCambios(hoja, mods)
+  const cambios = useCambios(hoja, crudos)
   const ronda = hoja.ajustes.ronda ?? 1
+  const mods = useMemo(
+    () =>
+      crudos.map((m) => {
+        const suya = todas?.find((h) => h.fila.habilidad_id === m.habilidad_id)
+        return m.habilidad_id ? segunEvolucion(m, hoja, origenes, suya?.origen_id) : m
+      }),
+    [crudos, hoja, origenes, todas],
+  )
   const filas = useMemo(() => {
     const suyas = (todas ?? []).filter((h) => h.donde !== 'hoja' && h.formula)
     return repartir(hoja, origenes, suyas)
@@ -73,6 +82,8 @@ export function useCalculadora(hoja: Hoja) {
     cargando: !todas && !errorHabilidades,
     error: errorHabilidades ?? errorMods,
     ...cambios,
+    pasaRonda: (nueva: number) =>
+      cambios.pasaRonda(nueva, alPasar(hoja, mods, ronda, nueva)),
     /** La cuenta de una habilidad, con sus últimos dados */
     cuenta: (x: Fila, enOtra = combate) => contar(x, enOtra, datosDe(x)),
     elige(x: Fila) {
