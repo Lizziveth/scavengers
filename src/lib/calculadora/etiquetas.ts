@@ -10,7 +10,8 @@ export function etiquetasDe(
 ): string[] {
   const elemento = h.etiquetas.find((e) => ELEMENTOS.includes(e))
   if (!elemento) return h.etiquetas
-  const afin = ajustes.afines?.includes(elemento) ?? true
+  // Sin elementos apuntados, no se sabe: cuentan todos
+  const afin = !ajustes.afines?.length || ajustes.afines.includes(elemento)
   const mas = [afin ? 'afin' : 'no_afin']
   if (h.etiquetas.includes('natura') && elemento !== ajustes.elementoAlto) {
     mas.push('otro_elemento')

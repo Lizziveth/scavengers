@@ -12,7 +12,6 @@ export const CORTOS = [
   ['rol', 'Rol en el equipo'],
 ] as const
 export const LARGOS = [
-  ['elementos', 'Elementos'],
   ['afiliacion', 'Afiliación'],
   ['rango', 'Rango'],
   ['religion', 'Religión'],

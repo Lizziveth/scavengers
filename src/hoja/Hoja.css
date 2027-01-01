@@ -2,7 +2,8 @@
 .cabecera-grande {
   position: relative;
   min-height: 656px;
-  padding-top: 48px;
+  /* La placa sube 64: que no tape la última barra si el nombre ocupa varias líneas */
+  padding-block: 48px 96px;
 }
 .cabecera-grande.corta {
   min-height: 568px;
@@ -33,7 +34,8 @@
 }
 .cabecera-grande .en-arco {
   position: absolute;
-  top: -32px;
+  /* Apoyado en la placa, aunque la cabecera crezca */
+  bottom: 56px;
   right: calc(max(min(80px, 5.56vw), (100% - 1280px) / 2) + 16px);
   z-index: 1;
 }
@@ -56,7 +58,13 @@
 .nombre-grande {
   padding-left: 8px;
   font: var(--t-nombre);
+  /* Una palabra muy larga encoge la letra en vez de partirse */
+  --cabe: max(20px, (100cqw - 8px) / var(--largo) / 0.72);
+  font-size: min(88px, var(--cabe));
   overflow-wrap: anywhere;
+}
+.de-quien {
+  container-type: inline-size;
 }
 .barras-dobles {
   display: flex;
@@ -77,6 +85,7 @@
   /* Que el retrato no tape la pestaña Notas */
   .cabecera-grande .en-arco {
     top: 16px;
+    bottom: auto;
   }
   .cabecera-grande .en-arco .retrato {
     width: 296px !important;
@@ -96,13 +105,11 @@
     flex: 0 1 184px;
     min-width: 0;
   }
-  /* La placa sube 64: que no tape la última barra */
-  .cabecera-grande,
-  .cabecera-grande.corta {
-    padding-bottom: 96px;
-  }
 }
 @media (width < 1024px) {
+  .nombre-grande {
+    font-size: min(56px, var(--cabe));
+  }
   .cabecera-grande .textos {
     width: calc(100% - 264px);
   }
@@ -168,6 +175,7 @@
   }
   .nombre-grande {
     padding: 0;
+    font-size: min(34px, var(--cabe));
   }
   .cabecera-compacta {
     gap: 16px;

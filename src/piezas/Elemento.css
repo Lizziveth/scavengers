@@ -1,0 +1,112 @@
+.elemento {
+  display: block;
+  flex: none;
+  object-fit: contain;
+}
+.elige-elementos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.elige-elementos > legend {
+  padding: 0 0 8px;
+  color: var(--texto-suave);
+  font: var(--t-dato);
+}
+.elige-elementos > label {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  background: var(--fondo-liso);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  box-shadow: var(--hundido-fino);
+  font: var(--t-dato);
+  cursor: pointer;
+}
+.elige-elementos > label:hover {
+  background: var(--hueco-hover);
+  border-color: var(--laton);
+}
+/* Apagada, la pieza está en su hueco; encendida, sale de él */
+.elige-elementos .elemento {
+  opacity: 0.8;
+  scale: 0.86;
+  transition:
+    opacity 160ms,
+    scale 160ms;
+}
+.elige-elementos > label:has(:checked) {
+  background: var(--seleccion);
+  border-color: var(--runa);
+  box-shadow: none;
+}
+.elige-elementos > label:has(:checked) .elemento {
+  opacity: 1;
+  scale: 1;
+}
+.elige-elementos > label:has(:focus-visible) {
+  box-shadow: var(--foco);
+}
+/* Cubre la pieza entera: se pulsa donde sea */
+.elige-elementos input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Los suyos, en la cabecera de la hoja */
+.sus-elementos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--texto);
+  font: var(--t-dato);
+}
+.sus-elementos > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+}
+button.sus-elementos {
+  cursor: pointer;
+}
+/* El hueco para el siguiente */
+.sus-elementos .hueco-de-elemento {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--fondo-liso);
+  border: 1px solid var(--laton-60);
+  border-radius: 50%;
+  box-shadow: var(--hundido-fino);
+  color: var(--runa);
+}
+button.sus-elementos:hover .hueco-de-elemento {
+  background: var(--hueco-hover);
+  border-color: var(--texto);
+}
+.cabecera-compacta .elemento {
+  margin-right: 4px;
+}

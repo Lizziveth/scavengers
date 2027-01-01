@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useGuardarHoja } from '../lib/hoja/guardar.ts'
 import { maximo } from '../lib/hoja/stats.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'
@@ -6,6 +7,7 @@ import { Columna, Fila } from '../piezas/Caja.tsx'
 import { Badge } from '../piezas/Etiqueta.tsx'
 import { EnlaceBoton } from '../piezas/Enlace.tsx'
 import { SubeImagen } from '../piezas/SubeImagen.tsx'
+import { Elementos } from './Elementos.tsx'
 import { Experiencia } from './Experiencia.tsx'
 import { Retrato } from './Retrato.tsx'
 export function Barras({ hoja }: { hoja: Hoja }) {
@@ -74,14 +76,18 @@ export function Nivel({ hoja, sube }: { hoja: Hoja; sube?: () => void }) {
     </button>
   )
 }
-export function CabeceraGrande({ hoja, sube }: { hoja: Hoja; sube?: () => void }) {
+type Props = { hoja: Hoja; sube?: () => void; elementos?: () => void }
+export function CabeceraGrande({ hoja, sube, elementos }: Props) {
   const guardar = useGuardarHoja(hoja)
+  const largo = Math.max(...hoja.nombre.split(/\s/).map((palabra) => palabra.length))
   return (
     <section className={`cabecera-grande margen ${hoja.imagen ? '' : 'corta'}`}>
       <div className="fondo-escenario f-escenario" />
       <div className="textos">
-        <Columna g={8}>
-          <h1 className="nombre-grande">{hoja.nombre}</h1>
+        <Columna g={8} className="de-quien">
+          <h1 className="nombre-grande" style={{ '--largo': largo } as CSSProperties}>
+            {hoja.nombre}
+          </h1>
           <p className={hoja.apodo ? 't-lore' : 't-lore suave'}>
             {hoja.apodo ?? '[apodo]'}
           </p>
@@ -93,6 +99,7 @@ export function CabeceraGrande({ hoja, sube }: { hoja: Hoja; sube?: () => void }
           </Fila>
           {sube && <EnlaceBoton to="?editar">Editar hoja</EnlaceBoton>}
         </Fila>
+        <Elementos hoja={hoja} abre={elementos} />
         <Barras hoja={hoja} />
       </div>
       <div className="en-arco">

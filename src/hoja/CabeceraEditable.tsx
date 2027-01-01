@@ -6,17 +6,20 @@ import { CampoTexto } from '../piezas/Campo.tsx'
 import { EnlaceBoton } from '../piezas/Enlace.tsx'
 import { Archivo, SubeImagen } from '../piezas/SubeImagen.tsx'
 import { Barras, Insignias, Nivel } from './CabeceraGrande.tsx'
+import { Elementos } from './Elementos.tsx'
 import { Retrato } from './Retrato.tsx'
 type Cambios = Partial<Pick<Hoja, 'nombre' | 'apodo' | 'imagen'>>
 type Props = {
   hoja: Hoja
   cambia: (cambios: Cambios) => void
   sube: () => void
+  elementos: () => void
   guarda: () => void
   guardando: boolean
 }
 const RETRATO = { width: 408, height: 544 }
-export function CabeceraEditable({ hoja, cambia, sube, guarda, guardando }: Props) {
+export function CabeceraEditable(p: Props) {
+  const { hoja, cambia, sube, elementos, guarda, guardando } = p
   const alSubir = (imagen: string) => cambia({ imagen })
   const { estado, elige } = useSubida(alSubir)
   return (
@@ -48,6 +51,7 @@ export function CabeceraEditable({ hoja, cambia, sube, guarda, guardando }: Prop
             Guardar hoja
           </Boton>
         </Fila>
+        <Elementos hoja={hoja} abre={elementos} />
         <Barras hoja={hoja} />
       </div>
       <div className="en-arco">

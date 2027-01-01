@@ -18,7 +18,7 @@ export const ELEMENTOS: Record<string, string> = {
   agua: 'Agua',
   viento: 'Viento',
   tierra: 'Tierra',
-  rayo: 'Rayo',
+  rayo: 'Electricidad',
   planta: 'Planta',
   luz: 'Luz',
   oscuridad: 'Oscuridad',

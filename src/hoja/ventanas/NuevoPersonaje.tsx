@@ -1,6 +1,7 @@
 import { useActionState, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useSWRConfig } from 'swr'
+import { comoAjustes, NATURALES } from '../../lib/hoja/elementos.ts'
 import { primeraClase } from '../../lib/hoja/evolucion.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
 import { useQuien } from '../../lib/quien.ts'
@@ -9,6 +10,7 @@ import { supabase } from '../../lib/supabase.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { CampoTexto } from '../../piezas/Campo.tsx'
+import { EligeElementos } from '../../piezas/Elemento.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { SubeImagen } from '../../piezas/SubeImagen.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
@@ -21,6 +23,7 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
   const [clase, setClase] = useState('')
   const [raza, setRaza] = useState('')
   const [contra, setContra] = useState('')
+  const [elementos, setElementos] = useState<string[]>([])
   const [imagen, setImagen] = useState<string | null>(null)
   const deTipo = (tipo: string) =>
     origenes
@@ -29,15 +32,29 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
       .map((o) => [String(o.id), o.nombre] as const)
   const suClase = origenes.find((o) => String(o.id) === clase)
   const esAnti = suClase?.slug === 'anti-class'
+  // El elementalista empieza con uno; los demás, con los que tengan
+  const conUno = suClase?.slug === 'elementalista'
+  const suyos = conUno ? elementos.slice(0, 1) : elementos
   const [error, crea, creando] = useActionState(async () => {
     const limpio = nombre.trim()
     if (!limpio) return 'Falta el nombre'
     const vacia = { stats: {}, recursos: {}, ajustes: {} }
     const numeros = suClase ? primeraClase(vacia, [suClase], 1) : vacia
+    const ajustes = {
+      ...numeros.ajustes,
+      ...(suyos.length && comoAjustes(suyos)),
+    }
     const r = await conSlugLibre(limpio, (slug) =>
       supabase
         .from('personajes')
-        .insert({ slug, nombre: limpio, imagen, dueno: perfil?.id, ...numeros })
+        .insert({
+          slug,
+          nombre: limpio,
+          imagen,
+          dueno: perfil?.id,
+          ...numeros,
+          ajustes,
+        })
         .select('id, slug')
         .single(),
     )
@@ -96,6 +113,13 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
             opciones={deTipo('raza')}
             value={raza}
             onChange={(e) => setRaza(e.target.value)}
+          />
+          <EligeElementos
+            titulo={conUno ? 'Elemento inicial' : 'Elementos, si maneja alguno'}
+            lista={NATURALES}
+            elegidos={suyos}
+            cambia={setElementos}
+            soloUno={conUno}
           />
           <p className="suave">El resto de la hoja se completa después.</p>
           <PieDeVentana>

@@ -26,7 +26,11 @@ function VistaDeBasico({ hoja, puede }: { hoja: Hoja; puede: boolean }) {
   return (
     <>
       <title>{`${hoja.nombre}, Scavengers`}</title>
-      <CabeceraGrande hoja={hoja} sube={sube} />
+      <CabeceraGrande
+        hoja={hoja}
+        sube={sube}
+        elementos={puede ? () => abre({ que: 'elementos' }) : undefined}
+      />
       <div className="margen">
         <Placa hoja={hoja} />
         <div className="cuerpo-basico">

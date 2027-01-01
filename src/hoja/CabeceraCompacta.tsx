@@ -1,9 +1,11 @@
 import { useEdicion } from '../lib/ancho.ts'
+import { elementosDe, nombreDeElemento } from '../lib/hoja/elementos.ts'
 import { useGuardarHoja } from '../lib/hoja/guardar.ts'
 import { maximo } from '../lib/hoja/stats.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'
 import { Barra } from '../piezas/Barra.tsx'
 import { Columna, Fila } from '../piezas/Caja.tsx'
+import { Elemento } from '../piezas/Elemento.tsx'
 import { EnlaceBoton } from '../piezas/Enlace.tsx'
 import { SubeImagen } from '../piezas/SubeImagen.tsx'
 import { Experiencia } from './Experiencia.tsx'
@@ -19,6 +21,7 @@ export function CabeceraCompacta({
   const { vida, sp, xp = 0 } = hoja.recursos
   const suyas = hoja.origenes.filter((o) => o.origen.tipo !== 'poder')
   const clases = suyas.map((o) => o.origen.nombre).join(', ') || '[clase], [raza]'
+  const elementos = elementosDe(hoja)
   const puede = useEdicion(hoja.dueno)
   const guardar = useGuardarHoja(hoja)
   return (
@@ -44,6 +47,13 @@ export function CabeceraCompacta({
           <p className="suave">
             {clases}, nivel {hoja.nivel}
           </p>
+          {elementos.length > 0 && (
+            <Fila style={{ flexWrap: 'wrap', paddingTop: 4 }}>
+              {elementos.map((e) => (
+                <Elemento key={e} clave={e} lado={24} alt={nombreDeElemento(e)} />
+              ))}
+            </Fila>
+          )}
         </Columna>
       </Fila>
       <div className="medida" style={{ width: 248 }}>

@@ -78,6 +78,9 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
         hoja={h}
         cambia={cambia}
         sube={() => abre({ que: 'nivel' })}
+        elementos={() =>
+          abre({ que: 'elementos', h, apunta: (ajustes) => cambia({ ajustes }) })
+        }
         guarda={guarda}
         guardando={guardando}
       />
