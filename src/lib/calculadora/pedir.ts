@@ -17,9 +17,13 @@ export function useModificadores(personaje: number) {
     return data
   })
 }
-/** Descuenta las rondas que quedan. Hace lo mismo que la base de datos */
+/** Descuenta las rondas que quedan y suma las que llevan encendidos. Hace lo mismo que la base de datos */
 export function trasLaRonda(mods: Modificador[], pasan: number): Modificador[] {
-  return mods.map((m) => {
+  return mods.map((antes) => {
+    // Aim: una ronda más cargando
+    const sube = antes.valor > 0 && antes.efectos.some((e) => e.cuando === 'ronda')
+    const valor = Math.max(1, Math.min(99, antes.valor + pasan))
+    const m = sube ? { ...antes, valor } : antes
     if (!m.encendido || !m.rondas) return m
     const quedan = Math.min(m.rondas, (m.quedan ?? m.rondas) - pasan)
     return quedan > 0 ? { ...m, quedan } : { ...m, encendido: false, quedan: m.rondas }

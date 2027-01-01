@@ -120,7 +120,6 @@ export type Ajustes = {
   aspd?: number
   movimiento?: number
   critico?: number
-  multiplicadorDeDado?: number
   ronda?: number
   /** Los elementos a los que es afín y el que tiene más alto */
   afines?: string[]

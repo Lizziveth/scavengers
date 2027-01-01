@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useSWRConfig } from 'swr'
 import { useAvisar } from '../lib/avisos.ts'
+import { porDadoDe, useTramosDeDado } from '../lib/calculadora/dadosPorNivel.ts'
 import { calcular } from '../lib/formulas/calcular.ts'
 import { comoSePide, conMayuscula, esDado, probar } from '../lib/formulas/probar.ts'
 import { usePersonajes } from '../lib/hoja/lista.ts'
@@ -19,6 +20,7 @@ import { Selector } from '../piezas/Selector.tsx'
 export function EditarFormula({ h, cierra }: { h: Pendiente; cierra: () => void }) {
   const { mutate } = useSWRConfig()
   const avisar = useAvisar()
+  useTramosDeDado()
   const { data: personajes = [] } = usePersonajes()
   const conDatos = personajes.filter((p) => Object.keys(p.stats).length)
   const [slug, setSlug] = useState('katherine')
@@ -33,7 +35,7 @@ export function EditarFormula({ h, cierra }: { h: Pendiente; cierra: () => void 
   if (prueba?.bien && hoja) {
     const escritos = Object.fromEntries(pide.map((x) => [x, valor(x)]))
     try {
-      const porDado = hoja.ajustes.multiplicadorDeDado ?? 1
+      const porDado = porDadoDe(hoja.nivel)
       const todos = { ...valoresDe(hoja), ...escritos }
       resultado = numero(calcular(prueba.arbol, todos, porDado))
     } catch (error) {

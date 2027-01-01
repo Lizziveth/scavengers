@@ -12,6 +12,8 @@ export type Conjunto = {
   cartas: string[]
   /** Cuántos objetos de Mecánicas son suyos */
   piezas: number
+  /** Cuántas hay que llevar para que cuente. null: todas */
+  pide?: number | null
   oculta: boolean
 }
 export async function pedirConjuntos() {
@@ -21,7 +23,7 @@ export async function pedirConjuntos() {
 }
 export const useConjuntos = () => useSWR('conjuntos', pedirConjuntos)
 type ConEquipo = Pick<Hoja, 'objetos' | 'conjuntos'>
-/** Los sets de los que lleva algo puesto. Completo: lleva todas sus piezas */
+/** Los sets de los que lleva algo puesto. Completo: lleva las piezas que pide */
 export function susConjuntos({ objetos, conjuntos }: ConEquipo) {
   const puestos = objetos.filter((o) => o.equipado)
   return conjuntos.flatMap((c) => {
@@ -32,8 +34,8 @@ export function susConjuntos({ objetos, conjuntos }: ConEquipo) {
       puestos.some((o) => o.cartas.some((carta) => carta?.nombre === nombre)),
     ).length
     const tiene = piezas + cartas
-    const total = c.piezas + c.cartas.length
-    return tiene ? [{ ...c, tiene, total, completo: tiene === total }] : []
+    const total = c.pide ?? c.piezas + c.cartas.length
+    return tiene ? [{ ...c, tiene, total, completo: tiene >= total }] : []
   })
 }
 /** Lo que suman a STR, HP, DEF… los sets completos */

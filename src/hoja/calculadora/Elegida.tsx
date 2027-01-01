@@ -48,21 +48,29 @@ export function Elegida({ c, x }: { c: Calculadora; x: Una }) {
       </div>
     )
   }
-  const { pide, datos, pasos, normal, critico, aparte } = cuenta
+  const { datos, pasos, normal, critico, aparte } = cuenta
   const cura = h.tipo === 'cura'
-  const conTirada = pide.filter((d) => tiradaDe(d, h.datos))
+  const pide = [
+    ...cuenta.pide.map((clave) => {
+      const tirada = tiradaDe(clave, h.datos)
+      const corto = !tirada || tirada === clave
+      return { clave, tirada, nombre: corto ? clave : `${clave}, ${tirada}` }
+    }),
+    ...cuenta.deMods.map((d) => ({ clave: d.clave, tirada: d.dado, nombre: d.clave })),
+  ]
+  const conTirada = pide.filter((d) => d.tirada)
   const tope = Math.max(...pasos.map((p) => p.queda), 1)
   const detalle = (p: PasoDeCuenta) =>
     p.detalle || escribir(cuenta.arbol, datos, c.combate.porDado)
   function tiraTodo() {
-    const nuevos = conTirada.map((d) => [d, tirar(tiradaDe(d, h.datos)!) ?? 0])
+    const nuevos = conTirada.map((d) => [d.clave, tirar(d.tirada!) ?? 0])
     c.apunta(x, { ...datos, ...Object.fromEntries(nuevos) })
   }
   /** Un 11 en un 1D10 avisa, pero no se prohíbe: puede haber una regla que lo dé */
-  function fuera(d: string) {
-    if (!esDado(d)) return undefined
-    const [de, a] = limites(d)
-    return datos[d] < de || datos[d] > a ? `De ${de} a ${a}` : undefined
+  function fuera({ clave, tirada }: (typeof pide)[number]) {
+    if (!tirada || !esDado(tirada)) return undefined
+    const [de, a] = limites(tirada)
+    return datos[clave] < de || datos[clave] > a ? `De ${de} a ${a}` : undefined
   }
   return (
     <div className="cuenta-y-rombo">
@@ -82,15 +90,14 @@ export function Elegida({ c, x }: { c: Calculadora; x: Una }) {
         {pide.length > 0 && (
           <Fila g={16} alinea="flex-end" style={{ flexWrap: 'wrap' }}>
             {pide.map((d) => {
-              const tirada = tiradaDe(d, h.datos)
-              const corto = !tirada || tirada === d
+              const { clave, nombre } = d
               return (
-                <div key={d} style={{ width: corto ? 96 : 136 }}>
+                <div key={clave} style={{ width: nombre.length < 8 ? 96 : 136 }}>
                   <CampoNumero
-                    etiqueta={conMayuscula(corto ? d : `${d}, ${tirada}`)}
-                    valor={datos[d]}
+                    etiqueta={conMayuscula(nombre)}
+                    valor={datos[clave]}
                     error={fuera(d)}
-                    cambia={(n) => c.apunta(x, { ...datos, [d]: n }, false)}
+                    cambia={(n) => c.apunta(x, { ...datos, [clave]: n }, false)}
                     onBlur={() => c.apunta(x, datos)}
                   />
                 </div>

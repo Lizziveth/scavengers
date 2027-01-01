@@ -5,7 +5,8 @@ import { agrupar, type Habilidad } from '../hoja/habilidades.ts'
 import { useHabilidades, useOrigenes } from '../hoja/pedir.ts'
 import type { Hoja, Origen } from '../hoja/tipos.ts'
 import { useQuien } from '../quien.ts'
-import { enCombate } from './combate.ts'
+import { crece, enCombate } from './combate.ts'
+import { useTramosDeDado } from './dadosPorNivel.ts'
 import { contar, type Cuenta } from './cuenta.ts'
 import { etiquetasDe, type EnSuSitio } from './etiquetas.ts'
 import { alPasar, segunEvolucion } from './rondas.ts'
@@ -19,9 +20,14 @@ const NINGUNO: Modificador[] = []
 const VACIO: never[] = []
 function repartir(hoja: Hoja, origenes: Origen[], lista: Habilidad[]): Fila[] {
   const orden = hoja.ajustes.gruposDeCalculadora ?? []
+  const nombresDe = (id: number | null) => {
+    const o = origenes.find((x) => x.id === id)
+    return o ? [o.nombre, o.nombre_en ?? o.nombre] : []
+  }
   const fila = (h: Habilidad, grupo: string, origen: string, lugar: string): Fila => ({
     habilidad: h,
     etiquetas: etiquetasDe(h, hoja),
+    clases: nombresDe(h.origen_id),
     grupo,
     origen,
     lugar,
@@ -57,7 +63,12 @@ export function useCalculadora(hoja: Hoja) {
     () =>
       crudos.map((m) => {
         const suya = todas?.find((h) => h.fila.habilidad_id === m.habilidad_id)
-        return m.habilidad_id ? segunEvolucion(m, hoja, origenes, suya?.origen_id) : m
+        if (!m.habilidad_id) return m
+        const conSuNivel = segunEvolucion(m, hoja, origenes, suya?.origen_id)
+        // Lo que crece con las rondas o las cargas lleva contador
+        return m.efectos.some(crece)
+          ? { ...conSuNivel, control: 'contador' as const }
+          : conSuNivel
       }),
     [crudos, hoja, origenes, todas],
   )
@@ -65,7 +76,13 @@ export function useCalculadora(hoja: Hoja) {
     const suyas = (todas ?? []).filter((h) => h.donde !== 'hoja' && h.formula)
     return repartir(hoja, origenes, suyas)
   }, [hoja, origenes, todas])
-  const combate = useMemo(() => enCombate(hoja, mods, ronda), [hoja, mods, ronda])
+  const { data: tramos } = useTramosDeDado()
+  const combate = useMemo(
+    () => enCombate(hoja, mods, ronda),
+    // Si el GM cambia los dados por nivel, se vuelve a contar
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [hoja, mods, ronda, tramos],
+  )
   const datosDe = (x: Fila) => hoja.ajustes.tiradas?.[x.habilidad.nombre]
   const elegida =
     filas.find((x) => x.habilidad.id === Number(notas.get('hab'))) ??

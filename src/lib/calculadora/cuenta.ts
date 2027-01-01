@@ -1,7 +1,9 @@
 import { calcular } from '../formulas/calcular.ts'
 import { esDado, probar } from '../formulas/probar.ts'
+import { numero } from '../numeros.ts'
 import type { Nodo } from '../formulas/piezas.ts'
-import { cuanto, type Combate } from './combate.ts'
+import { cuanto, tieneDados, type Activo, type Combate } from './combate.ts'
+import { escribir } from './escribir.ts'
 import { afecta, type EnSuSitio } from './etiquetas.ts'
 import type { Paso } from './tipos.ts'
 export type PasoDeCuenta = {
@@ -23,6 +25,8 @@ export type Cuenta = {
   normal: number | null
   critico: number | null
   aparte: { texto: string; n: number; por: string }[]
+  /** Los dados de los modificadores encendidos: el 1D6 de Aim */
+  deMods: { clave: string; dado: string }[]
 }
 export type Fallida = { error: string }
 /** Lo que vale un dato si nadie lo ha escrito: el mínimo del dado, 0 dados o 1 */
@@ -32,6 +36,16 @@ export function porDefecto(dato: string) {
 }
 const nombres = (lista: { nombre: string }[]) =>
   [...new Set(lista.map((x) => x.nombre))].sort().join(', ') || 'Nada encendido'
+/** El 1D6 de Aim no es el 1D6 de la habilidad: cada uno se tira por su cuenta */
+function deDados(activo: Activo) {
+  const prueba = probar(String(activo.efecto.cantidad))
+  if (!prueba.bien) throw new Error(prueba.error)
+  const suyos = prueba.pide.map((dado) => ({
+    dado,
+    clave: `${dado} de ${activo.nombre}`,
+  }))
+  return { activo, arbol: prueba.arbol, suyos }
+}
 export function contar(
   x: EnSuSitio,
   c: Combate,
@@ -42,7 +56,13 @@ export function contar(
   if (!prueba.bien) return { error: prueba.error }
   const { arbol, pide } = prueba
   const datos = Object.fromEntries(pide.map((d) => [d, escritos[d] ?? porDefecto(d)]))
-  const suyos = c.activos.filter((a) => afecta(a.efecto.ambito, x))
+  const todos = c.activos.filter((a) => afecta(a.efecto.ambito, x))
+  // Los dados se suman al final, cuando ya han contado todos los modificadores
+  const conDados = todos.filter((a) => tieneDados(a.efecto.cantidad)).map(deDados)
+  const deMods = conDados.flatMap((a) => a.suyos)
+  for (const { clave, dado } of deMods)
+    datos[clave] = escritos[clave] ?? porDefecto(dado)
+  const suyos = todos.filter((a) => !tieneDados(a.efecto.cantidad))
   const de = (que: string, paso?: Paso) =>
     suyos.filter(
       ({ efecto: e }) => e.que === que && (!paso || (e.paso ?? 'terceros') === paso),
@@ -56,9 +76,9 @@ export function contar(
     return { error: error instanceof Error ? error.message : 'No se puede calcular' }
   }
   const pasos: PasoDeCuenta[] = [{ titulo: 'Base', detalle: '', cambio: null, queda }]
-  const cuenta = { arbol, pide, datos, pasos, aparte: [] }
+  const cuenta = { arbol, pide, datos, pasos, aparte: [], deMods }
   // Una cura no pasa por los bonos de daño
-  if (h.tipo === 'cura') return { ...cuenta, normal: queda, critico: null }
+  if (h.tipo === 'cura') return { ...cuenta, deMods: [], normal: queda, critico: null }
   const anade = (titulo: string, lista: typeof suyos, unidad?: '%') => {
     const n = suma(lista)
     queda = unidad ? queda * (1 + n / 100) : queda + n
@@ -77,14 +97,41 @@ export function contar(
   const final = suma(finales) / 100
   // Un crítico suma al último paso. Si solo sale con crítico, ya cuenta como normal
   const extra = h.soloCritico ? c.danoCritico - 2 : c.danoCritico - 1
+  const critico = h.critico || h.soloCritico ? antes * (1 + final + extra) : null
+  let alFinal = 0
+  const fuera = de('aparte').map((a) => ({
+    texto: a.efecto.nombre ?? 'de daño aparte',
+    n: cuanto(a.efecto.cantidad, c.valores) * a.veces,
+    por: a.nombre,
+  }))
+  for (const { activo: a, arbol: suyo, suyos: dados } of conDados) {
+    const salen = Object.fromEntries(dados.map((d) => [d.dado, datos[d.clave]]))
+    const n = calcular(suyo, { ...c.valores, ...salen }, c.porDado) * a.veces
+    if (a.efecto.que === 'aparte') {
+      fuera.push({ texto: a.efecto.nombre ?? 'de daño aparte', n, por: a.nombre })
+    } else if (a.efecto.que === 'suma') {
+      alFinal += n
+      queda += n
+      const solo = suyo.t === 'dado' && c.porDado !== 1
+      const texto = solo
+        ? `${numero(salen[suyo.clave])} × ${numero(c.porDado)}`
+        : escribir(suyo, salen, c.porDado)
+      const que = a.efecto.cuando === 'ronda' ? ' rondas' : ''
+      pasos.push({
+        titulo: a.nombre,
+        detalle:
+          a.veces > 1
+            ? `${suyo.t === 'op' ? `(${texto})` : texto} × ${numero(a.veces)}${que}`
+            : texto,
+        cambio: { n },
+        queda,
+      })
+    }
+  }
   return {
     ...cuenta,
     normal: h.soloCritico ? null : queda,
-    critico: h.critico || h.soloCritico ? antes * (1 + final + extra) : null,
-    aparte: de('aparte').map((a) => ({
-      texto: a.efecto.nombre ?? 'de daño aparte',
-      n: cuanto(a.efecto.cantidad, c.valores) * a.veces,
-      por: a.nombre,
-    })),
+    critico: critico === null ? null : critico + alFinal,
+    aparte: fuera,
   }
 }

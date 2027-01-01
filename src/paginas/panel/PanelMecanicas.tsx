@@ -6,6 +6,7 @@ import { useBuscado, useDePocoEnPoco, useNota } from '../../lib/notas.ts'
 import { NUEVAS, usePanel, type EnPanel } from '../../lib/panel.ts'
 import { TituloDePagina } from '../../marco/TituloDePagina.tsx'
 import { Cabecera } from '../../mecanicas/Cabecera.tsx'
+import { DadosPorNivel } from '../../panel/DadosPorNivel.tsx'
 import { EditarDeWiki } from '../../panel/editores/EditarDeWiki.tsx'
 import { FilaDePagina } from '../../panel/FilaDePagina.tsx'
 import { PegarDeExcel } from '../../panel/PegarDeExcel.tsx'
@@ -155,6 +156,7 @@ export default function PanelMecanicas() {
             mas={mas}
           />
         </Columna>
+        <DadosPorNivel />
         <TiposDelPanel />
       </Columna>
       {eligiendo && <QueAnades elige={abre} cierra={() => setEligiendo(false)} />}

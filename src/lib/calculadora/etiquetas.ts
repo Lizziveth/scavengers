@@ -1,6 +1,6 @@
 import type { Habilidad } from '../hoja/habilidades.ts'
 import type { Hoja } from '../hoja/tipos.ts'
-import type { Ambito } from './tipos.ts'
+import type { Ambito, ClaseDeAmbito } from './tipos.ts'
 const ELEMENTOS =
   'fuego,agua,viento,tierra,rayo,planta,luz,oscuridad,tiempo,gravedad'.split(',')
 /** Las suyas, más las que dependen de quién la usa */
@@ -22,13 +22,25 @@ export type EnSuSitio = {
   habilidad: Habilidad
   etiquetas: string[]
   grupo: string
+  /** Cómo se llama la clase de la que es: Hunter. Cuenta como un grupo más */
+  clases?: string[]
   /** El slug de su clase, raza o poder */
   origen: string
 }
+/** [['etiquetas', 'fuego'], ['grupo', 'Maga roja']] */
+export const elegidasDe = (ambito: Ambito = {}) =>
+  Object.entries(ambito).flatMap(([clase, v]) =>
+    [v].flat().map((valor) => [clase as ClaseDeAmbito, valor] as const),
+  )
 export function afecta(ambito: Ambito | undefined, x: EnSuSitio) {
-  if (!ambito) return true
-  if (ambito.habilidad) return ambito.habilidad === x.habilidad.nombre
-  if (ambito.grupo) return ambito.grupo === x.grupo
-  if (ambito.origen) return ambito.origen === x.origen
-  return !ambito.etiquetas || ambito.etiquetas.some((e) => x.etiquetas.includes(e))
+  const suyas = {
+    etiquetas: x.etiquetas,
+    grupo: [x.grupo, ...(x.clases ?? [])],
+    origen: [x.origen],
+    habilidad: [x.habilidad.nombre],
+  }
+  const elegidas = elegidasDe(ambito)
+  return (
+    !elegidas.length || elegidas.some(([clase, valor]) => suyas[clase].includes(valor))
+  )
 }

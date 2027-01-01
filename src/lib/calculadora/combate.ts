@@ -4,6 +4,7 @@ import type { Nodo, Valores } from '../formulas/piezas.ts'
 import { susConjuntos } from '../hoja/conjuntos.ts'
 import { valoresDe } from '../hoja/valores.ts'
 import { SIGLAS, type Hoja, type Sigla } from '../hoja/tipos.ts'
+import { porDadoDe } from './dadosPorNivel.ts'
 import type { Efecto, Modificador, Que } from './tipos.ts'
 /** Un efecto que está contando ahora mismo, y cuántas veces */
 export type Activo = {
@@ -42,6 +43,11 @@ export function cuanto(cantidad: number | string, v: Valores) {
   leidas.set(cantidad, arbol)
   return calcular(arbol, v)
 }
+/** 1D6. Se tira en la calculadora, así que no se sabe cuánto vale hasta entonces */
+export const tieneDados = (cantidad: number | string) =>
+  typeof cantidad === 'string' && /\dd\d/i.test(cantidad)
+/** Crece con cada ronda encendida o con cada carga */
+export const crece = (e: Efecto) => e.cuando === 'ronda' || e.cuando === 'carga'
 /** Los contadores y las opciones están encendidos si no valen 0 */
 export const activo = (m: Modificador) =>
   m.control === 'contador' || m.control === 'opciones' ? m.valor > 0 : m.encendido
@@ -52,12 +58,17 @@ export function encendidos(hoja: Hoja, mods: Modificador[], ronda: number): Acti
   const turno = ronda % 2 ? 'impar' : 'par'
   const deModificadores = mods.flatMap((m) => {
     if (!activo(m) || !disponible(m, hoja)) return []
-    const veces = m.control === 'contador' ? m.valor : 1
+    // Si solo crecen algunos efectos, los demás cuentan una vez
+    const mezcla = m.efectos.some(crece)
+    const veces = (e: Efecto) =>
+      m.control === 'contador' && (!mezcla || crece(e)) ? m.valor : 1
     return m.efectos
-      .filter((e) => !e.cuando || [turno, m.opciones[m.valor]].includes(e.cuando))
+      .filter(
+        (e) => !e.cuando || crece(e) || [turno, m.opciones[m.valor]].includes(e.cuando),
+      )
       .map((efecto) => ({
         id: m.id,
-        veces,
+        veces: veces(efecto),
         efecto,
         nombre: efecto.cuando === turno ? `${efecto.nombre}, ronda ${turno}` : m.nombre,
       }))
@@ -82,6 +93,8 @@ export function encendidos(hoja: Hoja, mods: Modificador[], ronda: number): Acti
     )
   return [...deModificadores, ...deFits, ...deCartas, ...deSets]
 }
+/** Sin ATK ni MATK */
+const OCHO: Que[] = SIGLAS.slice(0, 8)
 export function enCombate(hoja: Hoja, mods: Modificador[], ronda: number): Combate {
   const activos = encendidos(hoja, mods, ronda)
   const base = valoresDe(hoja)
@@ -91,7 +104,8 @@ export function enCombate(hoja: Hoja, mods: Modificador[], ronda: number): Comba
     let puntos = 0
     let porciento = 0
     for (const { efecto, veces } of activos) {
-      if (efecto.que !== que) continue
+      const todas = efecto.que === 'TODAS' && OCHO.includes(que)
+      if (efecto.que !== que && !todas) continue
       const n = cuanto(efecto.cantidad, v) * veces
       if (efecto.unidad === '%') porciento += n
       else puntos += n
@@ -136,6 +150,6 @@ export function enCombate(hoja: Hoja, mods: Modificador[], ronda: number): Comba
     danoCritico: 2 + mas('dano_critico', 0) / 100,
     tirada: mas('tirada', 0),
     retirada: mas('retirada', 0),
-    porDado: hoja.ajustes.multiplicadorDeDado ?? 1,
+    porDado: porDadoDe(hoja.nivel),
   }
 }

@@ -100,10 +100,7 @@ export function AjustesDeHoja({ hoja, cambia, bases, cambiaBases }: Props) {
       />
     ))
   }
-  const deAjuste = (
-    clave: 'aspd' | 'movimiento' | 'critico' | 'multiplicadorDeDado',
-    etiqueta: string,
-  ) => (
+  const deAjuste = (clave: 'aspd' | 'movimiento' | 'critico', etiqueta: string) => (
     <CampoNumero
       etiqueta={etiqueta}
       valor={a[clave] ?? 0}
@@ -153,7 +150,6 @@ export function AjustesDeHoja({ hoja, cambia, bases, cambiaBases }: Props) {
           {deAjuste('aspd', 'ASPD')}
           {deAjuste('movimiento', 'Movimiento')}
           {deAjuste('critico', 'Crítico, en %')}
-          {deAjuste('multiplicadorDeDado', 'Multiplicador de dado')}
         </Bloque>
         <Bloque titulo="Multiplicador de cada estadística">
           {SIGLAS.map((s) => (

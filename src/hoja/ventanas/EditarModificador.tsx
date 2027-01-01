@@ -1,25 +1,24 @@
 import { useState } from 'react'
-import { enCombate } from '../../lib/calculadora/combate.ts'
+import { crece, enCombate } from '../../lib/calculadora/combate.ts'
 import { describir } from '../../lib/calculadora/describir.ts'
 import {
   aEfecto,
   aFormulario,
+  cambiado,
   conAmbito,
   conDano,
   controlDe,
   EN_BLANCO,
-  QUE_CAMBIA,
+  faltaElegir,
   unidades,
   type Formulario,
 } from '../../lib/calculadora/formulario.ts'
 import {
   DANOS,
-  ETIQUETAS,
   PASOS,
   type Efecto,
   type Modificador,
   type Paso,
-  type Que,
 } from '../../lib/calculadora/tipos.ts'
 import { sinError, type Calculadora } from '../../lib/calculadora/useCalculadora.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
@@ -33,22 +32,10 @@ import { Contador } from '../../piezas/Contador.tsx'
 import { Accion } from '../../piezas/Enlace.tsx'
 import { Filtro } from '../../piezas/Filtro.tsx'
 import { Interruptor } from '../../piezas/Interruptor.tsx'
-import { Selector, type Opcion } from '../../piezas/Selector.tsx'
+import { EnQueHabilidades } from '../../piezas/EnQueHabilidades.tsx'
+import { QueCambia } from '../../piezas/QueCambia.tsx'
+import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
-const DONDE: [Formulario['donde'], string][] = [
-  ['todas', 'Todas'],
-  ['grupo', 'Un grupo'],
-  ['etiquetas', 'Un tipo'],
-  ['origen', 'Una clase o raza'],
-  ['habilidad', 'Una habilidad'],
-]
-const NOMBRE_DE_CUAL = {
-  todas: '',
-  grupo: 'Grupo',
-  etiquetas: 'Tipo',
-  origen: 'Clase o raza',
-  habilidad: 'Habilidad',
-}
 type Props = {
   c: Calculadora
   /** Sin modificador, es uno nuevo */
@@ -65,7 +52,9 @@ export function EditarModificador({ c, m, objeto, cierra }: Props) {
     m?.efectos.length ? m.efectos.map(aFormulario) : [EN_BLANCO],
   )
   const [cual, setCual] = useState(0)
-  const [cargas, setCargas] = useState(m?.control === 'contador')
+  const [cargas, setCargas] = useState(
+    m?.control === 'contador' && !m.efectos.some(crece),
+  )
   const [rondas, setRondas] = useState(m?.rondas ?? 0)
   const [fijado, setFijado] = useState(m?.fijado ?? false)
   const [tocado, setTocado] = useState(false)
@@ -74,15 +63,7 @@ export function EditarModificador({ c, m, objeto, cierra }: Props) {
   const f = formas[cual]
   function cambia(cambios: Partial<Formulario>) {
     setTocado(true)
-    setFormas(
-      formas.map((x, i) => {
-        if (i !== cual) return x
-        const nuevo = { ...x, ...cambios }
-        const posibles = unidades(nuevo.que)
-        if (!posibles.includes(nuevo.unidad)) nuevo.unidad = posibles[0]
-        return nuevo
-      }),
-    )
+    setFormas(formas.map((x, i) => (i === cual ? cambiado(x, cambios) : x)))
   }
   const efectos = formas.map((x) => aEfecto(x, nombre))
   const bien = efectos.every((e) => e !== null)
@@ -130,28 +111,11 @@ export function EditarModificador({ c, m, objeto, cierra }: Props) {
     )
   }
   const clases = origenes.filter((o) => filas.some((x) => x.origen === o.slug))
-  const opciones: Record<Formulario['donde'], Opcion[]> = {
-    todas: [],
+  const listas = {
     grupo: [...new Set(filas.map((x) => x.grupo))],
-    etiquetas: Object.entries(ETIQUETAS),
     origen: clases.map((o) => [o.slug, o.nombre] as const),
-    habilidad: filas.map((x) => x.habilidad.nombre),
+    habilidad: [...new Set(filas.map((x) => x.habilidad.nombre))],
   }
-  const suyas = opciones[f.donde]
-  // "fuego,luz" viene de los Excel: son dos tipos a la vez
-  const suelta =
-    f.cual && !suyas.some((o) => (typeof o === 'string' ? o : o[0]) === f.cual)
-  const varias: Opcion[] = suelta
-    ? [
-        [
-          f.cual,
-          f.cual
-            .split(',')
-            .map((e) => ETIQUETAS[e] ?? e)
-            .join(' y '),
-        ],
-      ]
-    : []
   if (borrando && m) {
     return (
       <Confirmar
@@ -184,60 +148,35 @@ export function EditarModificador({ c, m, objeto, cierra }: Props) {
           ))}
         </Fila>
       )}
-      <Fila g={16} alinea="flex-start">
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <Selector
-            etiqueta="Qué cambia"
-            opciones={QUE_CAMBIA}
-            value={f.que}
-            onChange={(e) => cambia({ que: e.target.value as Que })}
-          />
-        </div>
-        {f.que !== 'sin_defensa' && (
-          <>
-            <div style={{ width: /[A-Z(]/.test(f.cuanto) ? 208 : 104 }}>
-              <CampoTexto
-                etiqueta="Cuánto"
-                value={f.cuanto}
-                placeholder="+15"
-                error={falta && !efectos[cual] ? 'Un número o una fórmula' : undefined}
-                onChange={(e) => cambia({ cuanto: e.target.value })}
-              />
-            </div>
-            <div style={{ width: 104 }}>
-              <Selector
-                etiqueta="En"
-                opciones={unidades(f.que)}
-                value={f.unidad}
-                onChange={(e) =>
-                  cambia({ unidad: e.target.value as Formulario['unidad'] })
-                }
-              />
-            </div>
-          </>
-        )}
-      </Fila>
-      {conAmbito(f.que) && (
+      <QueCambia que={f.que} cambia={(que) => cambia({ que })} />
+      {f.que !== 'sin_defensa' && (
         <div className="mitades">
-          <Selector
-            etiqueta="En qué habilidades"
-            opciones={DONDE}
-            value={f.donde}
-            onChange={(e) =>
-              cambia({ donde: e.target.value as Formulario['donde'], cual: '' })
+          <CampoTexto
+            etiqueta="Cuánto"
+            value={f.cuanto}
+            placeholder="+15"
+            error={
+              falta && !efectos[cual] && !faltaElegir(f)
+                ? 'Un número o una fórmula'
+                : undefined
             }
+            onChange={(e) => cambia({ cuanto: e.target.value })}
           />
-          {f.donde !== 'todas' && (
-            <Selector
-              etiqueta={NOMBRE_DE_CUAL[f.donde]}
-              vacio="Elige"
-              opciones={[...varias, ...suyas]}
-              value={f.cual}
-              error={falta && !f.cual ? 'Falta elegir' : undefined}
-              onChange={(e) => cambia({ cual: e.target.value })}
-            />
-          )}
+          <Selector
+            etiqueta="En"
+            opciones={unidades(f.que)}
+            value={f.unidad}
+            onChange={(e) => cambia({ unidad: e.target.value as Formulario['unidad'] })}
+          />
         </div>
+      )}
+      {conAmbito(f.que) && (
+        <EnQueHabilidades
+          f={f}
+          cambia={cambia}
+          listas={listas}
+          error={falta && faltaElegir(f) ? 'Falta elegir' : undefined}
+        />
       )}
       {conDano(f.que) && (
         <Selector
@@ -264,6 +203,7 @@ export function EditarModificador({ c, m, objeto, cierra }: Props) {
             opciones={[
               ['', 'Lo enciendo yo'],
               ['cargas', 'Por cargas'],
+              ['ronda', 'Por cada ronda encendido'],
               ['impar', 'En rondas impares'],
               ['par', 'En rondas pares'],
               ...(m?.opciones ?? []).map((o) => [o, o] as const),

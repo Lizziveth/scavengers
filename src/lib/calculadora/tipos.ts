@@ -9,6 +9,8 @@ export const PASOS = {
 export type Paso = keyof typeof PASOS
 export type Que =
   | Sigla
+  // Las ocho a la vez
+  | 'TODAS'
   | 'ASPD'
   | 'MOV'
   | 'HPMAX'
@@ -35,13 +37,15 @@ export type Que =
   // Por debajo de esto, el golpe no hace nada
   | 'umbral'
 
-/** Vacío: a todas */
+/** Vacío: a todas. Basta con que la habilidad esté en uno de los elegidos */
 export type Ambito = {
   etiquetas?: string[]
-  grupo?: string
-  origen?: string
-  habilidad?: string
+  /** Un texto suelto es de antes, cuando solo se podía elegir uno */
+  grupo?: string | string[]
+  origen?: string | string[]
+  habilidad?: string | string[]
 }
+export type ClaseDeAmbito = keyof Ambito
 export type Efecto = {
   que: Que
   /** Un número o una fórmula: "(INT + STR) / 2" */
@@ -50,7 +54,7 @@ export type Efecto = {
   paso?: Paso
   ambito?: Ambito
   /** impar, par, el nombre de una opción, o base y evolucion: antes y después de la
-   * primera evolución de la clase */
+   * primera evolución de la clase. ronda y carga: cuenta una vez por cada una */
   cuando?: string
   nombre?: string
   /** De qué protege: fisica, magica… */

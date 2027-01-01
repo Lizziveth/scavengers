@@ -1,7 +1,8 @@
 import type { Valores } from '../formulas/piezas.ts'
 import { SIGLAS } from '../hoja/tipos.ts'
 import { conSigno, numero } from '../numeros.ts'
-import { cuanto, type Activo } from './combate.ts'
+import { crece, cuanto, tieneDados, type Activo } from './combate.ts'
+import { elegidasDe } from './etiquetas.ts'
 import { DANOS, ETIQUETAS } from './tipos.ts'
 import type { Ambito, Efecto, Modificador } from './tipos.ts'
 const NOMBRES: Record<string, string> = {
@@ -18,30 +19,34 @@ const NOMBRES: Record<string, string> = {
   vida_ronda: 'de Vida por ronda',
   sp_ronda: 'de SP por ronda',
   MOV: 'de movimiento',
+  TODAS: 'a todas las estadísticas',
   escudo: 'de escudo',
   reduccion: 'de daño recibido',
 }
+const LISTA = new Intl.ListFormat('es')
 export function dondeAfecta(a?: Ambito) {
-  if (!a) return ''
-  if (a.habilidad) return ` en ${a.habilidad}`
-  if (a.grupo) return ` en ${a.grupo}`
-  if (a.origen) return ` en ${a.origen}`
-  return a.etiquetas
-    ? ` en ${a.etiquetas.map((e) => ETIQUETAS[e] ?? e).join(' y ')}`
-    : ''
+  const nombres = elegidasDe(a).map(([clase, valor]) =>
+    clase === 'etiquetas' ? (ETIQUETAS[valor] ?? valor) : valor,
+  )
+  return nombres.length ? ` en ${LISTA.format(nombres)}` : ''
 }
 /** +15 % de daño en Tierra y obsidiana */
 export function describir(e: Efecto, valores?: Valores) {
-  const n =
-    typeof e.cantidad === 'number' || valores ? cuanto(e.cantidad, valores ?? {}) : null
+  const conDados = tieneDados(e.cantidad)
+  const seSabe = typeof e.cantidad === 'number' || (valores && !conDados)
+  const n = seSabe ? cuanto(e.cantidad, valores ?? {}) : null
   const cuantia =
-    n === null ? String(e.cantidad) : conSigno(e.que === 'reduccion' ? -n : n)
+    n === null
+      ? `${conDados ? '+' : ''}${e.cantidad}`
+      : conSigno(e.que === 'reduccion' ? -n : n)
+  const cada = crece(e) ? ` por ${e.cuando}` : ''
   if (e.que === 'sin_defensa') return 'Tus defensas bajan a 0'
   if (e.que === 'reduccion' && e.de && e.de !== 'general') {
-    return `${cuantia} % de daño ${DANOS[e.de]?.toLowerCase() ?? e.de}`
+    return `${cuantia} % de daño ${DANOS[e.de]?.toLowerCase() ?? e.de}${cada}`
   }
-  const nombre = NOMBRES[e.que] ?? e.que
-  return `${cuantia}${e.unidad ? ' %' : ''} ${nombre}${dondeAfecta(e.ambito)}`
+  const nombre =
+    e.que === 'suma' && conDados ? 'de daño al final' : (NOMBRES[e.que] ?? e.que)
+  return `${cuantia}${e.unidad ? ' %' : ''} ${nombre}${cada}${dondeAfecta(e.ambito)}`
 }
 /** Lo que hace un modificador, esté encendido o no */
 export function resumenDe(m: Modificador, valores: Valores) {
@@ -75,7 +80,15 @@ export const textoDeCambio = (c: { n: number; unidad?: '%' } | null) =>
 /** En qué filtro sale: Daño, Defensa, o Stats y tiradas */
 export function claseDe(m: Modificador) {
   const que = m.efectos.map((e) => e.que)
-  const stats: string[] = [...SIGLAS, 'ASPD', 'MOV', 'critico', 'tirada', 'retirada']
+  const stats: string[] = [
+    ...SIGLAS,
+    'TODAS',
+    'ASPD',
+    'MOV',
+    'critico',
+    'tirada',
+    'retirada',
+  ]
   return {
     dano: que.some((q) =>
       ['dano', 'suma', 'base', 'aparte', 'dano_critico'].includes(q),
