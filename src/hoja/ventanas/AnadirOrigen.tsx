@@ -1,15 +1,14 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
-import { caminosDeClase, ganaClases } from '../../lib/hoja/evolucion.ts'
+import { caminosDeClase, evoluciona, primeraClase } from '../../lib/hoja/evolucion.ts'
 import { camino } from '../../lib/hoja/familias.ts'
 import { useHabilidadesDe, useOrigenes } from '../../lib/hoja/pedir.ts'
 import type { Hoja, Origen } from '../../lib/hoja/tipos.ts'
 import { listaDeBonos } from '../../lib/mecanicas/bonos.ts'
 import { conSigno } from '../../lib/numeros.ts'
 import { Boton } from '../../piezas/Boton.tsx'
-import { Columna, Fila } from '../../piezas/Caja.tsx'
+import { Columna } from '../../piezas/Caja.tsx'
 import { Chip } from '../../piezas/Etiqueta.tsx'
-import { Interruptor } from '../../piezas/Interruptor.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 const TEXTOS = {
@@ -22,7 +21,6 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
   const { data: todos = [] } = useOrigenes()
   const { anadeOrigen } = useAcciones(hoja)
   const [slug, setSlug] = useState('')
-  const [suma, setSuma] = useState<boolean | null>(null)
   const [guardando, setGuardando] = useState(false)
   const tiene = new Set(
     hoja.origenes.flatMap(({ origen }) => camino(origen, todos).map((o) => o.id)),
@@ -35,22 +33,23 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
     elegido ? camino(elegido, todos).map((o) => o.id) : [],
   )
   const [etiqueta, vacio] = TEXTOS[tipo]
-  // Solo un camino da Vida, SP y bonos. El de las demás clases no cuenta
+  // Solo la clase principal da la base, la Vida, el SP y los bonos
   const pasos = elegido?.tipo === 'clase' ? camino(elegido, todos) : []
-  const nuevos = pasos.filter((o) => !tiene.has(o.id))
-  const principal = caminosDeClase(hoja, todos)[0]?.[0]
-  const cuenta = suma ?? (!principal || principal.slug === pasos[0]?.slug)
+  const antes = caminosDeClase(hoja, todos)[0] ?? []
+  const principal = antes.at(-1)
+  const cuenta = !principal || pasos.includes(principal)
+  const nuevos = pasos.filter((o) => !antes.includes(o))
   const sinBonos = nuevos.filter((o) => o.nivel && !o.bonos).map((o) => o.nombre)
-  const conBonos = nuevos.filter((o) => o.bonos)
+  function numeros() {
+    if (!pasos.length) return null
+    if (!principal) return primeraClase(hoja, pasos, hoja.nivel)
+    if (cuenta) return evoluciona(hoja, antes, pasos)
+    return { ...hoja, ajustes: { ...hoja.ajustes, principal: principal.slug } }
+  }
   async function anade() {
     if (!elegido) return
     setGuardando(true)
-    const ajustes = {
-      ...hoja.ajustes,
-      principal: hoja.ajustes.principal ?? (principal ?? pasos[0])?.slug,
-    }
-    const numeros = ganaClases({ ...hoja, ajustes }, cuenta ? nuevos : [])
-    if (await anadeOrigen(elegido, pasos.length ? numeros : null)) cierra()
+    if (await anadeOrigen(elegido, numeros())) cierra()
     setGuardando(false)
   }
   return (
@@ -59,33 +58,30 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
         etiqueta={etiqueta}
         vacio={vacio}
         value={slug}
-        onChange={(e) => {
-          setSlug(e.target.value)
-          setSuma(null)
-        }}
+        onChange={(e) => setSlug(e.target.value)}
         opciones={elegibles.map((o) => [o.slug, o.nombre] as const)}
       />
-      {nuevos.some((o) => o.nivel) && (
+      {pasos.length > 0 && !cuenta && (
+        <p className="t-dato suave">
+          No suma Vida, SP ni bonos. Solo los da la clase principal: {principal.nombre}.
+        </p>
+      )}
+      {cuenta && nuevos.some((o) => o.nivel) && (
         <Columna g={8}>
-          <Fila g={16}>
-            <Interruptor nombre="Sumar sus bonos" encendido={cuenta} cambia={setSuma} />
-            <span>Sumar sus bonos</span>
-          </Fila>
-          {conBonos.map((o) => (
-            <p key={o.id} className="t-dato suave">
-              {o.nombre}:{' '}
-              {listaDeBonos(o.bonos ?? {})
-                .map(([s, n]) => `${typeof n === 'number' ? conSigno(n) : n} ${s}`)
-                .join(', ')}
-            </p>
-          ))}
+          {nuevos
+            .filter((o) => o.bonos)
+            .map((o) => (
+              <p key={o.id} className="t-dato suave">
+                {o.nombre} suma{' '}
+                {listaDeBonos(o.bonos ?? {})
+                  .map(([s, n]) => `${typeof n === 'number' ? conSigno(n) : n} ${s}`)
+                  .join(', ')}
+              </p>
+            ))}
           {sinBonos.length > 0 && (
             <p className="t-dato suave">
-              En la wiki faltan los bonos de {sinBonos.join(', ')}.
+              En Mecánicas faltan los bonos de {sinBonos.join(', ')}.
             </p>
-          )}
-          {!cuenta && principal && (
-            <p className="t-dato suave">Solo cuentan los de {principal.nombre}.</p>
           )}
         </Columna>
       )}

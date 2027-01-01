@@ -173,6 +173,14 @@ export function useAcciones(hoja: Hoja) {
           .match({ ...id, origen_id: s.origen.id }),
         `${s.origen.nombre} guardado`,
       ),
+    hacePrincipal: (o: Origen, { stats, recursos, ajustes }: DeClase) =>
+      haz(
+        supabase
+          .from('personajes')
+          .update({ stats, recursos, ajustes })
+          .eq('id', hoja.id),
+        `${o.nombre} es la clase principal`,
+      ),
     quitaOrigen: (o: Origen, numeros: DeClase | null) =>
       haz(
         conNumeros(numeros, () =>

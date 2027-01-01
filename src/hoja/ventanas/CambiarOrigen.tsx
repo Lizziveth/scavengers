@@ -1,12 +1,17 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
-import { pierdeClases } from '../../lib/hoja/evolucion.ts'
+import {
+  cambiaPrincipal,
+  caminosDeClase,
+  esAutomatica,
+  mismosNumeros,
+} from '../../lib/hoja/evolucion.ts'
 import { camino } from '../../lib/hoja/familias.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
 import { GODLIKE } from '../../lib/mecanicas/arbol.ts'
 import type { Hoja, Origen } from '../../lib/hoja/tipos.ts'
 import { Boton } from '../../piezas/Boton.tsx'
-import { Fila } from '../../piezas/Caja.tsx'
+import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { Confirmar } from '../../piezas/Confirmar.tsx'
 import { CampoNumero } from '../../piezas/Numero.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
@@ -14,7 +19,7 @@ import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 type Props = { hoja: Hoja; suyo: Hoja['origenes'][number]; cierra: () => void }
 export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
   const { origen } = suyo
-  const { cambiaOrigen, quitaOrigen, contrarresta } = useAcciones(hoja)
+  const { cambiaOrigen, quitaOrigen, contrarresta, hacePrincipal } = useAcciones(hoja)
   const { data: todos = [] } = useOrigenes()
   const [contra, setContra] = useState('')
   const esDeAnti = (o: Origen) =>
@@ -32,15 +37,22 @@ export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
   const [nivel, setNivel] = useState(suyo.nivel)
   const [experiencia, setExperiencia] = useState(suyo.experiencia)
   const [quitando, setQuitando] = useState(false)
+  const caminos = caminosDeClase(hoja, todos)
+  const [principal = []] = caminos
+  const suyoEs = caminos.find((c) => c.at(-1)?.id === origen.id)
+  const esPrincipal = suyoEs === principal
+  const automatica = esAutomatica(hoja, principal)
+  // Vuelve a contar con lo que dice ahora Mecánicas
+  const alDia = suyoEs && cambiaPrincipal(hoja, principal, suyoEs)
+  const igual = !alDia || mismosNumeros(hoja, alDia)
   function quita() {
-    // Lo que comparte con otra clase de la hoja se queda
-    const otras = hoja.origenes.filter((o) => o.origen.id !== origen.id)
-    const siguen = new Set(
-      otras.flatMap((o) => camino(o.origen, todos).map((p) => p.id)),
+    // Si se va la principal, la siguiente ocupa su sitio
+    const siguiente = caminos.find((c) => c !== suyoEs)
+    const cambia = suyoEs && esPrincipal
+    return quitaOrigen(
+      origen,
+      cambia ? cambiaPrincipal(hoja, principal, siguiente) : null,
     )
-    const sobran = camino(origen, todos).filter((p) => !siguen.has(p.id))
-    const suma = sobran.some((p) => hoja.ajustes.evos?.[p.slug])
-    return quitaOrigen(origen, suma ? pierdeClases(hoja, sobran) : null)
   }
   if (quitando) {
     return (
@@ -72,6 +84,27 @@ export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
             cambia={setExperiencia}
           />
         </Fila>
+      )}
+      {suyoEs && alDia && (caminos.length > 1 || (automatica && !igual)) && (
+        <Columna g={8}>
+          <p className="t-dato suave">
+            {esPrincipal
+              ? 'Es la clase principal: de ella salen la base, la Vida y el SP de cada nivel y los bonos.'
+              : `La principal es ${principal.at(-1)?.nombre}. Solo una da la base, la Vida, el SP y los bonos.`}
+            {!esPrincipal &&
+              !automatica &&
+              ' Los números de esta hoja están puestos a mano: revísalos después en Ajustes de la hoja.'}
+          </p>
+          {(!esPrincipal || (automatica && !igual)) && (
+            <div>
+              <Boton
+                onClick={async () => (await hacePrincipal(origen, alDia)) && cierra()}
+              >
+                {esPrincipal ? 'Poner al día con Mecánicas' : 'Hacerla principal'}
+              </Boton>
+            </div>
+          )}
+        </Columna>
       )}
       {esAnti && (
         <Fila g={16} alinea="flex-end">

@@ -17,7 +17,6 @@ import { Dato } from '../../piezas/Dato.tsx'
 import { Filtros } from '../../piezas/Filtro.tsx'
 import { Interruptor } from '../../piezas/Interruptor.tsx'
 import { CampoNumero } from '../../piezas/Numero.tsx'
-import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
 const MODOS = { nivel: 'Elegir el nivel', xp: 'Sumar experiencia' }
 const conSigno = (n: number) => (n < 0 ? numero(n) : `+${numero(n)}`)
@@ -35,7 +34,6 @@ export function SubirDeNivel({ hoja, cierra }: { hoja: Hoja; cierra: () => void 
   /** null: lo que dice la wiki. Un número: lo que se ha escrito */
   const [vidaPuesta, setVida] = useState<number | null>(null)
   const [spPuesto, setSp] = useState<number | null>(null)
-  const [principal, setPrincipal] = useState(hoja.ajustes.principal)
   const { data: todos = [] } = useOrigenes()
   const [fuera, setFuera] = useState<number[]>([])
   const { recursos } = hoja
@@ -51,12 +49,9 @@ export function SubirDeNivel({ hoja, cierra }: { hoja: Hoja; cierra: () => void 
   const llega = sumarExperiencia(hoja.nivel, xp, gana)
   const puntos = puntosDeStat(llega.nivel) - puntosDeStat(hoja.nivel)
   const cambia = llega.nivel !== hoja.nivel
-  const caminos = caminosDeClase(
-    { ...hoja, ajustes: { ...hoja.ajustes, principal } },
-    todos,
-  )
-  const bases = new Map(caminos.map((c) => [c[0].slug, c[0].nombre]))
-  const da = dePorNivel(caminos[0] ?? [], hoja.nivel, llega.nivel)
+  const caminos = caminosDeClase(hoja, todos)
+  const principal = caminos[0] ?? []
+  const da = dePorNivel(principal, hoja.nivel, llega.nivel)
   const vida = vidaPuesta ?? da.HP
   const sp = spPuesto ?? da.SP
   const verbo = llega.nivel < hoja.nivel ? 'Bajar' : 'Subir'
@@ -72,7 +67,6 @@ export function SubirDeNivel({ hoja, cierra }: { hoja: Hoja; cierra: () => void 
           vida: con(recursos.vida, vida),
           sp: con(recursos.sp, sp),
         },
-        ajustes: { ...hoja.ajustes, principal },
       })
       .eq('id', hoja.id)
     const deLasClases = clases
@@ -105,21 +99,18 @@ export function SubirDeNivel({ hoja, cierra }: { hoja: Hoja; cierra: () => void 
       ) : (
         <CampoNumero etiqueta="Experiencia ganada" valor={sumada} cambia={setSumada} />
       )}
-      {bases.size > 1 && (
-        <Selector
-          etiqueta="Clase que da la Vida y el SP"
-          opciones={[...bases]}
-          value={caminos[0][0].slug}
-          onChange={(e) => setPrincipal(e.target.value)}
-        />
-      )}
       <Fila g={16}>
         <CampoNumero etiqueta="Vida que ganas" valor={vida} cambia={setVida} />
         <CampoNumero etiqueta={`${nombreSP} que ganas`} valor={sp} cambia={setSp} />
       </Fila>
+      {caminos.length > 1 && (
+        <p className="t-dato suave">
+          Los da {principal.at(-1)?.nombre}, la clase principal.
+        </p>
+      )}
       {da.faltan.length > 0 && (
         <p className="t-dato suave">
-          En la wiki falta la Vida o el SP por nivel de {da.faltan.join(', ')}. Revisa
+          En Mecánicas falta la Vida o el SP por nivel de {da.faltan.join(', ')}. Revisa
           los dos números.
         </p>
       )}

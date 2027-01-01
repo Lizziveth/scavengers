@@ -39,13 +39,13 @@ function suma(hoja: DeClase, bonos: Bonos, signo: 1 | -1): DeClase {
 }
 
 /** Suma lo que dan estas clases y lo apunta, para poder quitarlo después */
-export function ganaClases(hoja: DeClase, pasos: Origen[]): DeClase {
+function ganaClases(hoja: DeClase, pasos: Origen[]): DeClase {
   let queda = hoja
   for (const p of pasos) {
     const bonos: Bonos = { ...p.bonos }
-    if (!p.nivel && p.porNivel && !queda.recursos.vida?.base) {
-      bonos.baseHP = AL_EMPEZAR + (p.porNivel.HP ?? 0)
-      bonos.baseSP = AL_EMPEZAR + (p.porNivel.SP ?? 0)
+    if (!p.nivel && !queda.recursos.vida?.base) {
+      bonos.baseHP = AL_EMPEZAR + (p.porNivel?.HP ?? 0)
+      bonos.baseSP = AL_EMPEZAR + (p.porNivel?.SP ?? 0)
     }
     if (!Object.keys(bonos).length) continue
     const evos = { ...queda.ajustes.evos, [p.slug]: bonos }
@@ -53,9 +53,8 @@ export function ganaClases(hoja: DeClase, pasos: Origen[]): DeClase {
   }
   return queda
 }
-
 /** Resta lo que se apuntó al ganarlas. Lo escrito a mano no se toca */
-export function pierdeClases(hoja: DeClase, pasos: Origen[]): DeClase {
+function pierdeClases(hoja: DeClase, pasos: Origen[]): DeClase {
   let queda = hoja
   for (const { slug } of pasos) {
     const { [slug]: bonos, ...evos } = queda.ajustes.evos ?? {}
@@ -64,14 +63,77 @@ export function pierdeClases(hoja: DeClase, pasos: Origen[]): DeClase {
   }
   return queda
 }
+/** Deja la Vida y el SP de los niveles en estos números */
+function ponNiveles(hoja: DeClase, da: { HP: number; SP: number }): DeClase {
+  const con = (r: Recurso = RECURSO, nivel: number): Recurso => ({
+    ...r,
+    nivel,
+    ahora: Math.max(0, r.ahora + nivel - r.nivel),
+  })
+  const { vida, sp } = hoja.recursos
+  const recursos = { ...hoja.recursos, vida: con(vida, da.HP), sp: con(sp, da.SP) }
+  return { ...hoja, recursos }
+}
 
-/** Los caminos de sus clases, del que da la Vida y el SP al que menos */
+/** Los caminos de sus clases. El primero es el de la principal */
 export function caminosDeClase(hoja: Hoja, todos: Origen[]) {
+  const { principal } = hoja.ajustes
   const suyos = hoja.origenes
     .filter((o) => o.origen.tipo === 'clase')
-    .map((o) => camino(o.origen, todos))
-  const cuenta = (c: Origen[]) => Number(c[0].slug === hoja.ajustes.principal)
-  return suyos.sort((a, b) => cuenta(b) - cuenta(a) || b.length - a.length)
+    .map(({ origen }) => camino(todos.find((o) => o.id === origen.id) ?? origen, todos))
+  const esPrincipal = (c: Origen[]) =>
+    c.at(-1)?.slug === principal ? 2 : Number(c.some((o) => o.slug === principal))
+  return (
+    suyos
+      // Archer y Hunter a la vez son un solo camino, el de Hunter
+      .filter((c) => !suyos.some((otro) => otro !== c && otro.includes(c.at(-1)!)))
+      .sort((a, b) => esPrincipal(b) - esPrincipal(a) || b.length - a.length)
+  )
+}
+
+/** Si la base la puso la web. En las hojas pasadas del Excel, los números son a mano */
+export const esAutomatica = (hoja: DeClase, pasos: Origen[] = []) =>
+  !!hoja.ajustes.evos?.[pasos[0]?.slug]
+
+/** Si dos hojas tienen lo mismo de sus clases: base, niveles y bonos */
+export function mismosNumeros(a: DeClase, b: DeClase) {
+  const numeros = ({ stats, recursos }: DeClase) => [
+    ...[recursos.vida, recursos.sp].flatMap((r) => [r?.base, r?.nivel, r?.evo]),
+    ...SIGLAS.map((s) => stats[s]?.evo),
+  ]
+  const otros = numeros(b)
+  return numeros(a).every((n, i) => (n ?? 0) === (otros[i] ?? 0))
+}
+/** La primera clase: su base, los niveles que ya tenga y sus bonos */
+export function primeraClase(hoja: DeClase, pasos: Origen[], nivel: number): DeClase {
+  const ajustes = { ...hoja.ajustes, principal: pasos.at(-1)?.slug }
+  const { vida, sp } = hoja.recursos
+  const sinNiveles = !vida?.nivel && !sp?.nivel
+  const con = sinNiveles ? ponNiveles(hoja, dePorNivel(pasos, 1, nivel)) : hoja
+  return ganaClases({ ...con, ajustes }, pasos)
+}
+/** La principal evoluciona: se suman los bonos de los pasos nuevos */
+export function evoluciona(hoja: DeClase, antes: Origen[], pasos: Origen[]): DeClase {
+  const ajustes = { ...hoja.ajustes, principal: pasos.at(-1)?.slug }
+  return ganaClases(
+    { ...hoja, ajustes },
+    pasos.filter((p) => !antes.includes(p)),
+  )
+}
+/** Otra pasa a ser la principal, o ninguna. Solo cuenta una: lo de la anterior se va */
+export function cambiaPrincipal(
+  hoja: Hoja,
+  antes: Origen[],
+  pasos: Origen[] = [],
+): DeClase {
+  const ajustes = { ...hoja.ajustes, principal: pasos.at(-1)?.slug }
+  if (!esAutomatica(hoja, antes)) {
+    return pasos.length
+      ? { ...hoja, ajustes }
+      : pierdeClases({ ...hoja, ajustes }, antes)
+  }
+  const sin = ponNiveles(pierdeClases({ ...hoja, ajustes }, antes), { HP: 0, SP: 0 })
+  return pasos.length ? primeraClase(sin, pasos, hoja.nivel) : sin
 }
 
 /** La Vida y el SP de unos niveles. Cada uno lo da la evolución que se tenía en él */

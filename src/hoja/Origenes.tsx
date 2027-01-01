@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { caminosDeClase } from '../lib/hoja/evolucion.ts'
 import { camino, nombresDelCamino } from '../lib/hoja/familias.ts'
 import { paraSubir } from '../lib/hoja/niveles.ts'
 import { useOrigenes } from '../lib/hoja/pedir.ts'
@@ -27,6 +28,8 @@ function Tarjeta({ suyo, hoja, cambia }: { suyo: Suyo; hoja: Hoja } & Props) {
   const cuantas = hoja.habilidades.filter((h) => h.origen_id === origen.id).length
   const hace = paraSubir(nivel)
   const poder = origen.tipo === 'poder'
+  const caminos = caminosDeClase(hoja, todos)
+  const principal = caminos.length > 1 && caminos[0].at(-1)?.id === origen.id
   const conCamino = camino(origen, todos).length > 1
   const debajo = conCamino
     ? nombresDelCamino(origen, todos)
@@ -43,6 +46,7 @@ function Tarjeta({ suyo, hoja, cambia }: { suyo: Suyo; hoja: Hoja } & Props) {
         <b className="t-dato-fuerte">Nivel {nivel}</b>
       </Fila>
       <span className="t-dato suave">{debajo}</span>
+      {principal && <span className="t-dato">Clase principal</span>}
       <Columna g={4} style={{ paddingTop: 8 }}>
         <Pista tipo="xp" nombre="Experiencia" ahora={experiencia} max={hace} />
         <span className="t-dato suave">

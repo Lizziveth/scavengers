@@ -125,7 +125,7 @@ export type Ajustes = {
   /** El último dado de cada habilidad: { "Mina": { "3D20": 14 } } */
   tiradas?: Record<string, Record<string, number>>
   fitsLibres?: Sigla[]
-  /** La clase base cuyo camino da la Vida, el SP y los bonos */
+  /** La única clase que da la base, la Vida y el SP de cada nivel y los bonos */
   principal?: string
   /** Lo que ha sumado solo cada clase, para poder restarlo */
   evos?: Record<string, Bonos>

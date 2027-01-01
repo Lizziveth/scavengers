@@ -1,7 +1,7 @@
 import { useActionState, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useSWRConfig } from 'swr'
-import { ganaClases } from '../../lib/hoja/evolucion.ts'
+import { primeraClase } from '../../lib/hoja/evolucion.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
 import { useQuien } from '../../lib/quien.ts'
 import { conSlugLibre } from '../../lib/slug.ts'
@@ -32,11 +32,8 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
   const [error, crea, creando] = useActionState(async () => {
     const limpio = nombre.trim()
     if (!limpio) return 'Falta el nombre'
-    const ajustes = suClase ? { principal: suClase.slug } : {}
-    const numeros = ganaClases(
-      { stats: {}, recursos: {}, ajustes },
-      suClase ? [suClase] : [],
-    )
+    const vacia = { stats: {}, recursos: {}, ajustes: {} }
+    const numeros = suClase ? primeraClase(vacia, [suClase], 1) : vacia
     const r = await conSlugLibre(limpio, (slug) =>
       supabase
         .from('personajes')
