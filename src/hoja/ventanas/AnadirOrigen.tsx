@@ -4,13 +4,12 @@ import { caminosDeClase, evoluciona, primeraClase } from '../../lib/hoja/evoluci
 import { camino } from '../../lib/hoja/familias.ts'
 import { useHabilidadesDe, useOrigenes } from '../../lib/hoja/pedir.ts'
 import type { Hoja, Origen } from '../../lib/hoja/tipos.ts'
-import { listaDeBonos } from '../../lib/mecanicas/bonos.ts'
-import { conSigno } from '../../lib/numeros.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Columna } from '../../piezas/Caja.tsx'
 import { Chip } from '../../piezas/Etiqueta.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
+import { BonosDeClase, FaltaEnMecanicas } from './BonosDeClase.tsx'
 const TEXTOS = {
   clase: ['Clase', 'Elige una clase'],
   raza: ['Raza', 'Elige una raza'],
@@ -39,7 +38,6 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
   const principal = antes.at(-1)
   const cuenta = !principal || pasos.includes(principal)
   const nuevos = pasos.filter((o) => !antes.includes(o))
-  const sinBonos = nuevos.filter((o) => o.nivel && !o.bonos).map((o) => o.nombre)
   function numeros() {
     if (!pasos.length) return null
     if (!principal) return primeraClase(hoja, pasos, hoja.nivel)
@@ -66,24 +64,11 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
           No suma Vida, SP ni bonos. Solo los da la clase principal: {principal.nombre}.
         </p>
       )}
-      {cuenta && nuevos.some((o) => o.nivel) && (
-        <Columna g={8}>
-          {nuevos
-            .filter((o) => o.bonos)
-            .map((o) => (
-              <p key={o.id} className="t-dato suave">
-                {o.nombre} suma{' '}
-                {listaDeBonos(o.bonos ?? {})
-                  .map(([s, n]) => `${typeof n === 'number' ? conSigno(n) : n} ${s}`)
-                  .join(', ')}
-              </p>
-            ))}
-          {sinBonos.length > 0 && (
-            <p className="t-dato suave">
-              En Mecánicas faltan los bonos de {sinBonos.join(', ')}.
-            </p>
-          )}
-        </Columna>
+      {cuenta && (
+        <>
+          <BonosDeClase pasos={nuevos} />
+          <FaltaEnMecanicas pasos={nuevos} />
+        </>
       )}
       {elegido && habilidades && (
         <Columna g={8}>

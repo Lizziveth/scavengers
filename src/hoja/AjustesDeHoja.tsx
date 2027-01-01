@@ -4,6 +4,8 @@ import { useSWRConfig } from 'swr'
 import { useAvisar } from '../lib/avisos.ts'
 import type { Borrador } from '../lib/hoja/borrador.ts'
 import { SIGLAS, type Hoja, type Recurso } from '../lib/hoja/tipos.ts'
+import { caminosDeClase, esAutomatica } from '../lib/hoja/evolucion.ts'
+import { useOrigenes } from '../lib/hoja/pedir.ts'
 import { useQuien } from '../lib/quien.ts'
 import { supabase } from '../lib/supabase.ts'
 import { Boton } from '../piezas/Boton.tsx'
@@ -14,6 +16,7 @@ import { Grupo } from '../piezas/Grupo.tsx'
 import { Interruptor } from '../piezas/Interruptor.tsx'
 import { CampoNumero } from '../piezas/Numero.tsx'
 import { Selector } from '../piezas/Selector.tsx'
+import { FaltaEnMecanicas } from './ventanas/BonosDeClase.tsx'
 type Props = {
   hoja: Hoja
   cambia: (cambios: Borrador) => void
@@ -81,6 +84,8 @@ function Borrar({ hoja }: { hoja: Hoja }) {
 }
 export function AjustesDeHoja({ hoja, cambia, bases, cambiaBases }: Props) {
   const { esGM } = useQuien()
+  const { data: todos = [] } = useOrigenes()
+  const principal = caminosDeClase(hoja, todos)[0]
   const { ajustes: a, recursos } = hoja
   const deRecurso = (que: 'vida' | 'sp', nombre: string) => {
     const r = { ...VACIO, ...recursos[que] }
@@ -141,6 +146,7 @@ export function AjustesDeHoja({ hoja, cambia, bases, cambiaBases }: Props) {
             onChange={(e) => cambia({ ajustes: { notaDeStats: e.target.value } })}
           />
         </Bloque>
+        {esAutomatica(hoja, principal) && <FaltaEnMecanicas pasos={principal} />}
         <Bloque titulo="Vida">{deRecurso('vida', 'Vida')}</Bloque>
         <Bloque titulo={sp}>{deRecurso('sp', sp)}</Bloque>
         <Bloque titulo="Combate">
