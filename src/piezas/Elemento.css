@@ -12,6 +12,10 @@
   padding: 0;
   border: 0;
 }
+/* Con todos los elementos, los que quepan */
+.de-elementos .elige-elementos {
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+}
 .elige-elementos > legend {
   padding: 0 0 8px;
   color: var(--texto-suave);
@@ -81,12 +85,23 @@
   color: var(--texto);
   font: var(--t-dato);
 }
-.sus-elementos > span {
+.sus-elementos > :is(span, a) {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   min-width: 64px;
+}
+a:hover > .elemento,
+button.sus-elementos:hover .elemento {
+  filter: brightness(1.12);
+}
+.sus-elementos > a {
+  color: inherit;
+  text-decoration: none;
+}
+.sus-elementos > a:hover {
+  color: var(--runa);
 }
 button.sus-elementos {
   cursor: pointer;

@@ -18,6 +18,7 @@ const QUE_ES: Record<Entrada['tipo'], string> = {
   regla: 'Reglas',
   clase: 'Clases',
   raza: 'Razas',
+  elemento: 'Elementos',
   estado: 'Estados',
   habilidad: 'Habilidades',
   fit: 'Fits',

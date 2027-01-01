@@ -154,7 +154,30 @@
   gap: 4px;
   padding: 20px 24px 24px;
 }
+/* Debajo de todo, la fila entera de piezas */
+.c-elementos {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--laton);
+  border-right: 0;
+}
+.casilla.c-elementos > .ilustracion {
+  height: auto;
+}
+.todos-los-elementos {
+  display: flex;
+  align-self: stretch;
+  justify-content: space-between;
+}
+.todos-los-elementos > .elemento {
+  flex: 0 1 52px;
+  width: 52px;
+  min-width: 0;
+  height: 52px;
+}
 @media (width >= 1024px) {
+  .c-elementos {
+    grid-row: 4;
+  }
   .c-habilidades,
   .c-fits,
   .c-objetos,

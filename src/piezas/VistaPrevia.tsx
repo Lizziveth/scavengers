@@ -42,6 +42,8 @@ function presenta(e: Entrada): [color: string, debajo: string, enlace: string] {
       return ['laton', 'Raza', `Ver ${nombre}`]
     case 'regla':
       return ['laton', 'Regla', 'Ver la regla']
+    case 'elemento':
+      return ['laton', detalle ?? 'Elemento', 'Ver en Elementos']
     case 'mundo':
       return ['laton', detalle ?? 'Mundo', 'Ver en Mundo']
     case 'sesion':

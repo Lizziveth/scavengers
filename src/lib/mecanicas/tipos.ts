@@ -61,7 +61,7 @@ export type Nivel = { nombre?: string; texto?: string; valor?: string; pide?: st
 export type Pagina = {
   id: number
   slug: string
-  tipo: 'regla' | 'estado' | 'termino' | 'portada'
+  tipo: 'regla' | 'estado' | 'termino' | 'portada' | 'elemento' | 'fusion'
   nombre: string
   nombre_en: string | null
   resumen: string | null
@@ -95,6 +95,7 @@ export type Entrada = {
     | 'estado'
     | 'termino'
     | 'regla'
+    | 'elemento'
     | 'clase'
     | 'raza'
     | 'fit'

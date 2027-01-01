@@ -1,5 +1,6 @@
 import { useEdicion } from '../lib/ancho.ts'
-import { elementosDe, nombreDeElemento } from '../lib/hoja/elementos.ts'
+import { nombreDeElemento } from '../lib/elementos.ts'
+import { elementosDe } from '../lib/hoja/elementos.ts'
 import { useGuardarHoja } from '../lib/hoja/guardar.ts'
 import { maximo } from '../lib/hoja/stats.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'

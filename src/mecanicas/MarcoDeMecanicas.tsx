@@ -4,6 +4,7 @@ const PESTANAS = [
   ['/mecanicas/reglas', 'Reglas'],
   ['/mecanicas/clases', 'Clases'],
   ['/mecanicas/razas', 'Razas'],
+  ['/mecanicas/elementos', 'Elementos'],
   ['/mecanicas/estados', 'Estados alterados'],
   ['/mecanicas/habilidades', 'Habilidades'],
   ['/mecanicas/fits', 'Fits'],

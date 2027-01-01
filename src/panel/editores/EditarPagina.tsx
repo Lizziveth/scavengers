@@ -15,6 +15,8 @@ const TITULOS = {
   estado: 'Nuevo estado alterado',
   termino: 'Nuevo término',
   portada: 'Portada',
+  elemento: 'Elemento',
+  fusion: 'Fusión',
 }
 const CLASES = Object.entries(CATEGORIAS).map(
   ([valor, [texto]]) => [valor, texto] as const,
@@ -24,6 +26,8 @@ export function EditarPagina({ cosa, tipo = cosa?.tipo ?? 'regla', cierra }: Pro
   const { guarda, borra } = useWiki('paginas')
   const [oculta, setOculta] = useState(cosa?.oculta ?? false)
   const esPortada = tipo === 'portada'
+  // De un elemento solo cambia su descripción: el nombre y el dibujo son fijos
+  const fijo = tipo === 'elemento' || tipo === 'fusion'
   // Una portada guarda nombres o una imagen. Lo demás, niveles
   const [niveles, setNiveles] = useState<Nivel[]>(
     esPortada ? [] : (cosa?.niveles ?? []),
@@ -34,7 +38,7 @@ export function EditarPagina({ cosa, tipo = cosa?.tipo ?? 'regla', cierra }: Pro
   const imagen = /^(\/|https?:)/.test(destaca) ? destaca.split('\n')[0] : null
   async function alGuardar(campos: FormData) {
     const { texto, oNada, numero } = leeDe(campos)
-    const nombre = texto('nombre')
+    const nombre = fijo && cosa ? cosa.nombre : texto('nombre')
     const datos = {
       slug: cosa?.slug ?? aSlug(nombre),
       tipo,
@@ -54,9 +58,9 @@ export function EditarPagina({ cosa, tipo = cosa?.tipo ?? 'regla', cierra }: Pro
       titulo={cosa ? `${esPortada ? 'Portada de ' : ''}${cosa.nombre}` : TITULOS[tipo]}
       cierra={cierra}
       guarda={alGuardar}
-      oculta={esPortada ? undefined : { valor: oculta, cambia: setOculta }}
+      oculta={esPortada || fijo ? undefined : { valor: oculta, cambia: setOculta }}
       borra={
-        cosa && !esPortada
+        cosa && !esPortada && !fijo
           ? {
               que: cosa.nombre,
               texto: 'Los textos que la enlazan se quedan con la palabra, sin página.',
@@ -67,13 +71,15 @@ export function EditarPagina({ cosa, tipo = cosa?.tipo ?? 'regla', cierra }: Pro
           : undefined
       }
     >
-      <CampoTexto
-        etiqueta="Nombre"
-        name="nombre"
-        defaultValue={cosa?.nombre}
-        required
-      />
-      {!esPortada && (
+      {!fijo && (
+        <CampoTexto
+          etiqueta="Nombre"
+          name="nombre"
+          defaultValue={cosa?.nombre}
+          required
+        />
+      )}
+      {!esPortada && !fijo && (
         <div className="mitades">
           <CampoTexto
             etiqueta="En inglés, si cambia"
@@ -98,12 +104,14 @@ export function EditarPagina({ cosa, tipo = cosa?.tipo ?? 'regla', cierra }: Pro
           )}
         </div>
       )}
-      <CampoLargo
-        etiqueta={esPortada ? 'Texto corto' : 'Una frase, la de las vistas previas'}
-        name="resumen"
-        rows={2}
-        defaultValue={cosa?.resumen ?? ''}
-      />
+      {!fijo && (
+        <CampoLargo
+          etiqueta={esPortada ? 'Texto corto' : 'Una frase, la de las vistas previas'}
+          name="resumen"
+          rows={2}
+          defaultValue={cosa?.resumen ?? ''}
+        />
+      )}
       <CampoLargo
         etiqueta="Texto. Escribe [[Enfermo]] para enlazar algo de la wiki"
         name="contenido"

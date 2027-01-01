@@ -1,0 +1,23 @@
+.rueda-y-ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 656fr) minmax(0, 560fr);
+  gap: 64px;
+  align-items: center;
+}
+.rueda-y-ficha > .ficha-de-elemento {
+  container-type: inline-size;
+}
+@media (width < 1240px) {
+  .rueda-y-ficha {
+    gap: 32px;
+  }
+}
+@media (width < 1024px) {
+  .rueda-y-ficha {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .rueda-y-ficha > .ficha-de-elemento {
+    width: 100%;
+  }
+}

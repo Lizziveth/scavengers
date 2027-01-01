@@ -1,0 +1,103 @@
+/* Se queda arriba al bajar por la tabla, que es más alta que la pantalla */
+.lo-que-se-mira {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 0;
+  background: var(--fondo);
+}
+.tabla-de-elementos {
+  max-width: 100%;
+  overflow: auto hidden;
+  background: var(--superficie);
+  border: 1px solid var(--laton-60);
+  border-radius: 2px;
+}
+.tabla-de-elementos table {
+  width: 100%;
+  min-width: 1180px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: center;
+}
+.tabla-de-elementos td,
+.tabla-de-elementos th {
+  height: 40px;
+  padding: 0;
+  border-bottom: 1px solid var(--borde-60);
+}
+.tabla-de-elementos tbody > tr:last-child > * {
+  border-bottom: 0;
+}
+.tabla-de-elementos tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 160px;
+  background: var(--superficie);
+  border-right: 1px solid var(--laton-60);
+}
+.tabla-de-elementos thead th {
+  height: 152px;
+  padding-bottom: 8px;
+  vertical-align: bottom;
+  font: var(--t-dato);
+  color: var(--texto-suave);
+}
+.tabla-de-elementos thead th > span {
+  display: inline-block;
+  margin-bottom: 8px;
+  writing-mode: sideways-lr;
+}
+/* Los navegadores que no giran así la letra */
+@supports not (writing-mode: sideways-lr) {
+  .tabla-de-elementos thead th > span {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+}
+.tabla-de-elementos thead .elemento {
+  margin: 0 auto;
+}
+.tabla-de-elementos tbody button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 8px 0 12px;
+  background: none;
+  border: 0;
+  font: var(--t-dato);
+  text-align: left;
+  cursor: pointer;
+}
+.tabla-de-elementos tbody button:hover {
+  color: var(--runa);
+}
+.tabla-de-elementos tr.mira > *,
+.tabla-de-elementos td.mira,
+.tabla-de-elementos thead th.mira {
+  background: var(--seleccion-opaca);
+}
+.tabla-de-elementos thead th.mira {
+  color: var(--texto);
+}
+.tabla-de-elementos .cuanto-dano.igual {
+  color: var(--texto-suave);
+  font-weight: 400;
+  opacity: 0.75;
+}
+@media (width < 768px) {
+  .tabla-de-elementos tr > :first-child {
+    width: 56px;
+  }
+  .tabla-de-elementos table {
+    min-width: 1000px;
+  }
+  .tabla-de-elementos tbody button {
+    padding: 0 11px;
+    font-size: 0;
+  }
+}

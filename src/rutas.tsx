@@ -36,6 +36,7 @@ const mecanicas = [
   { path: 'clases/:slug', ...de(() => import('./paginas/mecanicas/Clase.tsx')) },
   { path: 'razas', ...de(() => import('./paginas/mecanicas/Razas.tsx')) },
   { path: 'razas/:slug', ...de(() => import('./paginas/mecanicas/Raza.tsx')) },
+  { path: 'elementos', ...de(() => import('./paginas/mecanicas/Elementos.tsx')) },
   { path: 'estados', ...de(() => import('./paginas/mecanicas/Estados.tsx')) },
   { path: 'estados/:slug', ...de(() => import('./paginas/mecanicas/Estado.tsx')) },
   {

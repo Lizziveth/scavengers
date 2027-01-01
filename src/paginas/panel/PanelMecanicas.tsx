@@ -20,7 +20,11 @@ import { Rombo } from '../../piezas/Rombo.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { Ventana } from '../../piezas/Ventana.tsx'
 import './PanelMecanicas.css'
-const CATEGORIAS = [...NUEVAS.map(([, , categoria]) => categoria), 'Portadas']
+const CATEGORIAS = [
+  ...NUEVAS.map(([, , categoria]) => categoria),
+  'Elementos',
+  'Portadas',
+]
 type Edita = (cual: string) => void
 /** Lo que los jugadores ven como ??? en el árbol */
 function Ocultas({ paginas, edita }: { paginas: EnPanel[]; edita: Edita }) {

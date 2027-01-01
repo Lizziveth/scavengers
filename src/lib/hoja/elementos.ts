@@ -1,24 +1,9 @@
-import { ELEMENTOS } from '../calculadora/defensa.ts'
+import { ELEMENTOS, FUSIONES, nombreDeElemento } from '../elementos.ts'
 import type { Ajustes, Hoja } from './tipos.ts'
-/** Los ocho que se pueden escoger al crear un personaje */
-export const NATURALES = [
-  'fuego',
-  'tierra',
-  'agua',
-  'viento',
-  'rayo',
-  'luz',
-  'oscuridad',
-  'planta',
-]
-/** Estos se consiguen jugando */
-export const RAROS = ['tiempo', 'gravedad']
-const TODOS = [...NATURALES, ...RAROS]
-export const nombreDeElemento = (clave: string) => ELEMENTOS[clave] ?? clave
 /** Las hojas de antes los llevan escritos en Identidad: "Fuego, Luz" */
 const escritos = ({ identidad }: Pick<Hoja, 'identidad'>) => {
   const texto = (identidad.elementos ?? '').toLowerCase()
-  return TODOS.filter((e) => texto.includes(nombreDeElemento(e).toLowerCase()))
+  return ELEMENTOS.filter((e) => texto.includes(nombreDeElemento(e).toLowerCase()))
 }
 /** Los suyos, con el principal delante */
 export function elementosDe(hoja: Pick<Hoja, 'ajustes' | 'identidad'>): string[] {
@@ -27,6 +12,11 @@ export function elementosDe(hoja: Pick<Hoja, 'ajustes' | 'identidad'>): string[]
     (a, b) => Number(b === elementoAlto) - Number(a === elementoAlto),
   )
 }
+/** Las fusiones a su alcance: las de dos elementos que tiene, y las que ya lleva */
+export const fusionesCon = (suyos: string[]) =>
+  FUSIONES.filter(
+    (f) => suyos.includes(f.clave) || f.de.every((e) => suyos.includes(e)),
+  ).map((f) => f.clave)
 /** Cómo se guardan. El primero es el principal */
 export const comoAjustes = (
   elementos: string[],

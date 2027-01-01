@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { ELEMENTOS } from '../../lib/elementos.ts'
 import { usePaginas, useRecuentos, useVarias } from '../../lib/mecanicas/pedir.ts'
 import {
   CATEGORIAS,
@@ -11,6 +12,7 @@ import type { TipoDeHabilidad } from '../../lib/tipos.ts'
 import { TituloDePagina } from '../../marco/TituloDePagina.tsx'
 import { Columna } from '../../piezas/Caja.tsx'
 import { Dato } from '../../piezas/Dato.tsx'
+import { Elemento } from '../../piezas/Elemento.tsx'
 import { Cargando, NoCarga } from '../../piezas/EstadoDeLista.tsx'
 import { Peso } from '../../piezas/FilaDeFit.tsx'
 import { Gema } from '../../piezas/Rombo.tsx'
@@ -25,6 +27,7 @@ const CASILLAS: Record<string, [ruta: string, cuenta: string, palabra?: string]>
   'portada-fits': ['fits', 'fits'],
   'portada-objetos': ['objetos', 'objetos'],
   'portada-glosario': ['glosario', 'termino'],
+  'portada-elementos': ['elementos', 'elemento'],
 }
 function Estadistica() {
   const { data = [] } = usePaginas('regla')
@@ -109,6 +112,14 @@ function muestra(p: Pagina): ReactNode {
       return (
         <div className="nicho-de-casilla f-nicho">
           <img src={primera} alt="" loading="lazy" />
+        </div>
+      )
+    case 'portada-elementos':
+      return (
+        <div className="todos-los-elementos">
+          {ELEMENTOS.map((e) => (
+            <Elemento key={e} clave={e} lado={64} />
+          ))}
         </div>
       )
     default:

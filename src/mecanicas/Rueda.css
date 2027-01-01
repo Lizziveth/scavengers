@@ -1,0 +1,126 @@
+.rueda {
+  position: relative;
+  width: min(632px, 100%);
+  aspect-ratio: 1;
+  container-type: inline-size;
+}
+.rueda > svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--laton-60);
+  stroke-width: 0.16;
+}
+.rueda > svg > .centro {
+  fill: var(--fondo-liso);
+  stroke: var(--laton);
+  stroke-width: 0.3;
+}
+/* La guía de puntos, del elegido a los que les hace el doble */
+.rueda > svg > line {
+  stroke: var(--laton);
+  stroke-width: 0.5;
+  stroke-dasharray: 0 1.3;
+  stroke-linecap: round;
+}
+.rueda > .en-medio {
+  position: absolute;
+  inset: 36.5%;
+  display: grid;
+  place-items: center;
+}
+.rueda > .en-medio > .elemento {
+  width: 100%;
+  height: 100%;
+}
+.rueda > button,
+.rueda > .cuanto-dano {
+  position: absolute;
+  translate: -50% -50%;
+}
+.rueda > button {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 12.2cqw;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  color: var(--texto-suave);
+  font: var(--t-dato);
+  cursor: pointer;
+}
+.rueda > button > .elemento {
+  width: 7.6cqw;
+  height: 7.6cqw;
+  opacity: 0.55;
+  transition:
+    scale 160ms,
+    opacity 160ms;
+}
+.rueda > button:is(.doble, .mitad, .nada) {
+  color: var(--texto);
+}
+.rueda > button:is(.doble, .mitad, .nada, :hover) > .elemento {
+  opacity: 1;
+}
+.rueda > button.doble > .elemento {
+  scale: 1.22;
+}
+.rueda > button.mitad > .elemento {
+  scale: 0.86;
+}
+.rueda > button[aria-pressed='true'] {
+  color: var(--runa);
+}
+.rueda > button[aria-pressed='true'] > .elemento {
+  opacity: 1;
+}
+.rueda > button:hover {
+  color: var(--texto);
+}
+/* La misma marca en la rueda, en la ficha y en la tabla */
+.cuanto-dano {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font: var(--t-dato-fuerte);
+  pointer-events: none;
+}
+.cuanto-dano.doble {
+  background: var(--texto);
+  color: var(--fondo-liso);
+}
+.cuanto-dano.mitad {
+  background: var(--fondo-liso);
+  border-color: var(--laton);
+  color: var(--texto);
+}
+.cuanto-dano.nada {
+  color: var(--texto-suave);
+}
+@container (width < 560px) {
+  .rueda > button > span {
+    display: none;
+  }
+  .rueda > button {
+    place-items: center;
+    height: 12.2cqw;
+  }
+  .rueda > button > .elemento {
+    width: 9.4cqw;
+    height: 9.4cqw;
+  }
+  .rueda > .cuanto-dano {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 2px;
+    font-size: 13px;
+  }
+}

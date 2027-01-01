@@ -1,6 +1,5 @@
-import { NATURALES, nombreDeElemento, RAROS } from '../lib/hoja/elementos.ts'
+import { CON_DIBUJO, nombreDeElemento } from '../lib/elementos.ts'
 import './Elemento.css'
-const CON_DIBUJO = [...NATURALES, ...RAROS]
 type Props = {
   clave: string
   lado: number
@@ -8,7 +7,7 @@ type Props = {
   alt?: string
 }
 export function Elemento({ clave, lado, alt = '' }: Props) {
-  const dibujo = CON_DIBUJO.includes(clave) ? clave : 'otro'
+  const dibujo = CON_DIBUJO.has(clave) ? clave : 'otro'
   return (
     <img
       className="elemento"
@@ -17,6 +16,7 @@ export function Elemento({ clave, lado, alt = '' }: Props) {
       title={alt || undefined}
       width={lado}
       height={lado}
+      loading="lazy"
     />
   )
 }
