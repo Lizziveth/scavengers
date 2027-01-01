@@ -1,0 +1,45 @@
+.cancion {
+  display: grid;
+  gap: 8px;
+  max-width: 400px;
+  padding-top: 4px;
+}
+.cancion > button,
+.cancion > iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid var(--laton-60);
+  background: var(--fondo-liso);
+}
+.cancion > button {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+/* La miniatura viene en 4:3 con bandas negras: se recortan */
+.cancion img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cancion svg {
+  position: absolute;
+  inset: 0;
+  width: 56px;
+  margin: auto;
+  fill: var(--texto);
+}
+.cancion .rombo-de-cancion {
+  fill: var(--runa-profunda);
+  stroke: var(--runa);
+}
+.cancion > button:hover .rombo-de-cancion {
+  fill: var(--runa-hover);
+}
+.cancion .accion {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

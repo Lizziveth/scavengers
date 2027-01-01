@@ -1,5 +1,6 @@
 import { CORTOS, LARGOS } from '../lib/hoja/identidad.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'
+import { Cancion } from './Cancion.tsx'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 import { Dato } from '../piezas/Dato.tsx'
 import { EnlaceRosa } from '../piezas/Enlace.tsx'
@@ -31,7 +32,11 @@ export function Identidad({ hoja, puede }: { hoja: Hoja; puede: boolean }) {
         <Columna g={12} style={{ paddingTop: 8 }}>
           {LARGOS.map(([clave, nombre]) => (
             <Dato key={clave} nombre={nombre} largo>
-              {valor(clave, nombre)}
+              {clave === 'soundtrack' && identidad[clave] ? (
+                <Cancion key={identidad[clave]} texto={identidad[clave]} />
+              ) : (
+                valor(clave, nombre)
+              )}
             </Dato>
           ))}
         </Columna>

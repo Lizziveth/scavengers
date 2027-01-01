@@ -45,7 +45,11 @@ export function IdentidadEditable({ identidad, cambia }: Props) {
             key={clave}
             etiqueta={nombre}
             value={identidad[clave] ?? ''}
-            placeholder={`[${nombre.toLowerCase()}]`}
+            placeholder={
+              clave === 'soundtrack'
+                ? 'Un nombre o un enlace de YouTube'
+                : `[${nombre.toLowerCase()}]`
+            }
             onChange={(e) => cambia({ ...identidad, [clave]: e.target.value })}
           />
         ))}
