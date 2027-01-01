@@ -93,6 +93,10 @@ export type Fit = {
   creada_en?: number | null
   efecto: string
   origen_id: number | null
+  /** Solo lo ve quien tiene ese elemento: "Fuego". Vacío, todos */
+  elemento?: string | null
+  /** No llega con la clase: lo pone un GM */
+  a_mano?: boolean
   bonos: Efecto[]
 }
 /** Una reducción apuntada a mano. Con objeto, solo cuenta si lo llevas */
@@ -186,6 +190,10 @@ export type Hoja = {
   conjuntos: Conjunto[]
   origenes: { nivel: number; experiencia: number; origen: Origen }[]
   fits: { requisito: string | null; efecto: string | null; fit: Fit }[]
+  /** También los de elementos que ahora no tiene */
+  fitsGuardados?: Hoja['fits']
+  /** Los elementos que tiene apuntados y un elementalista ya no puede usar */
+  sinUso?: string[]
   habilidades: { origen_id: number | null }[]
   companeros: Companero[]
 }

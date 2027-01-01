@@ -3,6 +3,7 @@ import { porFamilia } from '../lib/hoja/familias.ts'
 import { useOrigenes } from '../lib/hoja/pedir.ts'
 import { NOMBRES, type Hoja, type Sigla } from '../lib/hoja/tipos.ts'
 import { numero } from '../lib/numeros.ts'
+import { useQuien } from '../lib/quien.ts'
 import { Columna, Fila } from '../piezas/Caja.tsx'
 import { Accion } from '../piezas/Enlace.tsx'
 import { FilaDeFit, FitLibre } from '../piezas/FilaDeFit.tsx'
@@ -17,6 +18,8 @@ export type AlEditar = {
   /** Sin estadística, es un fit natural */
   elige?: (stat?: Sigla) => void
   cambia?: (fit: FitDeHoja) => void
+  /** El GM pone uno de esa clase o raza */
+  pon?: () => void
 }
 const cuantos = (n: number) => `${n} ${n === 1 ? 'fit' : 'fits'}`
 /** "20, 200, 500" → 20. Los que no van por puntos, como Orbe, se quedan al final */
@@ -35,7 +38,8 @@ function Uno({ f, cambia }: { f: FitDeHoja } & AlEditar) {
     />
   )
 }
-export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
+export function Fits({ hoja, elige, cambia, pon }: { hoja: Hoja } & AlEditar) {
+  const { esGM } = useQuien()
   const { data: origenes = [] } = useOrigenes()
   const deStat = hoja.fits.filter((f) => f.fit.tipo === 'estadistica')
   const naturales = hoja.fits.filter((f) => f.fit.tipo === 'natural')
@@ -101,6 +105,9 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
             </div>
           </Grupo>
         ))}
+        {esGM && pon && hoja.origenes.length > 0 && (
+          <Accion onClick={pon}>+ Añadir fit de clase o raza</Accion>
+        )}
         {(naturales.length > 0 || elige) && (
           <Grupo
             titulo="Naturales"

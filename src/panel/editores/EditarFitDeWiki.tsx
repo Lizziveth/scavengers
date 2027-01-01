@@ -6,9 +6,12 @@ import { NOMBRES, SIGLAS } from '../../lib/hoja/tipos.ts'
 import { useClasesYRazas } from '../../lib/mecanicas/pedir.ts'
 import type { FitDeWiki } from '../../lib/mecanicas/tipos.ts'
 import { useWiki } from '../../lib/wiki.ts'
+import { Fila } from '../../piezas/Caja.tsx'
 import { CampoLargo, CampoTexto } from '../../piezas/Campo.tsx'
+import { Interruptor } from '../../piezas/Interruptor.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { VentanaDeWiki } from '../../piezas/VentanaDeWiki.tsx'
+import { CampoElemento } from './CampoElemento.tsx'
 import { Efectos } from './Efectos.tsx'
 const TIPOS = [
   ['estadistica', 'De una estadística'],
@@ -31,6 +34,7 @@ export function EditarFitDeWiki({
   const [formas, setFormas] = useState(() => cosa?.bonos.map(aFormulario) ?? [])
   const [tocados, setTocados] = useState(false)
   const [falta, setFalta] = useState(false)
+  const [aMano, setAMano] = useState(cosa?.a_mano ?? false)
   const [oculta, setOculta] = useState(cosa?.oculta ?? false)
   const suyos = origenes
     .filter((o) => o.tipo === tipo)
@@ -51,6 +55,8 @@ export function EditarFitDeWiki({
       peso: texto('peso') ? numero('peso') : null,
       requisito: oNada('requisito'),
       efecto: texto('efecto'),
+      elemento: oNada('elemento'),
+      a_mano: (tipo === 'clase' || tipo === 'raza') && aMano,
       // Sin tocar, se queda tal como estaba
       bonos: tocados ? efectos : (cosa?.bonos ?? []),
       oculta,
@@ -116,7 +122,14 @@ export function EditarFitDeWiki({
           name="requisito"
           defaultValue={cosa?.requisito ?? ''}
         />
+        {tipo === 'clase' && <CampoElemento valor={cosa?.elemento} />}
       </div>
+      {(tipo === 'clase' || tipo === 'raza') && (
+        <Fila g={16}>
+          <Interruptor nombre="Solo a mano" encendido={aMano} cambia={setAMano} />
+          Solo a mano: no llega con la {tipo}, lo pones tú en la hoja que quieras
+        </Fila>
+      )}
       <CampoLargo
         etiqueta="Qué hace, con palabras"
         name="efecto"

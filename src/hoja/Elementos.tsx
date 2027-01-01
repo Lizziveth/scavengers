@@ -1,12 +1,10 @@
 import { Link } from 'react-router'
-import { ELEMENTOS, nombreDeElemento } from '../lib/elementos.ts'
+import { nombreDeElemento } from '../lib/elementos.ts'
 import { elementosDe } from '../lib/hoja/elementos.ts'
+import { enLaWiki } from '../lib/mecanicas/ruta.ts'
 import type { Hoja } from '../lib/hoja/tipos.ts'
 import { Elemento } from '../piezas/Elemento.tsx'
 type Props = { hoja: Hoja; abre?: () => void }
-/** Su sitio en Mecánicas */
-const enLaWiki = (clave: string) =>
-  `/mecanicas/elementos${ELEMENTOS.includes(clave) ? '?ver=' : '#'}${clave}`
 /** Los elementos que maneja, el principal más grande. A quien puede editar le abren
  * la ventana para cambiarlos; a los demás los llevan a la wiki */
 export function Elementos({ hoja, abre }: Props) {

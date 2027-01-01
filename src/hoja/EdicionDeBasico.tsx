@@ -93,6 +93,7 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
               hoja={{ ...h, stats: hoja.stats }}
               elige={(stat) => abre({ que: 'fit', stat })}
               cambia={(suyo) => abre({ que: 'cambia-fit', suyo })}
+              pon={() => abre({ que: 'pon-fit' })}
             />
             <Constitucion hoja={h} cambia={cambia} coloca={coloca} />
             <AjustesDeHoja

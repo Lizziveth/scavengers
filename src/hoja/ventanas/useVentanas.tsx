@@ -6,12 +6,14 @@ import { CambiarFit } from './CambiarFit.tsx'
 import { CambiarOrigen } from './CambiarOrigen.tsx'
 import { EditarElementos } from './EditarElementos.tsx'
 import { ElegirFit } from './ElegirFit.tsx'
+import { PonerFit } from './PonerFit.tsx'
 import { SubirDeNivel } from './SubirDeNivel.tsx'
 type Abierta =
   | { que: 'nivel' }
   /** Al editar la hoja, lo de ahora y dónde se apunta hasta que se guarde */
   | { que: 'elementos'; h?: Hoja; apunta?: (a: Partial<Ajustes>) => void }
   | { que: 'fit'; stat?: Sigla }
+  | { que: 'pon-fit' }
   | { que: 'anade'; tipo: Origen['tipo'] }
   | { que: 'cambia-origen'; suyo: Hoja['origenes'][number] }
   | { que: 'cambia-fit'; suyo: Hoja['fits'][number] }
@@ -33,6 +35,7 @@ export function useVentanas(hoja: Hoja) {
     )
   }
   if (abierta?.que === 'fit') ventana = <ElegirFit {...p} stat={abierta.stat} />
+  if (abierta?.que === 'pon-fit') ventana = <PonerFit {...p} />
   if (abierta?.que === 'anade') ventana = <AnadirOrigen {...p} tipo={abierta.tipo} />
   if (abierta?.que === 'cambia-origen') {
     ventana = <CambiarOrigen {...p} suyo={abierta.suyo} />

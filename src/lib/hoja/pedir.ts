@@ -112,6 +112,20 @@ export function useFits(tipo: Fit['tipo']) {
     return data
   })
 }
+/** Los fits de unas clases o razas. Con la lista vacía no pregunta nada */
+export function useFitsDe(origenes: number[]) {
+  const clave = origenes.length ? ['fits-de', ...origenes] : null
+  return useSWR(clave, async () => {
+    const { data, error } = await supabase
+      .from('fits')
+      .select(FIT)
+      .in('origen_id', origenes)
+      .order('nombre')
+      .returns<Fit[]>()
+    if (error) throw error
+    return data
+  })
+}
 /** Todas las clases, razas y poderes. Hacen falta para saber de dónde viene cada una */
 export function useOrigenes() {
   return useSWR('origenes', async () => {

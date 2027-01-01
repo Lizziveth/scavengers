@@ -11,6 +11,7 @@ import { Elemento } from '../piezas/Elemento.tsx'
 import { Filtros } from '../piezas/Filtro.tsx'
 import { Texto } from '../piezas/Texto.tsx'
 import { DICE } from './danos.ts'
+import { QuienLoUsa } from './QuienLoUsa.tsx'
 import './FichaDeElemento.css'
 type Props = {
   elegido: string
@@ -38,6 +39,7 @@ export function FichaDeElemento(p: Props) {
             <Texto>{descripcion}</Texto>
           </p>
         )}
+        <QuienLoUsa key={elegido} elemento={elegido} />
       </Columna>
       <Filtros
         nombre="Qué se mira"

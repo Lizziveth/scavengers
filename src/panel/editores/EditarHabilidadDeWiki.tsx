@@ -4,7 +4,6 @@ import { aEfecto, aFormulario } from '../../lib/calculadora/formulario.ts'
 import { ETIQUETAS } from '../../lib/calculadora/tipos.ts'
 import { useAvisar } from '../../lib/avisos.ts'
 import { leeDe } from '../../lib/campos.ts'
-import { NOMBRES_DE_ELEMENTOS } from '../../lib/hoja/elementalista.ts'
 import { probar } from '../../lib/formulas/probar.ts'
 import { useClasesYRazas } from '../../lib/mecanicas/pedir.ts'
 import type { HabilidadDeWiki } from '../../lib/mecanicas/tipos.ts'
@@ -17,6 +16,7 @@ import { Filtro } from '../../piezas/Filtro.tsx'
 import { Interruptor } from '../../piezas/Interruptor.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { VentanaDeWiki } from '../../piezas/VentanaDeWiki.tsx'
+import { CampoElemento } from './CampoElemento.tsx'
 import { Efectos } from './Efectos.tsx'
 type Props = { cosa?: HabilidadDeWiki; cierra: () => void }
 export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
@@ -107,17 +107,7 @@ export function EditarHabilidadDeWiki({ cosa, cierra }: Props) {
           onChange={(e) => setTipo(e.target.value as TipoDeHabilidad)}
         />
         <CampoTexto etiqueta="Coste" name="coste" defaultValue={cosa?.coste ?? ''} />
-        <CampoTexto
-          etiqueta="Elemento. Un elementalista solo la ve si lo tiene"
-          name="elemento"
-          list="elementos"
-          defaultValue={cosa?.elemento ?? ''}
-        />
-        <datalist id="elementos">
-          {NOMBRES_DE_ELEMENTOS.map((e) => (
-            <option key={e} value={e} />
-          ))}
-        </datalist>
+        <CampoElemento valor={cosa?.elemento} />
       </div>
       <CampoLargo
         etiqueta="Qué hace"

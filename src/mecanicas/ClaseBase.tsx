@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { useSearchParams } from 'react-router'
 import { haceArbol, type Arbol as Datos, type Rama } from '../lib/mecanicas/arbol.ts'
 import { usePonImagen } from '../lib/mecanicas/ponImagen.ts'
@@ -23,6 +24,7 @@ export function ClaseBase({ clase: c, ramas, piden }: Props) {
   const arbol = haceArbol(c, ramas)
   // Un solo camino, o ninguno todavía: la tira
   const enTira = c.expandida && arbol.filas < 2
+  const largo = Math.max(...c.nombre.split(/\s/).map((palabra) => palabra.length))
   const { HP = '[n.º]', SP = '[n.º]' } = c.ficha.porNivel ?? {}
   return (
     <>
@@ -31,7 +33,10 @@ export function ClaseBase({ clase: c, ramas, piden }: Props) {
         <Vuelta a="/mecanicas/clases" edita={`origenes-${c.id}`}>
           Clases
         </Vuelta>
-        <div className={c.expandida ? 'quien-es propia' : 'quien-es'}>
+        <div
+          className={`quien-es ${c.expandida ? 'propia' : ''} ${arbol.godlike ? 'bajo-cima' : ''}`}
+          style={{ '--largo': largo } as CSSProperties}
+        >
           <Imagen
             imagen={c.imagen}
             estilo={{ width: 192, height: 240 }}

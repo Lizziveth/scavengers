@@ -6,12 +6,13 @@ const ELEMENTOS =
 /** Las suyas, más las que dependen de quién la usa */
 export function etiquetasDe(
   h: Pick<Habilidad, 'etiquetas'>,
-  { ajustes }: Pick<Hoja, 'ajustes'>,
+  { ajustes, sinUso }: Pick<Hoja, 'ajustes' | 'sinUso'>,
 ): string[] {
   const elemento = h.etiquetas.find((e) => ELEMENTOS.includes(e))
   if (!elemento) return h.etiquetas
   // Sin elementos apuntados, no se sabe: cuentan todos
-  const afin = !ajustes.afines?.length || ajustes.afines.includes(elemento)
+  const suyo = !ajustes.afines?.length || ajustes.afines.includes(elemento)
+  const afin = suyo && !sinUso?.includes(elemento)
   const mas = [afin ? 'afin' : 'no_afin']
   if (h.etiquetas.includes('natura') && elemento !== ajustes.elementoAlto) {
     mas.push('otro_elemento')

@@ -37,7 +37,11 @@ function VistaDeBasico({ hoja, puede }: { hoja: Hoja; puede: boolean }) {
           {sinFits ? (
             <FitsVacios anadeNatural={elige && (() => elige())} />
           ) : (
-            <Fits hoja={hoja} elige={elige} />
+            <Fits
+              hoja={hoja}
+              elige={elige}
+              pon={puede ? () => abre({ que: 'pon-fit' }) : undefined}
+            />
           )}
           <aside>
             <Origenes

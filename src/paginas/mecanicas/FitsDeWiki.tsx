@@ -44,7 +44,10 @@ function Lista({ grupo, fits, enDosColumnas }: Props) {
       : delGrupo.sort(
           (a, b) => suStat(a) - suStat(b) || a.nombre.localeCompare(b.nombre, 'es'),
         )
-  const deQuien = (f: FitDeWiki) => origenes.find((o) => o.id === f.origen_id)?.nombre
+  const deQuien = (f: FitDeWiki) => {
+    const suyo = origenes.find((o) => o.id === f.origen_id)?.nombre
+    return suyo && f.elemento ? `${suyo}, ${f.elemento}` : suyo
+  }
   return (
     <Columna g={16}>
       <Fila reparte="space-between" style={{ flexWrap: 'wrap', gap: '4px 16px' }}>

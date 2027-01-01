@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
-import { NATURALES } from '../../lib/elementos.ts'
 import { esElementalista, leToca } from '../../lib/hoja/elementalista.ts'
 import { comoAjustes, elementosDe } from '../../lib/hoja/elementos.ts'
 import { caminosDeClase, evoluciona, primeraClase } from '../../lib/hoja/evolucion.ts'
@@ -9,7 +8,7 @@ import { useHabilidadesDe, useOrigenes } from '../../lib/hoja/pedir.ts'
 import type { Hoja, Origen } from '../../lib/hoja/tipos.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Columna } from '../../piezas/Caja.tsx'
-import { EligeElementos } from '../../piezas/Elemento.tsx'
+import { ElementoInicial } from '../../piezas/ElementoInicial.tsx'
 import { Chip } from '../../piezas/Etiqueta.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
@@ -62,7 +61,10 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
     const conElemento = suyo &&
       pideElemento && {
         ...suyo,
-        ajustes: { ...suyo.ajustes, ...comoAjustes(inicial) },
+        ajustes: {
+          ...suyo.ajustes,
+          ...comoAjustes([...inicial, ...(hoja.sinUso ?? [])]),
+        },
       }
     if (await anadeOrigen(elegido, conElemento || suyo)) cierra()
     setGuardando(false)
@@ -76,15 +78,7 @@ export function AnadirOrigen({ hoja, tipo, cierra }: Props) {
         onChange={(e) => setSlug(e.target.value)}
         opciones={elegibles.map((o) => [o.slug, o.nombre] as const)}
       />
-      {pideElemento && (
-        <EligeElementos
-          titulo="Elemento inicial"
-          lista={NATURALES}
-          elegidos={inicial}
-          cambia={setInicial}
-          soloUno
-        />
-      )}
+      {pideElemento && <ElementoInicial elegido={inicial} elige={setInicial} />}
       {pasos.length > 0 && !cuenta && (
         <p className="t-dato suave">
           No suma Vida, SP ni bonos. Solo los da la clase principal: {principal.nombre}.

@@ -5,6 +5,7 @@ import { NATURALES } from '../../lib/elementos.ts'
 import { comoAjustes } from '../../lib/hoja/elementos.ts'
 import { primeraClase } from '../../lib/hoja/evolucion.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
+import { inicialesCon, useUsos } from '../../lib/mecanicas/usos.ts'
 import { useQuien } from '../../lib/quien.ts'
 import { conSlugLibre } from '../../lib/slug.ts'
 import { supabase } from '../../lib/supabase.ts'
@@ -12,6 +13,7 @@ import { Boton } from '../../piezas/Boton.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { CampoTexto } from '../../piezas/Campo.tsx'
 import { EligeElementos } from '../../piezas/Elemento.tsx'
+import { ElementoInicial } from '../../piezas/ElementoInicial.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { SubeImagen } from '../../piezas/SubeImagen.tsx'
 import { PieDeVentana, Ventana } from '../../piezas/Ventana.tsx'
@@ -35,7 +37,11 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
   const esAnti = suClase?.slug === 'anti-class'
   // El elementalista empieza con uno; los demás, con los que tengan
   const conUno = suClase?.slug === 'elementalista'
-  const suyos = conUno ? elementos.slice(0, 1) : elementos
+  const { naturales, otros } = inicialesCon(useUsos().usos)
+  const deInicio = [...naturales, ...otros]
+  const suyos = conUno
+    ? elementos.filter((e) => deInicio.includes(e)).slice(0, 1)
+    : elementos.filter((e) => NATURALES.includes(e))
   const [error, crea, creando] = useActionState(async () => {
     const limpio = nombre.trim()
     if (!limpio) return 'Falta el nombre'
@@ -115,13 +121,16 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
             value={raza}
             onChange={(e) => setRaza(e.target.value)}
           />
-          <EligeElementos
-            titulo={conUno ? 'Elemento inicial' : 'Elementos, si maneja alguno'}
-            lista={NATURALES}
-            elegidos={suyos}
-            cambia={setElementos}
-            soloUno={conUno}
-          />
+          {conUno ? (
+            <ElementoInicial elegido={suyos} elige={setElementos} />
+          ) : (
+            <EligeElementos
+              titulo="Elementos, si maneja alguno"
+              lista={NATURALES}
+              elegidos={suyos}
+              cambia={setElementos}
+            />
+          )}
           <p className="suave">El resto de la hoja se completa después.</p>
           <PieDeVentana>
             <Boton onClick={cierra}>Cancelar</Boton>

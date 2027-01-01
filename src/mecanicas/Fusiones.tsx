@@ -10,6 +10,7 @@ import { EnlaceRosa } from '../piezas/Enlace.tsx'
 import { Filtro } from '../piezas/Filtro.tsx'
 import { Texto } from '../piezas/Texto.tsx'
 import './Fusiones.css'
+import { FusionQueSeUsa } from './QuienLoUsa.tsx'
 /** Las 42, con los dos elementos de los que sale cada una */
 export function Fusiones({ paginas }: { paginas: Pagina[] }) {
   const { esGM } = useQuien()
@@ -67,6 +68,7 @@ export function Fusiones({ paginas }: { paginas: Pagina[] }) {
                 <p className={p?.contenido ? '' : 'suave'}>
                   <Texto>{p?.contenido || '[descripción]'}</Texto>
                 </p>
+                <FusionQueSeUsa clave={f.clave} nombre={f.nombre} />
               </div>
             </li>
           )
