@@ -54,7 +54,7 @@ export function Cartas({ hoja, carta, conjunto }: Props) {
       <Columna className={conjuntos.length ? '' : 'apartado-vacio'}>
         <Fila reparte="space-between">
           <h2 className="t-subtitulo">Efectos de conjunto</h2>
-          {conjunto && !conjuntos.length && (
+          {conjunto && (
             <Accion aria-label="Añadir conjunto" onClick={() => conjunto()}>
               + Añadir
             </Accion>

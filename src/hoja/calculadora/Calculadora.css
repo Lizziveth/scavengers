@@ -268,12 +268,12 @@
   text-align: right;
 }
 .paso > :last-child {
-  flex: 1;
+  flex: 1 0 144px;
   text-align: right;
 }
 .tramo {
   display: flex;
-  flex: none;
+  flex: 0 1 270px;
   width: 270px;
   height: 16px;
   background: var(--fondo-liso);
@@ -316,7 +316,7 @@
   }
   .paso > :last-child {
     flex: none;
-    min-width: 104px;
+    min-width: 128px;
   }
   .placa.resultados {
     padding: 72px 24px 32px;

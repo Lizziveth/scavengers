@@ -16,7 +16,7 @@ export const usePanel = () =>
     tabla('panel')
       .order('cambiada', { ascending: false })
       .order('nombre')
-      .limit(1000)
+      .limit(10000)
       .returns<EnPanel[]>(),
   )
 /** Lo que se puede crear: su nombre en la dirección, el que se lee y su categoría */
