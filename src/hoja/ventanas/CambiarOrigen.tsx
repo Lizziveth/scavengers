@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
+import { pierdeClases } from '../../lib/hoja/evolucion.ts'
 import { camino } from '../../lib/hoja/familias.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
 import { GODLIKE } from '../../lib/mecanicas/arbol.ts'
@@ -31,13 +32,23 @@ export function CambiarOrigen({ hoja, suyo, cierra }: Props) {
   const [nivel, setNivel] = useState(suyo.nivel)
   const [experiencia, setExperiencia] = useState(suyo.experiencia)
   const [quitando, setQuitando] = useState(false)
+  function quita() {
+    // Lo que comparte con otra clase de la hoja se queda
+    const otras = hoja.origenes.filter((o) => o.origen.id !== origen.id)
+    const siguen = new Set(
+      otras.flatMap((o) => camino(o.origen, todos).map((p) => p.id)),
+    )
+    const sobran = camino(origen, todos).filter((p) => !siguen.has(p.id))
+    const suma = sobran.some((p) => hoja.ajustes.evos?.[p.slug])
+    return quitaOrigen(origen, suma ? pierdeClases(hoja, sobran) : null)
+  }
   if (quitando) {
     return (
       <Confirmar
         titulo={`Quitar ${origen.nombre}`}
         texto="Se van su nivel, sus habilidades y sus fits. En Mecánicas sigue todo."
         boton={`Quitar ${origen.nombre}`}
-        confirma={() => quitaOrigen(origen)}
+        confirma={quita}
         cierra={cierra}
       />
     )

@@ -1,6 +1,7 @@
 import { useActionState, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useSWRConfig } from 'swr'
+import { ganaClases } from '../../lib/hoja/evolucion.ts'
 import { useOrigenes } from '../../lib/hoja/pedir.ts'
 import { useQuien } from '../../lib/quien.ts'
 import { conSlugLibre } from '../../lib/slug.ts'
@@ -26,14 +27,20 @@ export function NuevoPersonaje({ cierra }: { cierra: () => void }) {
       // Sin las evoluciones: esas vienen de otra
       .filter((o) => o.tipo === tipo && !o.padre_id)
       .map((o) => [String(o.id), o.nombre] as const)
-  const esAnti = origenes.find((o) => String(o.id) === clase)?.slug === 'anti-class'
+  const suClase = origenes.find((o) => String(o.id) === clase)
+  const esAnti = suClase?.slug === 'anti-class'
   const [error, crea, creando] = useActionState(async () => {
     const limpio = nombre.trim()
     if (!limpio) return 'Falta el nombre'
+    const ajustes = suClase ? { principal: suClase.slug } : {}
+    const numeros = ganaClases(
+      { stats: {}, recursos: {}, ajustes },
+      suClase ? [suClase] : [],
+    )
     const r = await conSlugLibre(limpio, (slug) =>
       supabase
         .from('personajes')
-        .insert({ slug, nombre: limpio, imagen, dueno: perfil?.id })
+        .insert({ slug, nombre: limpio, imagen, dueno: perfil?.id, ...numeros })
         .select('id, slug')
         .single(),
     )

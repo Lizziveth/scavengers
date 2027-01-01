@@ -18,7 +18,7 @@ import { useVentanas } from './ventanas/useVentanas.tsx'
 export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
   const [borrador, setBorrador] = useState<Borrador>({})
   const [guardando, setGuardando] = useState(false)
-  const [bases, setBases] = useState(!Object.keys(hoja.stats).length)
+  const [bases, setBases] = useState(!Object.values(hoja.stats).some((p) => p.base))
   const pendiente = useRef(false)
   const guardar = useGuardarHoja(hoja)
   const { ventana, abre } = useVentanas(hoja)
@@ -27,14 +27,19 @@ export function EdicionDeBasico({ hoja }: { hoja: Hoja }) {
   const h = conBorrador(hoja, borrador)
   const cambia = (cambios: Borrador) => {
     pendiente.current = true
-    setBorrador((antes) => junta(antes, cambios))
+    setBorrador((antes) => junta(hoja, antes, cambios))
   }
   async function guarda() {
     if (!h.nombre.trim()) return
     setGuardando(true)
     const ganados = fitsGanados(hoja.stats, h.stats)
     const fitsLibres = [...(h.ajustes.fitsLibres ?? []), ...ganados]
-    const bien = await guardar({ ...borrador, ajustes: { ...h.ajustes, fitsLibres } })
+    const bien = await guardar({
+      ...borrador,
+      stats: h.stats,
+      recursos: h.recursos,
+      ajustes: { ...h.ajustes, fitsLibres },
+    })
     setGuardando(false)
     if (!bien) return
     if (borrador.imagen) borrarImagen(hoja.imagen)

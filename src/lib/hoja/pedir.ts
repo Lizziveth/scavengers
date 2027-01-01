@@ -3,7 +3,8 @@ import { supabase } from '../supabase.ts'
 import { pedirConjuntos } from './conjuntos.ts'
 import { unir, type FilaDeHoja } from './habilidades.ts'
 import type { Fit, Hoja, Objeto, Origen, Tipo } from './tipos.ts'
-const ORIGEN = 'id, slug, tipo, nombre, nombre_en, padre_id, nivel'
+const ORIGEN = `id, slug, tipo, nombre, nombre_en, padre_id, nivel,
+porNivel:ficha->porNivel, bonos:ficha->bonos`
 const FIT = 'id, nombre, tipo, stat, peso, efecto, origen_id, bonos'
 /** La hoja y todo lo que cuelga de ella, en una sola pregunta */
 const HOJA = `*,

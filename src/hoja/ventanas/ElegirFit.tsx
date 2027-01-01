@@ -98,6 +98,12 @@ export function ElegirFit({ hoja, stat, cierra }: Props) {
           </Columna>
         )}
       </div>
+      {!stat && (
+        <p className="t-dato suave">
+          ¿No está en la lista? Un GM lo crea en el Panel GM, en Fits, con el tipo
+          Natural.
+        </p>
+      )}
       <PieDeVentana>
         <Boton onClick={cierra}>Cancelar</Boton>
         <Boton tipo="primario" disabled={!elegido} onClick={anade}>

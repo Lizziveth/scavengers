@@ -95,8 +95,12 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
             </div>
           </Grupo>
         ))}
-        {naturales.length > 0 && (
-          <Grupo titulo="Naturales" recuento={cuantos(naturales.length)}>
+        {(naturales.length > 0 || elige) && (
+          <Grupo
+            titulo="Naturales"
+            recuento={cuantos(naturales.length)}
+            abierto={!naturales.length}
+          >
             <div className="dos-columnas">
               {naturales.map((f) => (
                 <Uno key={f.fit.id} f={f} cambia={cambia} />

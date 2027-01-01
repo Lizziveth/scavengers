@@ -3,6 +3,7 @@ import { useAvisar } from '../avisos.ts'
 import { useQuien } from '../quien.ts'
 import { supabase } from '../supabase.ts'
 import { alCambiar } from './equipo.ts'
+import type { DeClase } from './evolucion.ts'
 import type { Habilidad } from './habilidades.ts'
 import type { TextoDeHoja } from './textos.ts'
 import type { Fit, Hoja, Objeto, Origen, Texto } from './tipos.ts'
@@ -39,6 +40,22 @@ export function useAcciones(hoja: Hoja) {
         : { tipo: 'bien', texto: bien },
     )
     return !error
+  }
+  /** Cambia los números de la hoja y después la clase. Si la clase falla, los devuelve */
+  async function conNumeros(nuevos: DeClase | null, clase: () => Respuesta) {
+    const pon = ({ stats, recursos, ajustes }: DeClase) =>
+      supabase
+        .from('personajes')
+        .update({ stats, recursos, ajustes })
+        .eq('id', hoja.id)
+        .select('id')
+        .single()
+    if (!nuevos) return clase()
+    const puestos = await pon(nuevos)
+    if (puestos.error) return puestos
+    const r = await clase()
+    if (r.error) await pon(hoja)
+    return r
   }
   /** Equipa sin esperar a la respuesta. Si falla, haz() la deja como estaba */
   async function equipa(cual: Objeto, hueco: string | null) {
@@ -135,9 +152,11 @@ export function useAcciones(hoja: Hoja) {
         supabase.from('personaje_textos').delete().eq('id', t.id),
         `${t.titulo} borrado`,
       ),
-    anadeOrigen: (o: Origen) =>
+    anadeOrigen: (o: Origen, numeros: DeClase | null) =>
       haz(
-        supabase.rpc('anadir_origen', { hoja: hoja.id, nuevo: o.id }),
+        conNumeros(numeros, () =>
+          supabase.rpc('anadir_origen', { hoja: hoja.id, nuevo: o.id }),
+        ),
         `${o.nombre} añadido a la hoja`,
       ),
     /** Solo para Anti-clase: entran las habilidades de otra, como contras */
@@ -154,9 +173,11 @@ export function useAcciones(hoja: Hoja) {
           .match({ ...id, origen_id: s.origen.id }),
         `${s.origen.nombre} guardado`,
       ),
-    quitaOrigen: (o: Origen) =>
+    quitaOrigen: (o: Origen, numeros: DeClase | null) =>
       haz(
-        supabase.rpc('quitar_origen', { hoja: hoja.id, viejo: o.id }),
+        conNumeros(numeros, () =>
+          supabase.rpc('quitar_origen', { hoja: hoja.id, viejo: o.id }),
+        ),
         `${o.nombre} quitado de la hoja`,
       ),
     anadeFit: (f: Fit, requisito: string | null) =>
