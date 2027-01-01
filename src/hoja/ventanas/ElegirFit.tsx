@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
 import { useGuardarHoja } from '../../lib/hoja/guardar.ts'
+import { porEvolucion } from '../../lib/hoja/naturales.ts'
 import { useFits } from '../../lib/hoja/pedir.ts'
 import { puntosDeNivel } from '../../lib/hoja/stats.ts'
 import type { Fit, Hoja, Sigla } from '../../lib/hoja/tipos.ts'
+import { sinTildes } from '../../lib/formulas/piezas.ts'
 import { numero } from '../../lib/numeros.ts'
 import { Boton } from '../../piezas/Boton.tsx'
+import { Busqueda } from '../../piezas/Busqueda.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { Badge } from '../../piezas/Etiqueta.tsx'
 import { Peso } from '../../piezas/FilaDeFit.tsx'
@@ -24,6 +27,9 @@ function Elegible({ f, falta, elegido, elige }: PropsFila) {
       <span className="texto">
         <span className="clave">{f.nombre}</span>
         <span className="suave">{falta ?? f.efecto}</span>
+        {f.tipo === 'natural' && f.requisito && (
+          <span className="t-dato suave">{f.requisito}</span>
+        )}
       </span>
       {f.stat && <Badge>{f.stat}</Badge>}
     </button>
@@ -36,9 +42,14 @@ export function ElegirFit({ hoja, stat, cierra }: Props) {
   const { anadeFit } = useAcciones(hoja)
   const guardar = useGuardarHoja(hoja)
   const [elegido, setElegido] = useState<Fit | null>(null)
+  const [buscado, setBuscado] = useState('')
   const tiene = new Set(hoja.fits.map((f) => f.fit.id))
-  const quedan = fits
+  const busca = sinTildes(buscado.trim())
+  const quedan = (stat ? fits : porEvolucion(fits))
     .filter((f) => !tiene.has(f.id))
+    .filter((f) =>
+      sinTildes(`${f.nombre} ${f.requisito ?? ''} ${f.efecto}`).includes(busca),
+    )
     .sort((a, b) => Number(b.stat === stat) - Number(a.stat === stat))
   const puntos = (f: Fit) => (f.stat ? puntosDeNivel(hoja.stats, f.stat) : 100)
   const libres = quedan.filter((f) => puntos(f) >= 100)
@@ -65,6 +76,13 @@ export function ElegirFit({ hoja, stat, cierra }: Props) {
           <Peso n={1} />
           <span>punto de fit libre, en {stat}</span>
         </Fila>
+      )}
+      {!stat && (
+        <Busqueda
+          valor={buscado}
+          cambia={setBuscado}
+          texto={`Buscar entre los ${fits.length}`}
+        />
       )}
       <div className="lista-de-fits">
         <Columna g={8}>

@@ -1,3 +1,4 @@
+import { porEvolucion } from '../../lib/hoja/naturales.ts'
 import { SIGLAS } from '../../lib/hoja/tipos.ts'
 import { enDos } from '../../lib/mecanicas/letras.ts'
 import {
@@ -18,7 +19,7 @@ import './FitsDeWiki.css'
 const GRUPOS = {
   estadistica: ['De estadística', 'Con 100 puntos de nivel o un 20 natural'],
   origen: ['De clase y raza', 'Vienen con la clase o la raza'],
-  natural: ['Naturales', 'Los tiene el personaje desde el principio'],
+  natural: ['Naturales', 'Cuestan su peso, sin necesitar el anterior'],
 } as const
 type Grupo = keyof typeof GRUPOS
 const FILTROS = {
@@ -36,9 +37,13 @@ function Lista({ grupo, fits, enDosColumnas }: Props) {
   const [titulo, nota] = GRUPOS[grupo]
   const [buscado] = useNota('q')
   const { data: origenes = [] } = useClasesYRazas()
-  const suyos = fits
-    .filter((f) => suGrupo(f) === grupo)
-    .sort((a, b) => suStat(a) - suStat(b) || a.nombre.localeCompare(b.nombre, 'es'))
+  const delGrupo = fits.filter((f) => suGrupo(f) === grupo)
+  const suyos =
+    grupo === 'natural'
+      ? porEvolucion(delGrupo)
+      : delGrupo.sort(
+          (a, b) => suStat(a) - suStat(b) || a.nombre.localeCompare(b.nombre, 'es'),
+        )
   const deQuien = (f: FitDeWiki) => origenes.find((o) => o.id === f.origen_id)?.nombre
   return (
     <Columna g={16}>
@@ -55,7 +60,9 @@ function Lista({ grupo, fits, enDosColumnas }: Props) {
                 nombre={f.nombre}
                 efecto={sinMarcas(f.efecto) || '[efecto del fit]'}
                 peso={grupo === 'origen' ? undefined : (f.peso ?? '[n]')}
-                etiqueta={f.stat ?? deQuien(f)}
+                etiqueta={
+                  f.stat ?? deQuien(f) ?? (grupo === 'natural' ? f.requisito : null)
+                }
                 a={`?${new URLSearchParams({ q: f.nombre })}`}
                 marcado={f.nombre === buscado}
               />

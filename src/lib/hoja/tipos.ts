@@ -86,6 +86,8 @@ export type Fit = {
   stat: Sigla | null
   /** Vacío si no se sabe */
   peso: number | null
+  /** Lo que pide, o de cuál es la evolución */
+  requisito: string | null
   efecto: string
   origen_id: number | null
   bonos: Efecto[]

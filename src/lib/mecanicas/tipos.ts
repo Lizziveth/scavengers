@@ -27,7 +27,7 @@ export type OrigenEntero = Origen & {
   oculta: boolean
   ficha: FichaDeOrigen
 }
-export type FitDeWiki = Fit & { requisito: string | null; oculta: boolean }
+export type FitDeWiki = Fit & { oculta: boolean }
 export type HabilidadDeWiki = {
   id: number
   origen_id: number

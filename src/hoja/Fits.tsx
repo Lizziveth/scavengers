@@ -28,6 +28,7 @@ function Uno({ f, cambia }: { f: FitDeHoja } & AlEditar) {
       nombre={f.fit.nombre}
       efecto={f.efecto ?? f.fit.efecto}
       etiqueta={f.requisito}
+      peso={f.fit.tipo === 'natural' ? (f.fit.peso ?? '[n]') : undefined}
       a={`/mecanicas/fits?q=${encodeURIComponent(f.fit.nombre)}`}
       alPulsar={cambia && (() => cambia(f))}
     />
@@ -37,6 +38,7 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
   const { data: origenes = [] } = useOrigenes()
   const deStat = hoja.fits.filter((f) => f.fit.tipo === 'estadistica')
   const naturales = hoja.fits.filter((f) => f.fit.tipo === 'natural')
+  const puntos = naturales.reduce((suma, f) => suma + (f.fit.peso ?? 0), 0)
   const libres = hoja.ajustes.fitsLibres ?? []
   const familias = porFamilia(hoja, origenes, hoja.fits, (f) => f.fit.origen_id)
   return (
@@ -98,8 +100,8 @@ export function Fits({ hoja, elige, cambia }: { hoja: Hoja } & AlEditar) {
         {(naturales.length > 0 || elige) && (
           <Grupo
             titulo="Naturales"
-            recuento={cuantos(naturales.length)}
-            abierto={!naturales.length}
+            recuento={`${cuantos(naturales.length)}${puntos ? `, ${puntos} de peso` : ''}`}
+            abierto
           >
             <div className="dos-columnas">
               {naturales.map((f) => (
