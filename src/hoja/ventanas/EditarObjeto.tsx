@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useAcciones } from '../../lib/hoja/acciones.ts'
 import {
-  BONOS,
   efectoDe,
   equipadoEn,
   modificado,
@@ -10,18 +9,23 @@ import {
 } from '../../lib/hoja/equipo.ts'
 import { useObjetos } from '../../lib/hoja/pedir.ts'
 import type { Hoja, Objeto } from '../../lib/hoja/tipos.ts'
+import { usePonSet } from '../../lib/hoja/suSet.ts'
+import { useAvisar } from '../../lib/avisos.ts'
+import { useQuien } from '../../lib/quien.ts'
 import { useSubida } from '../../lib/subida.ts'
 import { Boton } from '../../piezas/Boton.tsx'
 import { Columna, Fila } from '../../piezas/Caja.tsx'
 import { CampoTexto } from '../../piezas/Campo.tsx'
 import { Confirmar } from '../../piezas/Confirmar.tsx'
 import { Accion } from '../../piezas/Enlace.tsx'
-import { CampoNumero, Numero } from '../../piezas/Numero.tsx'
+import { CampoNumero } from '../../piezas/Numero.tsx'
 import { Panel } from '../../piezas/Panel.tsx'
 import { Selector } from '../../piezas/Selector.tsx'
 import { Archivo } from '../../piezas/SubeImagen.tsx'
 import { EfectoDeObjeto } from '../calculadora/EfectoDeObjeto.tsx'
 import { Silueta } from '../Puesto.tsx'
+import { RejillaDeBonos } from '../RejillaDeBonos.tsx'
+import { SuSet } from './SuSet.tsx'
 const NUEVO = {
   nombre: '',
   cantidad: 1,
@@ -64,6 +68,12 @@ export function EditarObjeto({ hoja, objeto, puesto, cierra }: Props) {
       : { ...NUEVO, puesto: puesto ?? null },
   )
   const [texto, setTexto] = useState(objeto ? nombreDe(objeto) : '')
+  const { esGM } = useQuien()
+  const avisar = useAvisar()
+  const ponSet = usePonSet(hoja)
+  /** De qué set es en Mecánicas, y el que se ha escogido */
+  const [deAntes, setDeAntes] = useState(objeto?.objeto?.conjunto ?? '')
+  const [set, setSet] = useState({ nombre: deAntes, nuevo: false })
   const [carta, setCarta] = useState<number | null>(null)
   const [falta, setFalta] = useState(false)
   const [borrando, setBorrando] = useState(false)
@@ -82,25 +92,35 @@ export function EditarObjeto({ hoja, objeto, puesto, cierra }: Props) {
   const cosa = d.puesto?.toLowerCase().replace(/ \d$/, '') ?? 'objeto'
   async function guarda() {
     const { nombre, mejora } = separa(texto)
-    if (!nombre) return setFalta(true)
+    const suSet = set.nombre.trim()
+    if (!nombre || (set.nuevo && !suSet)) return setFalta(true)
+    async function acaba() {
+      if (esGM && d.puesto && suSet !== deAntes) {
+        if (!(await ponSet(objeto, suSet || null)))
+          avisar({ tipo: 'mal', texto: 'El objeto se ha guardado, pero no su set' })
+      }
+      cierra()
+    }
     const { puesto: hueco, ...resto } = d
     const datos = { ...resto, nombre, mejora }
     if (!objeto) {
       const bien = await guardaObjeto(null, { ...datos, puesto: hueco, equipado: cabe })
-      if (bien) cierra()
+      if (bien) await acaba()
       return
     }
     const sinPuesto = hueco ? {} : { puesto: null, equipado: false }
     const guardado = objeto.equipado ? { ...datos, ...sinPuesto } : { ...d, ...datos }
     if (!(await guardaObjeto(objeto, guardado))) return
     if (objeto.equipado && hueco && hueco !== objeto.puesto) await equipa(objeto, hueco)
-    cierra()
+    await acaba()
   }
   function copia(slug: string) {
     const o = catalogo.find((x) => x.slug === slug)
     if (!o) return
     const hueco = o.puesto === 'Accesorio' ? (puesto ?? 'Accesorio 1') : o.puesto
     setTexto(o.nombre)
+    setDeAntes(o.conjunto ?? '')
+    setSet({ nombre: o.conjunto ?? '', nuevo: false })
     cambia({
       objeto_id: o.id,
       puesto: hueco,
@@ -189,6 +209,18 @@ export function EditarObjeto({ hoja, objeto, puesto, cierra }: Props) {
         placeholder="[qué hace]"
         onChange={(e) => cambia({ efecto: e.target.value || null })}
       />
+      {d.puesto && esGM && (
+        <SuSet
+          guardado={deAntes}
+          set={set.nombre}
+          nuevo={set.nuevo}
+          cambia={(nombre, nuevo) => setSet({ nombre, nuevo })}
+          falta={falta}
+        />
+      )}
+      {d.puesto && !esGM && deAntes && (
+        <p className="suave">Es una pieza de {deAntes}.</p>
+      )}
       {!d.puesto && (
         <CampoNumero
           etiqueta="Cantidad"
@@ -198,32 +230,11 @@ export function EditarObjeto({ hoja, objeto, puesto, cierra }: Props) {
       )}
       {d.puesto && (
         <>
-          <Columna g={8}>
-            <h3 className="t-boton">Bonos</h3>
-            <div className="rejilla-de-bonos">
-              {BONOS.map((b) => {
-                const v = d.bonos[b]
-                const pone = (n: number | string) => {
-                  const { [b]: _antes, ...resto } = d.bonos
-                  cambia({ bonos: n ? { ...resto, [b]: n } : resto })
-                }
-                return (
-                  <label key={b}>
-                    <span className="t-dato suave">{b === 'SP' ? sp : b}</span>
-                    {typeof v === 'string' ? (
-                      <input
-                        className="hueco"
-                        value={v}
-                        onChange={(e) => pone(e.target.value)}
-                      />
-                    ) : (
-                      <Numero valor={typeof v === 'number' ? v : 0} cambia={pone} />
-                    )}
-                  </label>
-                )
-              })}
-            </div>
-          </Columna>
+          <RejillaDeBonos
+            bonos={d.bonos}
+            cambia={(bonos) => cambia({ bonos })}
+            sp={sp}
+          />
           <Columna g={4}>
             <Fila reparte="space-between">
               <h3 className="t-boton">Cartas</h3>

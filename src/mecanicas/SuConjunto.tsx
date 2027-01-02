@@ -13,12 +13,15 @@ export function SuConjunto({ nombre }: { nombre: string }) {
   if (!c) return null
   const piezas = objetos.filter((o) => o.conjunto === nombre)
   const bonos = bonosDe(c)
+  const total = piezas.length + c.cartas.length
   return (
     <Columna g={16}>
       <Fila g={16} alinea="baseline" style={{ flexWrap: 'wrap' }}>
         <h2 className="t-titulo-medio">{nombre}</h2>
         <span className="suave">
-          Con sus {piezas.length + c.cartas.length} piezas puestas
+          {c.pide && c.pide < total
+            ? `Con ${c.pide} de sus ${total} piezas puestas`
+            : `Con sus ${total} piezas puestas`}
         </span>
       </Fila>
       {bonos.length > 0 && (

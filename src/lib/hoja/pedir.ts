@@ -85,6 +85,7 @@ export function useSusHabilidades(hoja: Hoja, haceFalta = true) {
 }
 export type DeCatalogo = Pick<Objeto, 'id' | 'nombre' | 'puesto' | 'bonos'> & {
   slug: string
+  conjunto: string | null
   ranuras: number
 }
 /** Los objetos de Mecánicas. Solo los pide si hacen falta */
@@ -92,7 +93,7 @@ export function useObjetos(hacenFalta: boolean) {
   return useSWR(hacenFalta ? 'objetos-para-copiar' : null, async () => {
     const { data, error } = await supabase
       .from('objetos')
-      .select('id, slug, nombre, puesto, bonos, ranuras')
+      .select('id, slug, nombre, puesto, conjunto, bonos, ranuras')
       .order('nombre')
       .returns<DeCatalogo[]>()
     if (error) throw error

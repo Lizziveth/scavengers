@@ -1,0 +1,15 @@
+.rejilla-de-bonos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.rejilla-de-bonos > label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rejilla-de-bonos .hueco {
+  height: 40px;
+  padding: 0 8px;
+  text-align: center;
+}
