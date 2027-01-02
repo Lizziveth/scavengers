@@ -2,8 +2,15 @@
   "name": "scavengers",
   "compatibility_date": "2026-12-01",
   "previews": {},
+  // El bot de dados de Discord. La web no pasa por aquí, solo /bot
+  "main": "./bot/index.ts",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
+    "binding": "ASSETS",
+    "run_worker_first": ["/bot"],
   },
+  "durable_objects": { "bindings": [{ "name": "BOT", "class_name": "Bot" }] },
+  "migrations": [{ "tag": "bot", "new_sqlite_classes": ["Bot"] }],
+  "triggers": { "crons": ["* * * * *"] },
 }
